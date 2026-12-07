@@ -1,8 +1,9 @@
 "use client";
+import { asset } from "@/lib/asset";
 import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "@/lib/useMedia";
 
-const base = "/media/";
+const base = asset("/media/");
 
 /** Photo with graceful fallback: on 404 it disappears and the parent's tone shows. */
 export function Photo({
@@ -13,7 +14,7 @@ export function Photo({
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      src={src.startsWith("/") ? src : base + src}
+      src={src.startsWith("/") ? asset(src) : base + src}
       alt={alt}
       loading={eager ? "eager" : "lazy"}
       fetchPriority={eager ? "high" : "auto"}
@@ -38,6 +39,8 @@ type VideoProps = {
   play?: boolean;
   onVideo?: (v: HTMLVideoElement | null) => void;
   preload?: "auto" | "metadata" | "none";
+  /** fires once first frame is decoded, or when the video is unavailable */
+  onReady?: () => void;
 };
 
 /**
@@ -49,7 +52,7 @@ type VideoProps = {
  */
 export function Video({
   name, className = "", mediaClassName = "", eager = false, poster = true,
-  autoPlay = true, play, onVideo, preload = "metadata",
+  autoPlay = true, play, onVideo, preload = "metadata", onReady,
 }: VideoProps) {
   const wrap = useRef<HTMLDivElement>(null);
   const vid = useRef<HTMLVideoElement>(null);
@@ -80,6 +83,12 @@ export function Video({
 
   useEffect(() => { onVideo?.(active ? vid.current : null); }, [active, onVideo]);
 
+  // loadeddata can fire before React hydrates — check readyState too
+  useEffect(() => {
+    if (active && vid.current && vid.current.readyState >= 2) { setReady(true); onReady?.(); }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [active]);
+
   useEffect(() => {
     const v = vid.current;
     if (!v || !active) return;
@@ -101,13 +110,13 @@ export function Video({
           loop={autoPlay || controlled}
           preload={preload}
           aria-hidden
-          onLoadedData={() => setReady(true)}
+          onLoadedData={() => { setReady(true); onReady?.(); }}
           className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-[1400ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${show ? "opacity-100" : "opacity-0"} ${mediaClassName}`}
         >
           <source src={`${base}${name}-720.webm`} type="video/webm" media="(max-width: 767px)" />
           <source src={`${base}${name}-720.mp4`} type="video/mp4" media="(max-width: 767px)" />
           <source src={`${base}${name}.webm`} type="video/webm" />
-          <source src={`${base}${name}.mp4`} type="video/mp4" onError={() => setFailed(true)} />
+          <source src={`${base}${name}.mp4`} type="video/mp4" onError={() => { setFailed(true); onReady?.(); }} />
         </video>
       )}
     </div>

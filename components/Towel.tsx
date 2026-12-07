@@ -1,4 +1,5 @@
 "use client";
+import { asset } from "@/lib/asset";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { towel } from "@/content/site";
@@ -94,9 +95,9 @@ export default function Towel() {
             onClick={() => setFilm(false)} role="dialog" aria-modal="true"
           >
             <button className="caption absolute right-5 top-5 text-cream md:right-10 md:top-8" onClick={() => setFilm(false)}>{towel.close}</button>
-            <video className="max-h-full w-full max-w-6xl bg-black" controls autoPlay playsInline poster="/media/film.webp" onClick={(e) => e.stopPropagation()}>
-              <source src="/media/film.webm" type="video/webm" />
-              <source src="/media/film.mp4" type="video/mp4" />
+            <video className="max-h-full w-full max-w-6xl bg-black" controls autoPlay playsInline poster={asset("/media/film.webp")} onClick={(e) => e.stopPropagation()}>
+              <source src={asset("/media/film.webm")} type="video/webm" />
+              <source src={asset("/media/film.mp4")} type="video/mp4" />
             </video>
           </motion.div>
         )}

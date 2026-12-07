@@ -1,21 +1,14 @@
 @import "tailwindcss";
 
-/* Gilroy (commercial, Radomir Tinkov) — put licensed .woff2 files into /public/fonts.
-   Missing files → browser silently uses Manrope fallback. */
-@font-face { font-family: "Gilroy"; src: url("/fonts/Gilroy-Thin.woff2") format("woff2"); font-weight: 100; font-display: swap; }
-@font-face { font-family: "Gilroy"; src: url("/fonts/Gilroy-UltraLight.woff2") format("woff2"); font-weight: 200; font-display: swap; }
-@font-face { font-family: "Gilroy"; src: url("/fonts/Gilroy-Light.woff2") format("woff2"); font-weight: 300; font-display: swap; }
-@font-face { font-family: "Gilroy"; src: url("/fonts/Gilroy-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Gilroy"; src: url("/fonts/Gilroy-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
 
 @theme {
-  --color-blush: #F3E6E0;
+  --color-blush: #F5E6E1;
   --color-night: #14100E;
   --color-ink: #1E1915;
   --color-cream: #EFE4D6;
   --color-muted: #8C7B70;
-  --font-display: "Gilroy", var(--font-fallback), system-ui, sans-serif;
-  --font-sans: "Gilroy", var(--font-fallback), system-ui, sans-serif;
+  --font-display: var(--font-poiret), system-ui, sans-serif;
+  --font-sans: var(--font-mont), system-ui, sans-serif;
   --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -31,13 +24,14 @@ body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
 /* Typography primitives */
 .display {
   font-family: var(--font-display);
-  font-weight: 200;
+  font-weight: 400;
   text-transform: lowercase;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.02em;
   line-height: 0.95;
 }
 .caption {
   font-family: var(--font-sans);
+  font-weight: 500;
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.12em;
@@ -58,6 +52,22 @@ body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
 /* Signature arch / pill mask */
 .arch { border-radius: 999px 999px 0 0; overflow: hidden; }
 
+/* Editorial hero: dissolve left/right/top edges, keep the bottom crisp against the dark band */
+.hero-edges {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 10%, #000 90%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 28%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent 0, #000 10%, #000 90%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 28%);
+  mask-composite: intersect;
+}
+
+/* Scroll hero: dissolve all edges into the dark page */
+.scroll-edges {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 8%, #000 92%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 12%, #000 80%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent 0, #000 8%, #000 92%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 12%, #000 80%, transparent 100%);
+  mask-composite: intersect;
+}
+
 /* Hero video soft edges */
 .radial-fade {
   -webkit-mask-image: radial-gradient(ellipse 60% 60% at 50% 50%, #000 55%, transparent 100%);
@@ -65,6 +75,8 @@ body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
 }
 
 @keyframes breathe { from { transform: scale(1); } to { transform: scale(1.035); } }
+
+@keyframes drift { from { background-position: 0% 20%; } to { background-position: 100% 80%; } }
 
 /* Ken Burns */
 @keyframes kenburns { from { transform: scale(1); } to { transform: scale(1.08); } }

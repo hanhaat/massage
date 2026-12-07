@@ -1,17 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Manrope } from "next/font/google";
+import { Montserrat, Poiret_One } from "next/font/google";
 import "./globals.css";
 import { brand } from "@/content/site";
 import SmoothScroll from "@/components/SmoothScroll";
 import Cursor from "@/components/Cursor";
 
-// Fallback while Gilroy files are absent (geometric, Cyrillic). Gilroy itself: @font-face in globals.css
-const manrope = Manrope({
-  subsets: ["latin", "cyrillic"],
-  weight: ["200", "300", "400", "500"],
-  variable: "--font-fallback",
-  display: "swap",
-});
+// Thin geometric display with Cyrillic, closest free match to the reference heading
+const poiret = Poiret_One({ subsets: ["latin", "cyrillic"], weight: "400", variable: "--font-poiret", display: "swap" });
+const montserrat = Montserrat({ subsets: ["latin", "cyrillic"], weight: ["400", "500", "600"], variable: "--font-mont", display: "swap" });
 
 export const metadata: Metadata = {
   title: `${brand.name} — массаж в Томске`,
@@ -23,7 +19,7 @@ export const viewport: Viewport = { themeColor: "#F3E6E0", width: "device-width"
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ru" className={manrope.variable}>
+    <html lang="ru" className={`${poiret.variable} ${montserrat.variable}`}>
       <body>
         <SmoothScroll />
         <Cursor />

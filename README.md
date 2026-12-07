@@ -11,7 +11,9 @@ npm run build    # статический сайт в ./out — залить н�
 
 ## Что редактировать
 - **Все тексты, услуги, цены, мастера, отзывы, контакты, название** — `content/site.ts`. Всё, что помечено `// PLACEHOLDER`, выдумано и должно быть заменено.
-- **Шрифт Gilroy** — коммерческий. Положите купленные файлы в `public/fonts/`: Gilroy-Thin, Gilroy-UltraLight, Gilroy-Light, Gilroy-Regular, Gilroy-Medium (.woff2). Пока файлов нет, показывается Manrope (похожий геометрический, с кириллицей).
+- **Шрифты**: заголовки Poiret One (тонкий геометрический, с кириллицей, ближе всего к референсу), подписи Montserrat. Gilroy можно вернуть позже.
+- **Вариант первого экрана**: `heroVariant` в `content/site.ts` — "scroll" (видео Kling, шторы открываются скроллом; по умолчанию), "editorial", "curtain", "arch".
+- Видео для "scroll" уже лежит в `public/media/hero-scroll*` (1080p/720p, MP4+WebM, GOP 4 для плавной перемотки, постеры WebP).
 - **Сейчас на странице только первый экран** (`app/page.tsx`). Остальные секции готовы в `components/` — подключаются импортом.
 - **Форма записи**: без бэкенда открывает WhatsApp с готовым текстом заявки. Чтобы заявки приходили на сервер/в Telegram-бота/CRM, задайте `NEXT_PUBLIC_BOOKING_ENDPOINT` (POST JSON: name, phone, service, datetime) при сборке.
 

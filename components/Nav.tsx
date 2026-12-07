@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { brand, nav } from "@/content/site";
+import { brand, heroVariant, nav } from "@/content/site";
 import { EASE } from "@/lib/gsap";
 
 export default function Nav() {
@@ -15,7 +15,7 @@ export default function Nav() {
       <motion.header
         className="fixed inset-x-0 top-0 z-50 text-cream mix-blend-difference"
         initial={{ opacity: 0, y: -16 }} animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1.6, ease: EASE, delay: 2.2 }}
+        transition={{ duration: 1.6, ease: EASE, delay: heroVariant === "curtain" ? 3.8 : heroVariant === "arch" ? 2.2 : 0.4 }}
       >
         <nav className="grid grid-cols-[1fr_auto_1fr] items-center px-5 py-5 md:px-10 md:py-7" aria-label="Основная навигация">
           <ul className="caption hidden gap-8 md:flex">

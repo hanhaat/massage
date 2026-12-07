@@ -45,14 +45,19 @@ export const nav = {
   close: "Закрыть",
 };
 
+/** Hero variant: "scroll" (Kling video, scroll-scrubbed, default) | "editorial" | "curtain" | "arch" */
+export const heroVariant: "scroll" | "editorial" | "curtain" | "arch" = "scroll";
+
 export const hero = {
   heading: "возвращение к балансу",
+  lead: "Оставьте тяжесть мира за дверью. Вы заслуживаете отдыха — ваше тело слушает.",
   subline: "Массаж и телесные практики",
   location: "Томск · ежедневно 10—21", // PLACEHOLDER
+  sideNote: "Тёплые руки · тихий свет · время для себя",
 };
 
 export const manifesto = {
-  text: "Мы не спешим. Час тишины, тёплые руки и время, которое принадлежит только вам",
+  text: "Выйдите из шума в пространство, созданное для полного восстановления. Мы снимаем напряжение современной жизни, чтобы вы наконец могли дышать, отдыхать и восстанавливаться.",
 };
 
 export const about = {
