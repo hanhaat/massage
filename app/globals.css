@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+/* Gilroy (commercial, Radomir Tinkov) — put licensed .woff2 files into /public/fonts.
+   Missing files → browser silently uses Manrope fallback. */
+@font-face { font-family: "Gilroy"; src: url("/fonts/Gilroy-Thin.woff2") format("woff2"); font-weight: 100; font-display: swap; }
+@font-face { font-family: "Gilroy"; src: url("/fonts/Gilroy-UltraLight.woff2") format("woff2"); font-weight: 200; font-display: swap; }
+@font-face { font-family: "Gilroy"; src: url("/fonts/Gilroy-Light.woff2") format("woff2"); font-weight: 300; font-display: swap; }
+@font-face { font-family: "Gilroy"; src: url("/fonts/Gilroy-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Gilroy"; src: url("/fonts/Gilroy-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+
+@theme {
+  --color-blush: #F3E6E0;
+  --color-night: #14100E;
+  --color-ink: #1E1915;
+  --color-cream: #EFE4D6;
+  --color-muted: #8C7B70;
+  --font-display: "Gilroy", var(--font-fallback), system-ui, sans-serif;
+  --font-sans: "Gilroy", var(--font-fallback), system-ui, sans-serif;
+  --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html { background: var(--color-blush); color: var(--color-ink); }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+::selection { background: var(--color-muted); color: var(--color-blush); }
+
+/* Typography primitives */
+.display {
+  font-family: var(--font-display);
+  font-weight: 200;
+  text-transform: lowercase;
+  letter-spacing: 0.01em;
+  line-height: 0.95;
+}
+.caption {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  line-height: 1.7;
+}
+@media (min-width: 768px) { .caption { font-size: 12px; } }
+
+.link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 100% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  padding-bottom: 4px;
+  transition: background-size 0.8s var(--ease-calm);
+}
+.link-underline:hover { background-size: 0% 1px; background-position: 100% 100%; }
+
+/* Signature arch / pill mask */
+.arch { border-radius: 999px 999px 0 0; overflow: hidden; }
+
+/* Hero video soft edges */
+.radial-fade {
+  -webkit-mask-image: radial-gradient(ellipse 60% 60% at 50% 50%, #000 55%, transparent 100%);
+  mask-image: radial-gradient(ellipse 60% 60% at 50% 50%, #000 55%, transparent 100%);
+}
+
+@keyframes breathe { from { transform: scale(1); } to { transform: scale(1.035); } }
+
+/* Ken Burns */
+@keyframes kenburns { from { transform: scale(1); } to { transform: scale(1.08); } }
+.kenburns { animation: kenburns 20s var(--ease-calm) infinite alternate; }
+
+/* Underline-only inputs */
+.field {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-cream) 35%, transparent);
+  padding: 14px 0 10px;
+  color: var(--color-cream);
+  font-size: 16px; /* prevents iOS zoom */
+  border-radius: 0;
+  outline: none;
+  transition: border-color 0.8s var(--ease-calm);
+  -webkit-appearance: none;
+  appearance: none;
+}
+.field:focus { border-bottom-color: var(--color-cream); }
+.field::placeholder { color: color-mix(in srgb, var(--color-cream) 40%, transparent); }
+.field option { color: var(--color-ink); }
+input[type="datetime-local"].field::-webkit-calendar-picker-indicator { filter: invert(0.9); opacity: 0.5; }
+
+/* Custom cursor only for fine pointers */
+@media (hover: hover) and (pointer: fine) {
+  html.has-cursor, html.has-cursor * { cursor: none !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kenburns { animation: none; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
