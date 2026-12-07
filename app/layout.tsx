@@ -1,13 +1,21 @@
 import type { Metadata, Viewport } from "next";
-import { Montserrat, Poiret_One } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { brand } from "@/content/site";
 import SmoothScroll from "@/components/SmoothScroll";
 import Cursor from "@/components/Cursor";
 
-// Thin geometric display with Cyrillic, closest free match to the reference heading
-const poiret = Poiret_One({ subsets: ["latin", "cyrillic"], weight: "400", variable: "--font-poiret", display: "swap" });
-const montserrat = Montserrat({ subsets: ["latin", "cyrillic"], weight: ["400", "500", "600"], variable: "--font-mont", display: "swap" });
+// Gilroy (licensed by the client). Subset to Latin + Cyrillic, only the weights in use.
+const gilroy = localFont({
+  src: [
+    { path: "./fonts/Gilroy-Light.woff2", weight: "300", style: "normal" },
+    { path: "./fonts/Gilroy-Regular.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/Gilroy-Medium.woff2", weight: "500", style: "normal" },
+  ],
+  variable: "--font-gilroy",
+  display: "swap",
+  fallback: ["system-ui", "Helvetica Neue", "Arial", "sans-serif"],
+});
 
 export const metadata: Metadata = {
   title: `${brand.name} — массаж в Томске`,
@@ -19,7 +27,7 @@ export const viewport: Viewport = { themeColor: "#F3E6E0", width: "device-width"
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ru" className={`${poiret.variable} ${montserrat.variable}`}>
+    <html lang="ru" className={gilroy.variable}>
       <body>
         <SmoothScroll />
         <Cursor />

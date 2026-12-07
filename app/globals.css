@@ -7,8 +7,8 @@
   --color-ink: #1E1915;
   --color-cream: #EFE4D6;
   --color-muted: #8C7B70;
-  --font-display: var(--font-poiret), system-ui, sans-serif;
-  --font-sans: var(--font-mont), system-ui, sans-serif;
+  --font-display: var(--font-gilroy), system-ui, sans-serif;
+  --font-sans: var(--font-gilroy), system-ui, sans-serif;
   --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -24,9 +24,9 @@ body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
 /* Typography primitives */
 .display {
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: 300;
   text-transform: lowercase;
-  letter-spacing: 0.02em;
+  letter-spacing: -0.01em;
   line-height: 0.95;
 }
 .caption {
