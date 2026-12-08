@@ -63,15 +63,16 @@ export default function HeroStage({ layout }: { layout: StageLayout }) {
       defaults: { ease: "none" },
     });
     tl.to(hint.current, { opacity: 0, y: -10, duration: 0.06 }, 0)
-      .fromTo(zoom.current, { scale: 1 }, { scale: ZOOM, ease: "power1.inOut", duration: 1 - OPEN_END }, OPEN_END);
+      .fromTo(zoom.current, { scale: 1, transformOrigin: mobile ? "55% 90%" : HANDS }, { scale: mobile ? 1.45 : ZOOM, ease: "power1.inOut", duration: 1 - OPEN_END }, OPEN_END);
 
     if (layout === "stage") {
       tl.fromTo(frame.current, { scale: 1.06 }, { scale: 1, duration: OPEN_END }, 0)
         .fromTo(head.current, { opacity: 0, y: 40, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.15 }, 0.5);
     }
     if (layout === "window") {
-      const from = mobile ? "inset(22% 16% 22% 16% round 999px 999px 0px 0px)" : "inset(16% 37% 12% 37% round 999px 999px 0px 0px)";
-      tl.fromTo(frame.current, { clipPath: from }, { clipPath: "inset(0% 0% 0% 0% round 0px 0px 0px 0px)", duration: 0.55, ease: "power2.inOut" }, 0)
+      const from = mobile ? "inset(36% 10% 14% 10% round 999px 999px 0px 0px)" : "inset(16% 37% 12% 37% round 999px 999px 0px 0px)";
+      const to = mobile ? "inset(8% 0% 20% 0% round 0px 0px 0px 0px)" : "inset(0% 0% 0% 0% round 0px 0px 0px 0px)";
+      tl.fromTo(frame.current, { clipPath: from }, { clipPath: to, duration: 0.55, ease: "power2.inOut" }, 0)
         .to(bigTitle.current, { opacity: 0, scale: 0.94, filter: "blur(8px)", duration: 0.35 }, 0.15)
         .fromTo(head.current, { opacity: 0, y: 40, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.15 }, 0.55);
     }
@@ -92,8 +93,8 @@ export default function HeroStage({ layout }: { layout: StageLayout }) {
       {!still && (
         <video ref={video} muted playsInline preload="auto" aria-hidden
           className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${ready ? "opacity-100" : "opacity-0"}`}>
-          <source src={asset("/media/hero-scroll-720.webm")} type="video/webm" media="(max-width: 767px)" />
-          <source src={asset("/media/hero-scroll-720.mp4")} type="video/mp4" media="(max-width: 767px)" />
+          {layout !== "window" && <source src={asset("/media/hero-scroll-720.webm")} type="video/webm" media="(max-width: 767px)" />}
+          {layout !== "window" && <source src={asset("/media/hero-scroll-720.mp4")} type="video/mp4" media="(max-width: 767px)" />}
           <source src={asset("/media/hero-scroll.webm")} type="video/webm" />
           <source src={asset("/media/hero-scroll.mp4")} type="video/mp4" />
         </video>
@@ -130,7 +131,7 @@ export default function HeroStage({ layout }: { layout: StageLayout }) {
   } else if (layout === "window") {
     body = (
       <>
-        <h2 ref={bigTitle} aria-hidden className="display pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 text-center text-[17vw] leading-[0.9] text-wine-soft md:text-[12vw]">
+        <h2 ref={bigTitle} aria-hidden className="display pointer-events-none absolute inset-x-0 top-[13vh] px-5 text-center text-[13vw] leading-[0.95] text-wine-soft md:top-1/2 md:-translate-y-1/2 md:px-0 md:text-[12vw] md:leading-[0.9]">
           {hero.heading}
         </h2>
         <div ref={frame} data-cursor="media" className="absolute inset-0 overflow-hidden"
@@ -138,7 +139,7 @@ export default function HeroStage({ layout }: { layout: StageLayout }) {
           {media}
           <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-night/90 to-transparent" />
         </div>
-        <div ref={head} className="absolute inset-x-0 bottom-[8vh] px-5 text-center text-[11vw] md:text-[4.4vw] [&_p]:mx-auto" style={still ? undefined : { opacity: 0 }}>{heading}</div>
+        <div ref={head} className="absolute inset-x-0 bottom-[7vh] px-5 text-center text-[9vw] md:bottom-[8vh] md:text-[4.4vw] [&_p]:mx-auto" style={still ? undefined : { opacity: 0 }}>{heading}</div>
       </>
     );
   } else {
