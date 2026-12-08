@@ -24,7 +24,7 @@ export default function Nav() {
             ))}
           </ul>
           <button className="caption justify-self-start md:hidden" onClick={() => setOpen(true)} aria-expanded={open}>{nav.menu}</button>
-          <a href="#top" className="display text-2xl tracking-[0.08em] md:text-3xl">{brand.name}</a>
+          <a href={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/`} className="display text-2xl tracking-[0.08em] md:text-3xl">{brand.name}</a>
           <a href="#contact" className="caption link-underline justify-self-end">{nav.cta}</a>
         </nav>
       </motion.header>

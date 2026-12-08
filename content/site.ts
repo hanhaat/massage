@@ -45,8 +45,16 @@ export const nav = {
   close: "Закрыть",
 };
 
-/** Hero variant: "scroll" (Kling video, scroll-scrubbed, default) | "editorial" | "curtain" | "arch" */
-export const heroVariant: "scroll" | "editorial" | "curtain" | "arch" = "scroll";
+/** Default hero. New (dark, push-in to hands): "stage" | "window" | "split". Older: "scroll" | "editorial" | "curtain" | "arch" */
+export const heroVariant: "stage" | "window" | "split" | "scroll" | "editorial" | "curtain" | "arch" = "stage";
+
+/** Variants offered to the client for comparison: /v/1/, /v/2/, /v/3/ */
+export const heroOptions = [
+  { n: 1, id: "stage", label: "Сцена" },
+  { n: 2, id: "window", label: "Окно" },
+  { n: 3, id: "split", label: "Сплит" },
+] as const;
+export const showVariantSwitcher = true; // turn off once the client picks
 
 export const hero = {
   heading: "возвращение к балансу",

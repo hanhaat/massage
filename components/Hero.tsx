@@ -3,11 +3,15 @@ import HeroArch from "./HeroArch";
 import HeroCurtain from "./HeroCurtain";
 import HeroEditorial from "./HeroEditorial";
 import HeroScroll from "./HeroScroll";
+import HeroStage from "./HeroStage";
 
-/** Switch in content/site.ts → heroVariant */
-export default function Hero() {
-  if (heroVariant === "arch") return <HeroArch />;
-  if (heroVariant === "curtain") return <HeroCurtain />;
-  if (heroVariant === "editorial") return <HeroEditorial />;
-  return <HeroScroll />;
+type V = typeof heroVariant;
+
+/** Default from content/site.ts → heroVariant; /v/[n]/ pages pass an explicit variant */
+export default function Hero({ variant = heroVariant }: { variant?: V }) {
+  if (variant === "arch") return <HeroArch />;
+  if (variant === "curtain") return <HeroCurtain />;
+  if (variant === "editorial") return <HeroEditorial />;
+  if (variant === "scroll") return <HeroScroll />;
+  return <HeroStage layout={variant} />;
 }

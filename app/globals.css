@@ -3,10 +3,13 @@
 
 @theme {
   --color-blush: #F5E6E1;
-  --color-night: #14100E;
+  --color-night: #0E0809;
+  --color-wine-deep: #1E0C0F;
+  --color-wine: #3A141A;
+  --color-wine-soft: #6B2630;
   --color-ink: #1E1915;
   --color-cream: #EFE4D6;
-  --color-muted: #8C7B70;
+  --color-muted: #A07F7C;
   --font-display: var(--font-gilroy), system-ui, sans-serif;
   --font-sans: var(--font-gilroy), system-ui, sans-serif;
   --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
@@ -58,6 +61,22 @@ body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
   -webkit-mask-composite: source-in;
   mask-image: linear-gradient(to right, transparent 0, #000 10%, #000 90%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 28%);
   mask-composite: intersect;
+}
+
+/* Stage hero: edges dissolve into the dark page */
+.stage-edges {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 10%, #000 85%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 10%, #000 85%, transparent 100%);
+  mask-composite: intersect;
+}
+/* Colour grade: pull the grey footage toward burgundy + warm skin */
+.grade {
+  background:
+    radial-gradient(75% 75% at 50% 45%, transparent 50%, rgba(14, 8, 9, 0.4) 100%),
+    linear-gradient(rgba(150, 52, 62, 0.42), rgba(110, 34, 44, 0.42));
+  mix-blend-mode: multiply;
+  pointer-events: none;
 }
 
 /* Scroll hero: dissolve all edges into the dark page */
