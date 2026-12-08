@@ -70,11 +70,10 @@ body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
   mask-image: linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 10%, #000 85%, transparent 100%);
   mask-composite: intersect;
 }
-/* Colour grade: pull the grey footage toward burgundy + warm skin */
+/* Vignette over footage */
 .grade {
   background:
-    radial-gradient(75% 75% at 50% 45%, transparent 50%, rgba(14, 8, 9, 0.4) 100%),
-    linear-gradient(rgba(150, 52, 62, 0.42), rgba(110, 34, 44, 0.42));
+    radial-gradient(80% 80% at 50% 50%, transparent 55%, rgba(14, 8, 9, 0.55) 100%);
   mix-blend-mode: multiply;
   pointer-events: none;
 }

@@ -17,9 +17,9 @@ export type StageLayout = "stage" | "window" | "split";
  * split  — text column left, tall frame right
  * Video: /media/hero-scroll(-720).{webm,mp4}. HANDS = hands position in the last frame (% of video).
  */
-const HANDS = "51% 47%";
+const HANDS = "55% 77%";
 const OPEN_END = 0.7;
-const ZOOM = 2.3;
+const ZOOM = 2.1;
 
 export default function HeroStage({ layout }: { layout: StageLayout }) {
   const section = useRef<HTMLElement>(null);
@@ -98,7 +98,7 @@ export default function HeroStage({ layout }: { layout: StageLayout }) {
           <source src={asset("/media/hero-scroll.mp4")} type="video/mp4" />
         </video>
       )}
-      {/* grade toward the studio's burgundy tiles */}
+      {/* soft vignette (footage is already graded in the studio's burgundy) */}
       <div aria-hidden className="grade absolute inset-0" />
     </div>
   );
@@ -146,7 +146,7 @@ export default function HeroStage({ layout }: { layout: StageLayout }) {
       <div className="flex h-full flex-col justify-center">
         <div ref={frame} data-cursor="media" className="stage-edges relative aspect-video w-full overflow-hidden md:absolute md:inset-x-0 md:bottom-0 md:top-[9vh] md:aspect-auto">
           {media}
-          <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-night/80 to-transparent" />
+          <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-night/90 via-night/40 to-transparent" />
         </div>
         <div ref={head} className="relative z-10 mt-8 px-5 text-center text-[11vw] md:absolute md:inset-x-0 md:bottom-[7vh] md:mt-0 md:text-[4.4vw] [&_p]:mx-auto" style={still ? undefined : { opacity: 0 }}>{heading}</div>
       </div>
