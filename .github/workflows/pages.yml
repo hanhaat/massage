@@ -39,5 +39,9 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      # While Pages source is still "Deploy from a branch", GitHub also runs its own Jekyll
+      # build on every push and can overwrite this deploy. Wait so ours lands last.
+      # Remove once Settings → Pages → Source = GitHub Actions.
+      - run: sleep 75
       - id: deployment
         uses: actions/deploy-pages@v4
