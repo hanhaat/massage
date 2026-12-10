@@ -185,7 +185,7 @@ export default function IntroHero({ header }: { header: HeaderLayout }) {
           <div ref={veil} aria-hidden className="pointer-events-none absolute inset-0 bg-night/55" style={still ? { opacity: 0 } : undefined} />
 
           <div ref={slogan} className="absolute inset-x-0 bottom-[11vh] px-5 text-center md:bottom-[9vh]">
-            <p className="font-light leading-[1.05] tracking-[-0.01em] text-[10.5vw] md:text-[4.6vw]">
+            <p className="font-light leading-[1.05] tracking-[-0.01em] text-[7.5vw] md:text-[2.8vw]">
               {studio.slogan.map((w, i) => (
                 <span key={i} data-word className="inline-block" style={still ? undefined : { opacity: 0 }}>
                   {w}{i < studio.slogan.length - 1 ? " " : ""}
