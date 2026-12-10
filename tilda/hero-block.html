@@ -40,9 +40,12 @@
 .mm-stage video.is-ready{opacity:1}
 .mm-shade{position:absolute;left:0;right:0;bottom:0;height:50%;background:linear-gradient(to top,rgba(14,8,9,.9),rgba(14,8,9,.4),transparent)}
 .mm-veil{position:absolute;inset:0;background:rgba(14,8,9,.55);pointer-events:none}
-.mm-slogan{position:absolute;left:0;right:0;bottom:11vh;padding:0 20px;text-align:center;font-weight:300;line-height:1.05;letter-spacing:-.01em;font-size:7.5vw}
+.mm-bottom{position:absolute;left:0;right:0;bottom:11vh;padding:0 20px;display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center}
+.mm-slogan{font-weight:300;line-height:1.05;letter-spacing:-.01em;font-size:7.5vw}
+.mm-btn{display:inline-flex;align-items:center;justify-content:center;width:236px;height:59px;border-radius:30px;background:#FF0000;color:#fff !important;font-family:"Gilroy","MM Gilroy",Arial,sans-serif;font-size:16px;font-weight:600;text-transform:uppercase;opacity:0;transition:background-color .2s ease-in-out}
+.mm-btn:hover{background:#e00000}
 .mm-slogan span{display:inline-block;opacity:0}
-@media (min-width:768px){.mm-slogan{bottom:9vh;font-size:2.8vw}}
+@media (min-width:768px){.mm-bottom{bottom:9vh}.mm-slogan{font-size:2.8vw}}
 .mm-hint{position:absolute;left:0;right:0;bottom:80px;text-align:center;color:rgba(239,228,214,.7)}
 @media (min-width:768px){.mm-hint{bottom:64px}}
 /* intro text */
@@ -60,7 +63,7 @@
 .mm-overlay li{margin-bottom:16px}
 .mm-overlay .mm-contacts{display:block;margin-top:auto}
 /* reduced motion: static */
-#mm-hero.mm-still .mm-header-bg,#mm-hero.mm-still .mm-items,#mm-hero.mm-still .mm-slogan span{opacity:1}
+#mm-hero.mm-still .mm-header-bg,#mm-hero.mm-still .mm-items,#mm-hero.mm-still .mm-slogan span,#mm-hero.mm-still .mm-btn{opacity:1}
 #mm-hero.mm-still .mm-veil,#mm-hero.mm-still .mm-hint,#mm-hero.mm-still video{display:none}
 #mm-hero.mm-still .mm-logo{left:20px;top:12px;width:118px;transform:none}
 </style>
@@ -91,7 +94,10 @@
     <div class="mm-shade"></div>
   </div>
   <div class="mm-veil"></div>
-  <p class="mm-slogan"><span>Перезагрузим.</span> <span>Расслабим.</span> <span>Починим.</span></p>
+  <div class="mm-bottom">
+    <a class="mm-btn" href="https://beauty.dikidi.net/record/376353?p=0.pi">Онлайн запись</a>
+    <p class="mm-slogan"><span>Перезагрузим.</span> <span>Расслабим.</span> <span>Починим.</span></p>
+  </div>
   <p class="mm-hint mm-caption">листайте</p>
 </section>
 
@@ -99,7 +105,7 @@
   <div class="mm-intro-in">
     <p>Пора узнать, каким должен быть идеальный массаж — глубокий, гармоничный, преображающий тело и разум. Добро пожаловать в «Массажную мастерскую», где каждая деталь создана для вашего абсолютного расслабления.</p>
     <p>Приходите к нам, чтобы оказаться на настоящем сеансе массажа, где вас ждет полный сервис, как это и должно быть: чистое полотенце, душ, музыка, аромасвечи, масла, кремы и сильные, опытные руки массажиста.</p>
-    <p><a class="mm-cta mm-caption" href="#contacts">Записаться</a></p>
+    <p><a class="mm-cta mm-caption" href="https://beauty.dikidi.net/record/376353" target="_blank" rel="noopener">Записаться</a></p>
   </div>
 </section>
 
@@ -116,8 +122,8 @@
 
   /* ── content (edit here) ── */
   var MENU = [
-    ["О нас", "#about"], ["Услуги и цены", "#services"], ["Спа программы", "#spa"], ["Специалисты", "#specialists"],
-    ["Сертификаты", "#certificates"], ["Наша студия", "#studio"], ["Вакансии", "#vacancies"], ["Контакты", "#contacts"]
+    ["О нас", "/#about"], ["Услуги и цены", "/#services"], ["Спа программы", "/#SPA"], ["Специалисты", "/#team"],
+    ["Сертификаты", "/#cert"], ["Наша студия", "/#ourstudio"], ["Вакансии", "/page37284441.html"], ["Контакты", "/#contact"]
   ];
   var CONTACTS = '<a href="tel:+79539212323">+7 (953) 921 23 23</a><p>г. Томск, ул. Вершинина 17А</p><p>ежедневно 10:00–21:00</p>';
 
@@ -195,6 +201,7 @@
     root.querySelectorAll(".mm-slogan span").forEach(function (w, i) {
       tl.fromTo(w, { opacity: 0, y: 30, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.06 }, 0.76 + i * 0.06);
     });
+    tl.fromTo(root.querySelector(".mm-btn"), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.06 }, 0.72);
     tl.to({}, { duration: Math.max(0, 1 - tl.duration()) });
 
     /* Tilda lays blocks out late (fonts, lazy images) — re-measure once everything is in */
