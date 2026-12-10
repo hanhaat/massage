@@ -118,10 +118,10 @@ export default function IntroHero({ header }: { header: HeaderLayout }) {
             <div ref={slot} className="h-[34px] w-[118px] shrink-0 md:h-[44px] md:w-[152px]">
               <button aria-label={studio.name} onClick={toTop} className="h-full w-full" />
             </div>
-            <div ref={headerItems} className="flex flex-1 items-center justify-end gap-6 lg:justify-between" style={still ? undefined : { opacity: 0 }}>
-              {menu("hidden flex-wrap items-center gap-x-6 gap-y-1 text-[14px] lg:flex xl:gap-x-8")}
-              <div className="hidden lg:block">{contacts}</div>
-              <button className="caption lg:hidden" onClick={() => setMenuOpen(true)}>Меню</button>
+            <div ref={headerItems} className="flex flex-1 items-center justify-end gap-6 lg:gap-8" style={still ? undefined : { opacity: 0 }}>
+              {menu("hidden flex-1 flex-nowrap items-center justify-center gap-x-7 whitespace-nowrap text-[14px] xl:flex 2xl:gap-x-9")}
+              <div className="hidden xl:block">{contacts}</div>
+              <button className="caption xl:hidden" onClick={() => setMenuOpen(true)}>Меню</button>
             </div>
           </div>
         ) : (
