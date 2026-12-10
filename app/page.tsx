@@ -8,7 +8,7 @@ export default function Page() {
   const current = heroOptions.find((o) => o.id === heroVariant)?.n ?? 0;
   return (
     <>
-      <Nav />
+      {!String(heroVariant).startsWith("intro") && <Nav />}
       <main><Hero /></main>
       <VariantSwitcher current={current} />
     </>

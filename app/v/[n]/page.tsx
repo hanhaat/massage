@@ -13,7 +13,7 @@ export default async function VariantPage({ params }: { params: Promise<{ n: str
   const opt = heroOptions.find((o) => String(o.n) === n) ?? heroOptions[0];
   return (
     <>
-      <Nav />
+      {!String(opt.id).startsWith("intro") && <Nav />}
       <main><Hero variant={opt.id} /></main>
       <VariantSwitcher current={opt.n} />
     </>

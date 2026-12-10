@@ -46,14 +46,29 @@ export const nav = {
 };
 
 /** Default hero. New (dark, push-in to hands): "stage" | "window" | "split". Older: "scroll" | "editorial" | "curtain" | "arch" */
-export const heroVariant: "stage" | "window" | "split" | "scroll" | "editorial" | "curtain" | "arch" = "stage";
+export const heroVariant: "introLeft" | "introCenter" | "stage" | "window" | "split" | "scroll" | "editorial" | "curtain" | "arch" = "introLeft";
 
-/** Variants offered to the client for comparison: /v/1/, /v/2/, /v/3/ */
+/** Drafts offered for comparison: /v/1/, /v/2/ (client chose "stage"; these differ by header layout) */
 export const heroOptions = [
-  { n: 1, id: "stage", label: "Сцена" },
-  { n: 2, id: "window", label: "Окно" },
-  { n: 3, id: "split", label: "Сплит" },
+  { n: 1, id: "introLeft", label: "Лого слева" },
+  { n: 2, id: "introCenter", label: "Лого по центру" },
 ] as const;
+
+/** Real studio data (from the client, 2026-12-10) */
+export const studio = {
+  name: "Массажная мастерская",
+  logo: "/media/logo.png",
+  menu: ["О нас", "Услуги и цены", "Спа программы", "Специалисты", "Сертификаты", "Наша студия", "Вакансии", "Контакты"],
+  phone: "+7 (953) 921 23 23",
+  phoneHref: "tel:+79539212323",
+  address: "г. Томск, ул. Вершинина 17А",
+  hours: "ежедневно 10:00–21:00",
+  slogan: ["Перезагрузим.", "Расслабим.", "Починим."],
+  intro: [
+    "Пора узнать, каким должен быть идеальный массаж — глубокий, гармоничный, преображающий тело и разум. Добро пожаловать в «Массажную мастерскую», где каждая деталь создана для вашего абсолютного расслабления.",
+    "Приходите к нам, чтобы оказаться на настоящем сеансе массажа, где вас ждет полный сервис, как это и должно быть: чистое полотенце, душ, музыка, аромасвечи, масла, кремы и сильные, опытные руки массажиста.",
+  ],
+};
 export const showVariantSwitcher = true; // turn off once the client picks
 
 export const hero = {
