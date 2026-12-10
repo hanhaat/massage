@@ -1,0 +1,206 @@
+<!--
+  «Массажная мастерская» — первый экран для Tilda (блок T123 «HTML-код»).
+  Вставить целиком в один блок T123. Все файлы (видео, лого, шрифты, GSAP) лежат по адресу в data-base.
+  Чтобы переехать на другой хостинг — поменять только data-base у #mm-hero.
+-->
+<div id="mm-hero" data-base="https://hanhaat.github.io/massage/tilda/">
+<style>
+@font-face{font-family:"MM Gilroy";src:url("https://hanhaat.github.io/massage/tilda/fonts/Gilroy-Light.woff2") format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:"MM Gilroy";src:url("https://hanhaat.github.io/massage/tilda/fonts/Gilroy-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"MM Gilroy";src:url("https://hanhaat.github.io/massage/tilda/fonts/Gilroy-Medium.woff2") format("woff2");font-weight:500;font-display:swap}
+#mm-hero{--night:#0E0809;--wine:#1E0C0F;--cream:#EFE4D6;font-family:"MM Gilroy","Gilroy",Arial,sans-serif;color:var(--cream);background:var(--night);-webkit-font-smoothing:antialiased}
+:where(#mm-hero) *{box-sizing:border-box;margin:0;padding:0}
+:where(#mm-hero) a{color:inherit;text-decoration:none}
+:where(#mm-hero) ul{list-style:none}
+:where(#mm-hero) button{background:none;border:0;color:inherit;font:inherit;cursor:pointer}
+.mm-caption{font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+/* header */
+.mm-header{position:fixed;left:0;right:0;top:0;z-index:9990}
+.mm-header-bg{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(14,8,9,.95),rgba(14,8,9,.7));-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);opacity:0}
+.mm-header-row{position:relative;display:flex;align-items:center;gap:32px;padding:12px 20px}
+.mm-slot{flex:0 0 auto;width:118px;height:34px}
+.mm-slot a{display:block;width:100%;height:100%}
+.mm-items{flex:1;display:flex;align-items:center;justify-content:flex-end;gap:32px;opacity:0}
+.mm-menu{display:none;flex:1;justify-content:center;gap:28px;white-space:nowrap;font-size:14px}
+.mm-menu a{opacity:.85;transition:opacity .4s}.mm-menu a:hover{opacity:1}
+.mm-contacts{display:none;font-size:12px;line-height:1.45;color:rgba(239,228,214,.8)}
+.mm-contacts a{display:block;font-size:13px;font-weight:500;color:var(--cream)}
+@media (min-width:768px){.mm-header-row{padding:12px 32px}.mm-slot{width:152px;height:44px}}
+@media (min-width:1280px){.mm-menu,.mm-contacts{display:flex}.mm-contacts{display:block}.mm-burger{display:none}}
+@media (min-width:1536px){.mm-menu{gap:36px}}
+/* flying logo */
+.mm-logo{position:fixed;left:50%;top:44%;z-index:9995;width:78vw;max-width:760px;pointer-events:none;transform:translate(-50%,-50%);transform-origin:50% 50%;will-change:transform}
+@media (min-width:768px){.mm-logo{width:52vw}}
+/* stage */
+.mm-pin{position:relative;height:100vh;height:100svh;overflow:hidden;background:var(--night)}
+.mm-stage{position:absolute;left:0;right:0;bottom:0;top:12vh;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 8%,#000 92%,transparent),linear-gradient(to right,transparent,#000 6%,#000 94%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,transparent,#000 8%,#000 92%,transparent),linear-gradient(to right,transparent,#000 6%,#000 94%,transparent);mask-composite:intersect}
+@media (min-width:768px){.mm-stage{top:10vh}}
+.mm-stage img,.mm-stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mm-stage video{opacity:0;transition:opacity .7s}
+.mm-stage video.is-ready{opacity:1}
+.mm-shade{position:absolute;left:0;right:0;bottom:0;height:50%;background:linear-gradient(to top,rgba(14,8,9,.9),rgba(14,8,9,.4),transparent)}
+.mm-veil{position:absolute;inset:0;background:rgba(14,8,9,.55);pointer-events:none}
+.mm-slogan{position:absolute;left:0;right:0;bottom:11vh;padding:0 20px;text-align:center;font-weight:300;line-height:1.05;letter-spacing:-.01em;font-size:7.5vw}
+.mm-slogan span{display:inline-block;opacity:0}
+@media (min-width:768px){.mm-slogan{bottom:9vh;font-size:2.8vw}}
+.mm-hint{position:absolute;left:0;right:0;bottom:80px;text-align:center;color:rgba(239,228,214,.7)}
+@media (min-width:768px){.mm-hint{bottom:64px}}
+/* intro text */
+.mm-intro{background:var(--wine);padding:14vh 20px;text-align:center}
+.mm-intro-in{max-width:760px;margin:0 auto}
+.mm-intro p{font-size:17px;line-height:1.65;color:rgba(239,228,214,.85);margin-bottom:24px;opacity:0;transform:translateY(24px);transition:opacity 1.2s cubic-bezier(.22,1,.36,1),transform 1.2s cubic-bezier(.22,1,.36,1)}
+.mm-intro .is-in{opacity:1;transform:none}
+.mm-intro .mm-cta{display:inline-block;margin-top:24px;padding-bottom:3px;border-bottom:1px solid rgba(239,228,214,.5)}
+@media (min-width:768px){.mm-intro{padding:14vh 8vw}.mm-intro p{font-size:19px}}
+/* mobile menu */
+.mm-overlay{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;padding:20px;background:var(--night);opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
+.mm-overlay.is-open{opacity:1;visibility:visible}
+.mm-overlay .mm-close{align-self:flex-end}
+.mm-overlay ul{margin-top:40px;font-size:26px;font-weight:300}
+.mm-overlay li{margin-bottom:16px}
+.mm-overlay .mm-contacts{display:block;margin-top:auto}
+/* reduced motion: static */
+#mm-hero.mm-still .mm-header-bg,#mm-hero.mm-still .mm-items,#mm-hero.mm-still .mm-slogan span{opacity:1}
+#mm-hero.mm-still .mm-veil,#mm-hero.mm-still .mm-hint,#mm-hero.mm-still video{display:none}
+#mm-hero.mm-still .mm-logo{left:20px;top:12px;width:118px;transform:none}
+</style>
+
+<header class="mm-header">
+  <div class="mm-header-bg"></div>
+  <div class="mm-header-row">
+    <div class="mm-slot"><a href="#" data-mm-top aria-label="Массажная мастерская"></a></div>
+    <div class="mm-items">
+      <ul class="mm-menu" data-mm-menu></ul>
+      <div class="mm-contacts" data-mm-contacts></div>
+      <button class="mm-burger mm-caption" type="button" data-mm-open>Меню</button>
+    </div>
+  </div>
+</header>
+
+<img class="mm-logo" alt="Массажная мастерская" src="https://hanhaat.github.io/massage/tilda/media/logo.png">
+
+<section class="mm-pin">
+  <div class="mm-stage">
+    <img alt="" fetchpriority="high" src="https://hanhaat.github.io/massage/tilda/media/hero-poster.webp">
+    <video muted playsinline preload="auto" aria-hidden="true">
+      <source data-src="media/hero-m.webm" type="video/webm" media="(max-width: 767px)">
+      <source data-src="media/hero-m.mp4" type="video/mp4" media="(max-width: 767px)">
+      <source data-src="media/hero.webm" type="video/webm">
+      <source data-src="media/hero.mp4" type="video/mp4">
+    </video>
+    <div class="mm-shade"></div>
+  </div>
+  <div class="mm-veil"></div>
+  <p class="mm-slogan"><span>Перезагрузим.</span> <span>Расслабим.</span> <span>Починим.</span></p>
+  <p class="mm-hint mm-caption">листайте</p>
+</section>
+
+<section class="mm-intro">
+  <div class="mm-intro-in">
+    <p>Пора узнать, каким должен быть идеальный массаж — глубокий, гармоничный, преображающий тело и разум. Добро пожаловать в «Массажную мастерскую», где каждая деталь создана для вашего абсолютного расслабления.</p>
+    <p>Приходите к нам, чтобы оказаться на настоящем сеансе массажа, где вас ждет полный сервис, как это и должно быть: чистое полотенце, душ, музыка, аромасвечи, масла, кремы и сильные, опытные руки массажиста.</p>
+    <p><a class="mm-cta mm-caption" href="#contacts">Записаться</a></p>
+  </div>
+</section>
+
+<div class="mm-overlay" data-mm-overlay>
+  <button class="mm-close mm-caption" type="button" data-mm-close>Закрыть</button>
+  <ul data-mm-menu></ul>
+  <div class="mm-contacts" data-mm-contacts></div>
+</div>
+
+<script>
+(function () {
+  var root = document.getElementById("mm-hero");
+  var BASE = root.getAttribute("data-base");
+
+  /* ── content (edit here) ── */
+  var MENU = [
+    ["О нас", "#about"], ["Услуги и цены", "#services"], ["Спа программы", "#spa"], ["Специалисты", "#specialists"],
+    ["Сертификаты", "#certificates"], ["Наша студия", "#studio"], ["Вакансии", "#vacancies"], ["Контакты", "#contacts"]
+  ];
+  var CONTACTS = '<a href="tel:+79539212323">+7 (953) 921 23 23</a><p>г. Томск, ул. Вершинина 17А</p><p>ежедневно 10:00–21:00</p>';
+
+  var overlay = root.querySelector("[data-mm-overlay]");
+  root.querySelectorAll("[data-mm-menu]").forEach(function (ul) {
+    ul.innerHTML = MENU.map(function (m) { return '<li><a href="' + m[1] + '">' + m[0] + "</a></li>"; }).join("");
+  });
+  root.querySelectorAll("[data-mm-contacts]").forEach(function (el) { el.innerHTML = CONTACTS; });
+  root.querySelector("[data-mm-open]").onclick = function () { overlay.classList.add("is-open"); document.body.style.overflow = "hidden"; };
+  function closeMenu() { overlay.classList.remove("is-open"); document.body.style.overflow = ""; }
+  root.querySelector("[data-mm-close]").onclick = closeMenu;
+  overlay.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", closeMenu); });
+  root.querySelector("[data-mm-top]").onclick = function (e) { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); };
+
+  /* intro text reveal */
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } });
+  }, { threshold: 0.2 });
+  root.querySelectorAll(".mm-intro p").forEach(function (p, i) { p.style.transitionDelay = i * 0.12 + "s"; io.observe(p); });
+
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { root.classList.add("mm-still"); return; }
+
+  function load(src, cb) {
+    var s = document.createElement("script"); s.src = src; s.onload = cb; document.head.appendChild(s);
+  }
+  function ready(cb) { window.gsap && window.ScrollTrigger ? cb() : load(BASE + "js/gsap.min.js", function () { load(BASE + "js/ScrollTrigger.min.js", cb); }); }
+
+  ready(function () {
+    var gsap = window.gsap, ST = window.ScrollTrigger;
+    gsap.registerPlugin(ST);
+    var LOGO_END = 0.14, VIDEO_END = 0.82, LENGTH = 3.4; // pinned for 3.4 screens of scroll
+
+    var pin = root.querySelector(".mm-pin"), v = root.querySelector("video"), logo = root.querySelector(".mm-logo"), slot = root.querySelector(".mm-slot");
+
+    /* video: sources resolved against BASE, scrubbed by scroll */
+    v.querySelectorAll("source").forEach(function (s) { s.src = BASE + s.getAttribute("data-src"); });
+    v.load();
+    function onReady() { v.classList.add("is-ready"); }
+    if (v.readyState >= 2) onReady(); else v.addEventListener("loadeddata", onReady);
+    var p = v.play(); if (p && p.then) p.then(function () { v.pause(); }).catch(function () {});
+
+    var target = 0, current = 0;
+    (function loop() {
+      current += (target - current) * 0.1;
+      var d = v.duration;
+      if (d && isFinite(d)) {
+        var t = Math.min(d - 0.04, current * d);
+        if (Math.abs(v.currentTime - t) > 1 / 48 && !v.seeking) v.currentTime = t;
+      }
+      requestAnimationFrame(loop);
+    })();
+
+    /* logo flight: centre of screen -> header slot */
+    var d = { x: 0, y: 0, scale: 1 };
+    function measure() {
+      gsap.set(logo, { xPercent: -50, yPercent: -50, x: 0, y: 0, scale: 1 });
+      var a = logo.getBoundingClientRect(), b = slot.getBoundingClientRect();
+      d = { x: b.left + b.width / 2 - (a.left + a.width / 2), y: b.top + b.height / 2 - (a.top + a.height / 2), scale: b.width / a.width };
+    }
+    measure();
+
+    var tl = gsap.timeline({
+      defaults: { ease: "none" },
+      scrollTrigger: {
+        trigger: pin, start: "top top", end: function () { return "+=" + window.innerHeight * LENGTH; },
+        pin: true, scrub: 0.8, invalidateOnRefresh: true, onRefreshInit: measure,
+        onUpdate: function (self) { target = Math.min(1, Math.max(0, (self.progress - LOGO_END) / (VIDEO_END - LOGO_END))); }
+      }
+    });
+    tl.to(logo, { x: function () { return d.x; }, y: function () { return d.y; }, scale: function () { return d.scale; }, ease: "power2.inOut", duration: LOGO_END }, 0)
+      .to(root.querySelector(".mm-hint"), { opacity: 0, duration: 0.04 }, 0)
+      .to(root.querySelector(".mm-veil"), { opacity: 0, duration: LOGO_END }, 0)
+      .fromTo(root.querySelector(".mm-items"), { opacity: 0, y: -8 }, { opacity: 1, y: 0, duration: 0.05 }, LOGO_END - 0.04)
+      .fromTo(root.querySelector(".mm-header-bg"), { opacity: 0 }, { opacity: 1, duration: 0.05 }, LOGO_END - 0.02);
+    root.querySelectorAll(".mm-slogan span").forEach(function (w, i) {
+      tl.fromTo(w, { opacity: 0, y: 30, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.06 }, 0.76 + i * 0.06);
+    });
+    tl.to({}, { duration: Math.max(0, 1 - tl.duration()) });
+
+    /* Tilda lays blocks out late (fonts, lazy images) — re-measure once everything is in */
+    window.addEventListener("load", function () { ST.refresh(); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { ST.refresh(); });
+  });
+})();
+</script>
+</div>
