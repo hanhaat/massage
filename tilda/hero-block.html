@@ -3,7 +3,7 @@
   Вставить целиком в один блок T123. Все файлы (видео, лого, шрифты, GSAP) лежат по адресу в data-base.
   Чтобы переехать на другой хостинг — поменять только data-base у #mm-hero.
 -->
-<div id="mm-hero" data-base="https://hanhaat.github.io/massage/tilda/" data-style="c">
+<div id="mm-hero" data-base="https://hanhaat.github.io/massage/tilda/" data-style="a">
 <style>
 @font-face{font-family:"MM Gilroy";src:url("https://hanhaat.github.io/massage/tilda/fonts/Gilroy-Light.woff2") format("woff2");font-weight:300;font-display:swap}
 @font-face{font-family:"MM Gilroy";src:url("https://hanhaat.github.io/massage/tilda/fonts/Gilroy-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
@@ -161,7 +161,7 @@
 (function () {
   var root = document.getElementById("mm-hero");
   var BASE = root.getAttribute("data-base");
-  var STYLE = (location.search.match(/[?&]style=([abc])/) || [])[1] || root.getAttribute("data-style") || "c";
+  var STYLE = (location.search.match(/[?&]style=([abc])/) || [])[1] || root.getAttribute("data-style") || "a";
   root.classList.add("mm-" + STYLE);
 
   /* ── content (edit here) ── */
