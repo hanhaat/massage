@@ -40,13 +40,15 @@
 .mm-stage img,.mm-stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .mm-stage video{opacity:0;transition:opacity .7s}
 .mm-stage video.is-ready{opacity:1}
+.mm-stage::after{content:"";position:absolute;inset:0;pointer-events:none}
+@media (min-width:1024px){.mm-stage::after{background:linear-gradient(to right,rgba(14,8,9,.92),rgba(14,8,9,.55) 14%,transparent 30%,transparent 70%,rgba(14,8,9,.55) 86%,rgba(14,8,9,.92))}}
 .mm-shade{position:absolute;left:0;right:0;bottom:0;height:50%;background:linear-gradient(to top,rgba(14,8,9,.9),rgba(14,8,9,.4),transparent)}
 .mm-veil{position:absolute;inset:0;background:rgba(14,8,9,.55);pointer-events:none}
 .mm-bottom{position:absolute;left:0;right:0;bottom:11vh;padding:0 20px;display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center}
 .mm-slogan span,.mm-slogan i{display:inline-block;opacity:0}
 .mm-btn{display:inline-flex;align-items:center;justify-content:center;opacity:0;text-transform:uppercase;transition:background-color .4s,color .4s,border-color .4s}
 /* style A: thin outline button, slogan as spaced caption */
-.mm-a .mm-slogan{font-size:12px;font-weight:400;letter-spacing:.34em;text-transform:uppercase;color:rgba(239,228,214,.85)}
+.mm-a .mm-slogan{max-width:640px;line-height:1.7;text-wrap:balance;font-size:12px;font-weight:400;letter-spacing:.34em;text-transform:uppercase;color:rgba(239,228,214,.85)}
 .mm-a .mm-slogan i{display:inline-block;margin:0 .9em;font-style:normal;opacity:.5}
 .mm-a .mm-btn{height:52px;padding:0 36px;border:1px solid rgba(239,228,214,.55);border-radius:999px;background:rgba(14,8,9,.3);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:var(--cream);font-size:12px;font-weight:500;letter-spacing:.22em}
 .mm-a .mm-btn:hover{background:var(--cream);color:var(--night);border-color:var(--cream)}
@@ -98,7 +100,7 @@
   .mm-bottom{top:calc(46% + var(--vh) / 2);bottom:44px;justify-content:center;gap:16px;overflow:hidden}
   .mm-hint{bottom:20px}
   .mm-shade{display:none}
-  .mm-a .mm-slogan{font-size:10px;letter-spacing:.16em;white-space:nowrap}
+  .mm-a .mm-slogan{font-size:10px;letter-spacing:.16em;max-width:300px}
   .mm-a .mm-slogan i{margin:0 .4em}
   .mm-b .mm-slogan{font-size:16px;gap:10px;white-space:nowrap}
   .mm-b .mm-slogan::before,.mm-b .mm-slogan::after{display:none}
@@ -125,12 +127,12 @@
 
 <section class="mm-pin">
   <div class="mm-stage">
-    <img alt="" fetchpriority="high" src="https://hanhaat.github.io/massage/tilda/media/hero-poster.webp">
+    <img alt="" fetchpriority="high" src="https://hanhaat.github.io/massage/tilda/media/v2/hero-poster.webp">
     <video muted playsinline preload="auto" aria-hidden="true">
-      <source data-src="media/hero-m.webm" type="video/webm" media="(max-width: 767px)">
-      <source data-src="media/hero-m.mp4" type="video/mp4" media="(max-width: 767px)">
-      <source data-src="media/hero.webm" type="video/webm">
-      <source data-src="media/hero.mp4" type="video/mp4">
+      <source data-src="media/v2/hero-m.webm" type="video/webm" media="(max-width: 767px)">
+      <source data-src="media/v2/hero-m.mp4" type="video/mp4" media="(max-width: 767px)">
+      <source data-src="media/v2/hero.webm" type="video/webm">
+      <source data-src="media/v2/hero.mp4" type="video/mp4">
     </video>
     <div class="mm-shade"></div>
   </div>
@@ -138,7 +140,7 @@
   <div class="mm-bottom">
     <a class="mm-btn" href="https://beauty.dikidi.net/record/376353?p=0.pi">Записаться онлайн</a>
     <p class="mm-sub">Глубокий, гармоничный, преображающий тело и разум</p>
-    <p class="mm-slogan"><span>Перезагрузим</span><i>·</i><span>Расслабим</span><i>·</i><span>Починим</span></p>
+    <p class="mm-slogan"><span>Глубокий, гармоничный массаж, преображающий тело и разум</span></p>
   </div>
   <p class="mm-hint mm-caption">листайте</p>
 </section>
@@ -198,7 +200,7 @@
   ready(function () {
     var gsap = window.gsap, ST = window.ScrollTrigger;
     gsap.registerPlugin(ST);
-    var LOGO_END = 0.14, VIDEO_END = 0.82, LENGTH = 3.4; // pinned for 3.4 screens of scroll
+    var LOGO_END = 0.14, VIDEO_END = 0.82, LENGTH = 2.4; // pinned for 2.4 screens of scroll
 
     var pin = root.querySelector(".mm-pin"), v = root.querySelector("video"), logo = root.querySelector(".mm-logo"), slot = root.querySelector(".mm-slot"), slotImg = root.querySelector(".mm-slot img");
 
