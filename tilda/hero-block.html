@@ -3,7 +3,7 @@
   Вставить целиком в один блок T123. Все файлы (видео, лого, шрифты, GSAP) лежат по адресу в data-base.
   Чтобы переехать на другой хостинг — поменять только data-base у #mm-hero.
 -->
-<div id="mm-hero" data-base="https://hanhaat.github.io/massage/tilda/">
+<div id="mm-hero" data-base="https://hanhaat.github.io/massage/tilda/" data-style="a">
 <style>
 @font-face{font-family:"MM Gilroy";src:url("https://hanhaat.github.io/massage/tilda/fonts/Gilroy-Light.woff2") format("woff2");font-weight:300;font-display:swap}
 @font-face{font-family:"MM Gilroy";src:url("https://hanhaat.github.io/massage/tilda/fonts/Gilroy-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
@@ -34,6 +34,16 @@
 /* stage */
 .mm-pin{position:relative;height:100vh;height:100svh;overflow:hidden;background:var(--night)}
 .mm-stage{position:absolute;left:0;right:0;bottom:0;top:12vh;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 8%,#000 92%,transparent),linear-gradient(to right,transparent,#000 6%,#000 94%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,transparent,#000 8%,#000 92%,transparent),linear-gradient(to right,transparent,#000 6%,#000 94%,transparent);mask-composite:intersect}
+@media (max-width:767px){
+  .mm-stage{top:calc(40% - 28.125vw);bottom:auto;height:56.25vw;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 6%,#000 94%,transparent)}
+  .mm-bottom{top:calc(40% + 28.125vw + 36px);bottom:auto;gap:24px}
+  .mm-shade{display:none}
+  .mm-a .mm-slogan{font-size:10px;letter-spacing:.16em;white-space:nowrap}
+  .mm-a .mm-slogan i{margin:0 .4em}
+  .mm-b .mm-slogan{font-size:16px;gap:10px;white-space:nowrap}
+  .mm-b .mm-slogan::before,.mm-b .mm-slogan::after{display:none}
+  .mm-b .mm-slogan i{display:inline-block;opacity:.5}
+}
 @media (min-width:768px){.mm-stage{top:10vh}}
 .mm-stage img,.mm-stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .mm-stage video{opacity:0;transition:opacity .7s}
@@ -41,11 +51,22 @@
 .mm-shade{position:absolute;left:0;right:0;bottom:0;height:50%;background:linear-gradient(to top,rgba(14,8,9,.9),rgba(14,8,9,.4),transparent)}
 .mm-veil{position:absolute;inset:0;background:rgba(14,8,9,.55);pointer-events:none}
 .mm-bottom{position:absolute;left:0;right:0;bottom:11vh;padding:0 20px;display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center}
-.mm-slogan{font-weight:300;line-height:1.05;letter-spacing:-.01em;font-size:7.5vw}
-.mm-btn{display:inline-flex;align-items:center;justify-content:center;width:236px;height:59px;border-radius:30px;background:#FF0000;color:#fff !important;font-family:"Gilroy","MM Gilroy",Arial,sans-serif;font-size:16px;font-weight:600;text-transform:uppercase;opacity:0;transition:background-color .2s ease-in-out}
-.mm-btn:hover{background:#e00000}
-.mm-slogan span{display:inline-block;opacity:0}
-@media (min-width:768px){.mm-bottom{bottom:9vh}.mm-slogan{font-size:2.8vw}}
+.mm-slogan span,.mm-slogan i{display:inline-block;opacity:0}
+.mm-btn{display:inline-flex;align-items:center;justify-content:center;opacity:0;text-transform:uppercase;transition:background-color .4s,color .4s,border-color .4s}
+/* style A: thin outline button, slogan as spaced caption */
+.mm-a .mm-slogan{font-size:12px;font-weight:400;letter-spacing:.34em;text-transform:uppercase;color:rgba(239,228,214,.85)}
+.mm-a .mm-slogan i{display:inline-block;margin:0 .9em;font-style:normal;opacity:.5}
+.mm-a .mm-btn{height:52px;padding:0 36px;border:1px solid rgba(239,228,214,.55);border-radius:999px;background:rgba(14,8,9,.3);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:var(--cream);font-size:12px;font-weight:500;letter-spacing:.22em}
+.mm-a .mm-btn:hover{background:var(--cream);color:var(--night);border-color:var(--cream)}
+@media (min-width:768px){.mm-a .mm-slogan{font-size:13px}}
+/* style B: solid cream button, slogan in light type between thin rules */
+.mm-b .mm-slogan{display:flex;align-items:center;gap:18px;font-size:20px;font-weight:300;letter-spacing:.02em;color:var(--cream)}
+.mm-b .mm-slogan::before,.mm-b .mm-slogan::after{content:"";width:36px;height:1px;background:rgba(239,228,214,.45)}
+.mm-b .mm-slogan i{display:none}
+.mm-b .mm-btn{height:54px;padding:0 42px;border:1px solid var(--cream);border-radius:2px;background:var(--cream);color:var(--wine);font-size:13px;font-weight:500;letter-spacing:.16em}
+.mm-b .mm-btn:hover{background:transparent;color:var(--cream)}
+@media (min-width:768px){.mm-b .mm-slogan{font-size:24px;gap:24px}.mm-b .mm-slogan::before,.mm-b .mm-slogan::after{width:56px}}
+@media (min-width:768px){.mm-bottom{bottom:9vh}}
 .mm-hint{position:absolute;left:0;right:0;bottom:80px;text-align:center;color:rgba(239,228,214,.7)}
 @media (min-width:768px){.mm-hint{bottom:64px}}
 /* intro text */
@@ -63,7 +84,7 @@
 .mm-overlay li{margin-bottom:16px}
 .mm-overlay .mm-contacts{display:block;margin-top:auto}
 /* reduced motion: static */
-#mm-hero.mm-still .mm-header-bg,#mm-hero.mm-still .mm-items,#mm-hero.mm-still .mm-slogan span,#mm-hero.mm-still .mm-btn{opacity:1}
+#mm-hero.mm-still .mm-header-bg,#mm-hero.mm-still .mm-items,#mm-hero.mm-still .mm-slogan span,#mm-hero.mm-still .mm-slogan i,#mm-hero.mm-still .mm-btn{opacity:1}
 #mm-hero.mm-still .mm-veil,#mm-hero.mm-still .mm-hint,#mm-hero.mm-still video{display:none}
 #mm-hero.mm-still .mm-logo{left:20px;top:12px;width:118px;transform:none}
 </style>
@@ -95,8 +116,8 @@
   </div>
   <div class="mm-veil"></div>
   <div class="mm-bottom">
-    <a class="mm-btn" href="https://beauty.dikidi.net/record/376353?p=0.pi">Онлайн запись</a>
-    <p class="mm-slogan"><span>Перезагрузим.</span> <span>Расслабим.</span> <span>Починим.</span></p>
+    <a class="mm-btn" href="https://beauty.dikidi.net/record/376353?p=0.pi">Записаться онлайн</a>
+    <p class="mm-slogan"><span>Перезагрузим</span><i>·</i><span>Расслабим</span><i>·</i><span>Починим</span></p>
   </div>
   <p class="mm-hint mm-caption">листайте</p>
 </section>
@@ -119,6 +140,8 @@
 (function () {
   var root = document.getElementById("mm-hero");
   var BASE = root.getAttribute("data-base");
+  var STYLE = (location.search.match(/[?&]style=([ab])/) || [])[1] || root.getAttribute("data-style") || "a";
+  root.classList.add("mm-" + STYLE);
 
   /* ── content (edit here) ── */
   var MENU = [
@@ -199,9 +222,10 @@
       .fromTo(root.querySelector(".mm-items"), { opacity: 0, y: -8 }, { opacity: 1, y: 0, duration: 0.05 }, LOGO_END - 0.04)
       .fromTo(root.querySelector(".mm-header-bg"), { opacity: 0 }, { opacity: 1, duration: 0.05 }, LOGO_END - 0.02);
     root.querySelectorAll(".mm-slogan span").forEach(function (w, i) {
-      tl.fromTo(w, { opacity: 0, y: 30, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.06 }, 0.76 + i * 0.06);
+      tl.fromTo(w, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.05 }, 0.74 + i * 0.04);
     });
-    tl.fromTo(root.querySelector(".mm-btn"), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.06 }, 0.72);
+    tl.fromTo(root.querySelectorAll(".mm-slogan i"), { opacity: 0 }, { opacity: 0.5, duration: 0.05 }, 0.8);
+    tl.fromTo(root.querySelector(".mm-btn"), { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.06 }, 0.7);
     tl.to({}, { duration: Math.max(0, 1 - tl.duration()) });
 
     /* Tilda lays blocks out late (fonts, lazy images) — re-measure once everything is in */
