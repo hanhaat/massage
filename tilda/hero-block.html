@@ -19,7 +19,9 @@
 .mm-header-bg{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(14,8,9,.95),rgba(14,8,9,.7));-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);opacity:0}
 .mm-header-row{position:relative;display:flex;align-items:center;gap:32px;padding:12px 20px}
 .mm-slot{flex:0 0 auto;width:118px;height:34px}
-.mm-slot a{display:block;width:100%;height:100%}
+.mm-slot a{display:flex;align-items:center;width:100%;height:100%}
+.mm-slot img{display:block;width:100%;height:auto;opacity:0}
+.mm-burger{display:flex;align-items:center;height:34px}
 .mm-items{flex:1;display:flex;align-items:center;justify-content:flex-end;gap:32px;opacity:0}
 .mm-menu{display:none;flex:1;justify-content:center;gap:28px;white-space:nowrap;font-size:14px}
 .mm-menu a{opacity:.85;transition:opacity .4s}.mm-menu a:hover{opacity:1}
@@ -76,40 +78,41 @@
 /* reduced motion: static */
 #mm-hero.mm-still .mm-header-bg,#mm-hero.mm-still .mm-items,#mm-hero.mm-still .mm-slogan span,#mm-hero.mm-still .mm-slogan i,#mm-hero.mm-still .mm-btn,#mm-hero.mm-still .mm-sub{opacity:1}
 #mm-hero.mm-still .mm-veil,#mm-hero.mm-still .mm-hint,#mm-hero.mm-still video{display:none}
-#mm-hero.mm-still .mm-logo{left:20px;top:12px;width:118px;transform:none}
+#mm-hero.mm-still .mm-logo{display:none}
+#mm-hero.mm-still .mm-slot img{opacity:1}
 /* style C (default): as the first variant — big thin lowercase heading, small caps caption, quiet text link */
 .mm-sub{display:none}
 .mm-c .mm-bottom{gap:14px}
-.mm-c .mm-slogan{order:1;font-size:4.2vw;font-weight:300;line-height:1.05;letter-spacing:-.01em;text-transform:lowercase;color:var(--cream)}
+.mm-c .mm-slogan{order:2;font-size:2.6vw;font-weight:300;line-height:1.05;letter-spacing:-.01em;text-transform:lowercase;color:var(--cream)}
 .mm-c .mm-slogan span{margin:0 .12em}
 .mm-c .mm-slogan span::after{content:"."}
 .mm-c .mm-slogan i{display:none}
-.mm-c .mm-sub{display:block;text-wrap:balance;order:2;opacity:0;max-width:460px;font-size:11px;line-height:1.6;letter-spacing:.18em;text-transform:uppercase;color:rgba(239,228,214,.7)}
-.mm-c .mm-btn{order:3;margin-top:10px;padding-bottom:4px;border-bottom:1px solid rgba(239,228,214,.5);font-size:11px;font-weight:500;letter-spacing:.2em;color:var(--cream)}
+.mm-c .mm-sub{display:block;text-wrap:balance;order:3;opacity:0;max-width:460px;font-size:11px;line-height:1.6;letter-spacing:.18em;text-transform:uppercase;color:rgba(239,228,214,.7)}
+.mm-c .mm-btn{order:1;margin-bottom:6px;padding-bottom:4px;border-bottom:1px solid rgba(239,228,214,.5);font-size:11px;font-weight:500;letter-spacing:.2em;color:var(--cream)}
 .mm-c .mm-btn:hover{border-bottom-color:var(--cream)}
 /* mobile: full 16:9 frame centred, text in the space below */
 @media (max-width:767px){
-  .mm-pin{--vh:max(56.25vw,36svh)}
-  .mm-logo{top:50%}
-  .mm-stage{top:calc(50% - var(--vh) / 2);bottom:auto;height:var(--vh);-webkit-mask-image:linear-gradient(to bottom,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 6%,#000 94%,transparent)}
-  .mm-bottom{top:calc(50% + var(--vh) / 2);bottom:56px;justify-content:center;gap:22px}
-  .mm-hint{bottom:28px}
+  .mm-pin{--vh:max(56.25vw,34svh)}
+  .mm-logo{top:46%}
+  .mm-stage{top:calc(46% - var(--vh) / 2);bottom:auto;height:var(--vh);-webkit-mask-image:linear-gradient(to bottom,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 6%,#000 94%,transparent)}
+  .mm-bottom{top:calc(46% + var(--vh) / 2);bottom:44px;justify-content:center;gap:16px;overflow:hidden}
+  .mm-hint{bottom:20px}
   .mm-shade{display:none}
   .mm-a .mm-slogan{font-size:10px;letter-spacing:.16em;white-space:nowrap}
   .mm-a .mm-slogan i{margin:0 .4em}
   .mm-b .mm-slogan{font-size:16px;gap:10px;white-space:nowrap}
   .mm-b .mm-slogan::before,.mm-b .mm-slogan::after{display:none}
   .mm-b .mm-slogan i{display:inline-block;opacity:.5}
-  .mm-c .mm-slogan{font-size:9.4vw;line-height:1.08}
+  .mm-c .mm-slogan{font-size:6.2vw;line-height:1.15}
   .mm-c .mm-sub{font-size:10px;letter-spacing:.14em;padding:0 8px}
-  .mm-c .mm-bottom{justify-content:flex-start;padding-top:26px}
+  .mm-c .mm-bottom{gap:12px}
 }
 </style>
 
 <header class="mm-header">
   <div class="mm-header-bg"></div>
   <div class="mm-header-row">
-    <div class="mm-slot"><a href="#" data-mm-top aria-label="Массажная мастерская"></a></div>
+    <div class="mm-slot"><a href="#" data-mm-top aria-label="Массажная мастерская"><img alt="" src="https://hanhaat.github.io/massage/tilda/media/logo.png"></a></div>
     <div class="mm-items">
       <ul class="mm-menu" data-mm-menu></ul>
       <div class="mm-contacts" data-mm-contacts></div>
@@ -197,7 +200,7 @@
     gsap.registerPlugin(ST);
     var LOGO_END = 0.14, VIDEO_END = 0.82, LENGTH = 3.4; // pinned for 3.4 screens of scroll
 
-    var pin = root.querySelector(".mm-pin"), v = root.querySelector("video"), logo = root.querySelector(".mm-logo"), slot = root.querySelector(".mm-slot");
+    var pin = root.querySelector(".mm-pin"), v = root.querySelector("video"), logo = root.querySelector(".mm-logo"), slot = root.querySelector(".mm-slot"), slotImg = root.querySelector(".mm-slot img");
 
     /* video: sources resolved against BASE, scrubbed by scroll */
     v.querySelectorAll("source").forEach(function (s) { s.src = BASE + s.getAttribute("data-src"); });
@@ -221,7 +224,7 @@
     var d = { x: 0, y: 0, scale: 1 };
     function measure() {
       gsap.set(logo, { xPercent: -50, yPercent: -50, x: 0, y: 0, scale: 1 });
-      var a = logo.getBoundingClientRect(), b = slot.getBoundingClientRect();
+      var a = logo.getBoundingClientRect(), b = slotImg.getBoundingClientRect();
       d = { x: b.left + b.width / 2 - (a.left + a.width / 2), y: b.top + b.height / 2 - (a.top + a.height / 2), scale: b.width / a.width };
     }
     measure();
@@ -235,6 +238,8 @@
       }
     });
     tl.to(logo, { x: function () { return d.x; }, y: function () { return d.y; }, scale: function () { return d.scale; }, ease: "power2.inOut", duration: LOGO_END }, 0)
+      .set(logo, { autoAlpha: 0 }, LOGO_END)
+      .set(slotImg, { opacity: 1 }, LOGO_END)
       .to(root.querySelector(".mm-hint"), { opacity: 0, duration: 0.04 }, 0)
       .to(root.querySelector(".mm-veil"), { opacity: 0, duration: LOGO_END }, 0)
       .fromTo(root.querySelector(".mm-items"), { opacity: 0, y: -8 }, { opacity: 1, y: 0, duration: 0.05 }, LOGO_END - 0.04)
