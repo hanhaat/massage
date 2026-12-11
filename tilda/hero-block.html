@@ -34,16 +34,6 @@
 /* stage */
 .mm-pin{position:relative;height:100vh;height:100svh;overflow:hidden;background:var(--night)}
 .mm-stage{position:absolute;left:0;right:0;bottom:0;top:12vh;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 8%,#000 92%,transparent),linear-gradient(to right,transparent,#000 6%,#000 94%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,transparent,#000 8%,#000 92%,transparent),linear-gradient(to right,transparent,#000 6%,#000 94%,transparent);mask-composite:intersect}
-@media (max-width:767px){
-  .mm-stage{top:calc(40% - 28.125vw);bottom:auto;height:56.25vw;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 6%,#000 94%,transparent)}
-  .mm-bottom{top:calc(40% + 28.125vw + 36px);bottom:auto;gap:24px}
-  .mm-shade{display:none}
-  .mm-a .mm-slogan{font-size:10px;letter-spacing:.16em;white-space:nowrap}
-  .mm-a .mm-slogan i{margin:0 .4em}
-  .mm-b .mm-slogan{font-size:16px;gap:10px;white-space:nowrap}
-  .mm-b .mm-slogan::before,.mm-b .mm-slogan::after{display:none}
-  .mm-b .mm-slogan i{display:inline-block;opacity:.5}
-}
 @media (min-width:768px){.mm-stage{top:10vh}}
 .mm-stage img,.mm-stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .mm-stage video{opacity:0;transition:opacity .7s}
@@ -87,6 +77,20 @@
 #mm-hero.mm-still .mm-header-bg,#mm-hero.mm-still .mm-items,#mm-hero.mm-still .mm-slogan span,#mm-hero.mm-still .mm-slogan i,#mm-hero.mm-still .mm-btn{opacity:1}
 #mm-hero.mm-still .mm-veil,#mm-hero.mm-still .mm-hint,#mm-hero.mm-still video{display:none}
 #mm-hero.mm-still .mm-logo{left:20px;top:12px;width:118px;transform:none}
+/* mobile: full 16:9 frame centred, text in the space below */
+@media (max-width:767px){
+  .mm-pin{--vh:max(56.25vw,36svh)}
+  .mm-logo{top:50%}
+  .mm-stage{top:calc(50% - var(--vh) / 2);bottom:auto;height:var(--vh);-webkit-mask-image:linear-gradient(to bottom,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 6%,#000 94%,transparent)}
+  .mm-bottom{top:calc(50% + var(--vh) / 2);bottom:56px;justify-content:center;gap:22px}
+  .mm-hint{bottom:28px}
+  .mm-shade{display:none}
+  .mm-a .mm-slogan{font-size:10px;letter-spacing:.16em;white-space:nowrap}
+  .mm-a .mm-slogan i{margin:0 .4em}
+  .mm-b .mm-slogan{font-size:16px;gap:10px;white-space:nowrap}
+  .mm-b .mm-slogan::before,.mm-b .mm-slogan::after{display:none}
+  .mm-b .mm-slogan i{display:inline-block;opacity:.5}
+}
 </style>
 
 <header class="mm-header">
