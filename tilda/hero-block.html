@@ -3,7 +3,7 @@
   Вставить целиком в один блок T123. Все файлы (видео, лого, шрифты, GSAP) лежат по адресу в data-base.
   Чтобы переехать на другой хостинг — поменять только data-base у #mm-hero.
 -->
-<div id="mm-hero" data-base="https://hanhaat.github.io/massage/tilda/" data-style="a">
+<div id="mm-hero" data-base="https://hanhaat.github.io/massage/tilda/" data-style="c">
 <style>
 @font-face{font-family:"MM Gilroy";src:url("https://hanhaat.github.io/massage/tilda/fonts/Gilroy-Light.woff2") format("woff2");font-weight:300;font-display:swap}
 @font-face{font-family:"MM Gilroy";src:url("https://hanhaat.github.io/massage/tilda/fonts/Gilroy-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
@@ -74,9 +74,19 @@
 .mm-overlay li{margin-bottom:16px}
 .mm-overlay .mm-contacts{display:block;margin-top:auto}
 /* reduced motion: static */
-#mm-hero.mm-still .mm-header-bg,#mm-hero.mm-still .mm-items,#mm-hero.mm-still .mm-slogan span,#mm-hero.mm-still .mm-slogan i,#mm-hero.mm-still .mm-btn{opacity:1}
+#mm-hero.mm-still .mm-header-bg,#mm-hero.mm-still .mm-items,#mm-hero.mm-still .mm-slogan span,#mm-hero.mm-still .mm-slogan i,#mm-hero.mm-still .mm-btn,#mm-hero.mm-still .mm-sub{opacity:1}
 #mm-hero.mm-still .mm-veil,#mm-hero.mm-still .mm-hint,#mm-hero.mm-still video{display:none}
 #mm-hero.mm-still .mm-logo{left:20px;top:12px;width:118px;transform:none}
+/* style C (default): as the first variant — big thin lowercase heading, small caps caption, quiet text link */
+.mm-sub{display:none}
+.mm-c .mm-bottom{gap:14px}
+.mm-c .mm-slogan{order:1;font-size:4.2vw;font-weight:300;line-height:1.05;letter-spacing:-.01em;text-transform:lowercase;color:var(--cream)}
+.mm-c .mm-slogan span{margin:0 .12em}
+.mm-c .mm-slogan span::after{content:"."}
+.mm-c .mm-slogan i{display:none}
+.mm-c .mm-sub{display:block;text-wrap:balance;order:2;opacity:0;max-width:460px;font-size:11px;line-height:1.6;letter-spacing:.18em;text-transform:uppercase;color:rgba(239,228,214,.7)}
+.mm-c .mm-btn{order:3;margin-top:10px;padding-bottom:4px;border-bottom:1px solid rgba(239,228,214,.5);font-size:11px;font-weight:500;letter-spacing:.2em;color:var(--cream)}
+.mm-c .mm-btn:hover{border-bottom-color:var(--cream)}
 /* mobile: full 16:9 frame centred, text in the space below */
 @media (max-width:767px){
   .mm-pin{--vh:max(56.25vw,36svh)}
@@ -90,6 +100,9 @@
   .mm-b .mm-slogan{font-size:16px;gap:10px;white-space:nowrap}
   .mm-b .mm-slogan::before,.mm-b .mm-slogan::after{display:none}
   .mm-b .mm-slogan i{display:inline-block;opacity:.5}
+  .mm-c .mm-slogan{font-size:9.4vw;line-height:1.08}
+  .mm-c .mm-sub{font-size:10px;letter-spacing:.14em;padding:0 8px}
+  .mm-c .mm-bottom{justify-content:flex-start;padding-top:26px}
 }
 </style>
 
@@ -121,6 +134,7 @@
   <div class="mm-veil"></div>
   <div class="mm-bottom">
     <a class="mm-btn" href="https://beauty.dikidi.net/record/376353?p=0.pi">Записаться онлайн</a>
+    <p class="mm-sub">Глубокий, гармоничный, преображающий тело и разум</p>
     <p class="mm-slogan"><span>Перезагрузим</span><i>·</i><span>Расслабим</span><i>·</i><span>Починим</span></p>
   </div>
   <p class="mm-hint mm-caption">листайте</p>
@@ -144,7 +158,7 @@
 (function () {
   var root = document.getElementById("mm-hero");
   var BASE = root.getAttribute("data-base");
-  var STYLE = (location.search.match(/[?&]style=([ab])/) || [])[1] || root.getAttribute("data-style") || "a";
+  var STYLE = (location.search.match(/[?&]style=([abc])/) || [])[1] || root.getAttribute("data-style") || "c";
   root.classList.add("mm-" + STYLE);
 
   /* ── content (edit here) ── */
@@ -226,10 +240,12 @@
       .fromTo(root.querySelector(".mm-items"), { opacity: 0, y: -8 }, { opacity: 1, y: 0, duration: 0.05 }, LOGO_END - 0.04)
       .fromTo(root.querySelector(".mm-header-bg"), { opacity: 0 }, { opacity: 1, duration: 0.05 }, LOGO_END - 0.02);
     root.querySelectorAll(".mm-slogan span").forEach(function (w, i) {
-      tl.fromTo(w, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.05 }, 0.74 + i * 0.04);
+      if (STYLE === "c") tl.fromTo(w, { opacity: 0, y: 30, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.06 }, 0.72 + i * 0.05);
+      else tl.fromTo(w, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.05 }, 0.74 + i * 0.04);
     });
     tl.fromTo(root.querySelectorAll(".mm-slogan i"), { opacity: 0 }, { opacity: 0.5, duration: 0.05 }, 0.8);
-    tl.fromTo(root.querySelector(".mm-btn"), { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.06 }, 0.7);
+    tl.fromTo(root.querySelector(".mm-sub"), { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.06 }, 0.86);
+    tl.fromTo(root.querySelector(".mm-btn"), { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.06 }, STYLE === "c" ? 0.9 : 0.7);
     tl.to({}, { duration: Math.max(0, 1 - tl.duration()) });
 
     /* Tilda lays blocks out late (fonts, lazy images) — re-measure once everything is in */
