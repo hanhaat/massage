@@ -43,6 +43,10 @@ class Builder:
         for r in RES:
             self.ab[f'ab_height-res-{r}'] = '800'
 
+    def _z(self):
+        self.z = getattr(self, 'z', 2000) - 1
+        return self.z
+
     def _box(self, parent, width, height, wmode='fill', hmode='hug'):
         self.top += 10
         d = {'top': str(self.top), 'left': '20', 'leftunits': 'px', 'topunits': 'px',
@@ -65,7 +69,7 @@ class Builder:
         g.update({'id': nid(), 'name': name, 'type': 'physical', 'flex': 'auto', 'padding': padding,
                   'flexalignitems': align, 'flexjustifycontent': justify, 'flexaligncontent': 'flex-start',
                   'overflow': 'visible visible', 'borderradius': f'{radius}px {radius}px {radius}px {radius}px',
-                  'zindex': 400 - len(self.groups)})
+                  'zindex': self._z()})
         g.update(per_res('flexdirection', direction))
         gk = 'flexgapy' if (direction if isinstance(direction, str) else direction[1200]) == 'column' else 'flexgapx'
         g.update(per_res(gk, gap))
@@ -87,12 +91,12 @@ class Builder:
         e = self._box(parent, width or dict(W), 40, wmode, 'hug')
         e.update({'elem_id': nid(), 'elem_type': 'text', 'text': html, 'color': color, 'fontfamily': FONT,
                   'fontweight': str(weight), 'lineheight': str(lh), 'textfit': 'autoheight', 'valign': 'top',
-                  'align': align, 'padding': '0 0 0 0', 'zindex': 900 - len(self.els)})
+                  'align': align, 'padding': '0 0 0 0', 'zindex': self._z()})
         e.update(per_res('fontsize', size))
         if ls:
             e['letterspacing'] = str(ls)
         if upper:
-            e['texttransform'] = 'uppercase'
+            e['text'] = html.upper()
         if link:
             e['link'] = link
         if name:
@@ -105,7 +109,7 @@ class Builder:
         e = self._box(parent, width, height, wmode, 'fixed')
         e.update({'elem_id': nid(), 'elem_type': 'image', 'img': url, 'imagefit': 'cover',
                   'imageposition': 'center center', 'borderradius': f'{radius}px {radius}px {radius}px {radius}px',
-                  'zindex': 900 - len(self.els), 'filewidth': '1200', 'fileheight': '800'})
+                  'zindex': self._z(), 'filewidth': '1200', 'fileheight': '800'})
         if name:
             e['layer'] = name
         if link:
@@ -117,19 +121,19 @@ class Builder:
     def line(self, parent, opacity=0.16, width=None):
         e = self._box(parent, width or dict(W), 1, 'fill', 'fixed')
         e.update({'elem_id': nid(), 'elem_type': 'shape', 'figure': 'rectangle', 'bgcolor': LINE,
-                  'opacity': str(opacity), 'borderradius': '0px 0px 0px 0px', 'zindex': 900 - len(self.els)})
+                  'opacity': str(opacity), 'borderradius': '0px 0px 0px 0px', 'zindex': self._z()})
         self.els.append(e)
         return e['elem_id']
 
     def button(self, parent, caption, link, width=240, height=54, filled=False, anim=None):
         e = self._box(parent, width, height, 'fixed', 'fixed')
-        e.update({'elem_id': nid(), 'elem_type': 'button', 'caption': caption, 'link': link,
+        e.update({'elem_id': nid(), 'elem_type': 'button', 'caption': caption.upper(), 'link': link,
                   'color': NIGHT if filled else CREAM, 'bgcolor': CREAM if filled else '',
                   'bordercolor': CREAM, 'borderwidth': '1', 'borderradius': '30', 'borderstyle': 'solid',
                   'fontfamily': FONT, 'fontsize': '13', 'fontweight': '500', 'letterspacing': '2',
-                  'align': 'center', 'texttransform': 'uppercase',
+                  'align': 'center',
                   'bgcolorhover': CREAM if not filled else 'transparent', 'colorhover': CREAM if filled else NIGHT,
-                  'speedhover': '0.3', 'zindex': 900 - len(self.els)})
+                  'speedhover': '0.3', 'zindex': self._z()})
         if link.startswith('http'):
             e['linktarget'] = '_blank'
         self._anim(e, anim)
