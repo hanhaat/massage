@@ -144,7 +144,7 @@ SPA = [
     ('Кедровое СПА', '120 мин', '5 000 ₽', 'фитобочка · скрабирование кедровым скрабом · массаж по кедровому маслу (60 мин) · отдых, травяной чай и кедровые конфеты'),
     ('СПА-программа «Антистресс»', '90 мин', '4 000 ₽', 'магниевая ванна с гидромассажем · релаксирующий массаж тела (60 мин) · отдых, ромашковый чай и орехи'),
 ]
-CARDW = {1200: 366, 960: 435, 640: 600, 480: 440, 360: 320}
+CARDW = {1200: 366, 960: 280, 640: 600, 480: 440, 360: 320}
 
 
 def spa():
@@ -152,16 +152,19 @@ def spa():
     head = b.group(None, gap=24, wmode='fixed', name='Head')
     overline(b, head, 'СПА-программы')
     heading(b, head, 'Ритуалы, после которых<br>хочется остаться ещё')
-    grid = b.group(None, direction='row', gap=30, wmode='fixed', wrap=True, align='stretch', name='Cards')
+    rows = b.group(None, gap={1200: 30, 640: 30}, wmode='fixed', name='Cards')
+    grid = None
     for i, (t, dur, price, items) in enumerate(SPA):
+        if i % 3 == 0:
+            grid = b.group(rows, direction={1200: 'row', 640: 'column'}, gap={1200: 30, 960: 30, 640: 30}, align='stretch', name='row')
         c = b.group(grid, gap=0, width=CARDW, wmode='fixed', bg=CARD, radius=4, name=t)
-        b.image(c, CDN + SPA_IMG[i], CARDW, {1200: 250, 960: 280, 640: 340, 480: 260, 360: 220}, wmode='fill',
+        b.image(c, CDN + SPA_IMG[i], CARDW, {1200: 250, 960: 200, 640: 340, 480: 260, 360: 220}, wmode='fill',
                 anim=('fadein', 0.08 * (i % 3)))
-        body = b.group(c, gap=14, padding='28 28 30 28', name='body')
+        body = b.group(c, gap=14, padding='28 26 30 26', name='body')
         b.text(body, t, {1200: 23, 360: 21}, weight=300, lh=1.25, anim=('fadeinup', 0.08 * (i % 3)))
         b.text(body, f'{dur}  ·  {price}', {1200: 14}, color=CREAM, weight=500, ls=1, anim=('fadeinup', 0.08 * (i % 3)))
         b.text(body, items, {1200: 14}, color=MUTED, weight=400, lh=1.6)
-        btns = b.group(body, direction='row', gap=12, padding='10 0 0 0', name='btns')
+        btns = b.group(body, direction={1200: 'row', 960: 'column', 640: 'row', 360: 'column'}, gap=12, padding='10 0 0 0', name='btns')
         b.button(btns, 'Записаться', DIKIDI, width=140, height=44, filled=True)
         b.button(btns, 'Сертификат', '#cert', width=140, height=44)
     return b
@@ -182,7 +185,7 @@ TEAM = [
     ('Елизавета', 'Высшее медицинское образование, опыт более 2 лет', 'Релаксирующие массажи: широкие обхватывающие движения, которые расслабляют тело и разум.'),
     ('Софья', 'Медицинское образование, опыт более 7 лет', 'Работает с болью в спине и шее, усталостью от сидячей работы или работы на ногах.'),
 ]
-TW = {1200: 267, 960: 202, 640: 285, 480: 210, 360: 320}
+TW = {1200: 267, 960: 202, 640: 285, 480: 210, 360: 150}
 
 
 def team():
@@ -199,10 +202,14 @@ def team():
     b.text(ft, '«Для меня „Массажная мастерская“ — не просто работа, это моя жизнь. В этот проект я вложила часть своей души и старалась продумать всё до мелочей, чтобы ваше пребывание в студии было максимально комфортным.»',
            {1200: 22, 960: 20, 360: 18}, color=SOFT, weight=300, lh=1.55, anim=('fadeinup', 0.2))
     b.text(ft, 'Ждём вас в Массажной мастерской!', {1200: 16}, color=MUTED, weight=400, lh=1.5, anim=('fadeinup', 0.3))
-    grid = b.group(None, direction='row', gap={1200: 30, 960: 30, 640: 30, 480: 20, 360: 40}, wmode='fixed', wrap=True, align='flex-start', name='Team')
+    rows = b.group(None, gap={1200: 50, 640: 40}, wmode='fixed', name='Team')
     for i, (n, role, bio) in enumerate(TEAM):
-        c = b.group(grid, gap=12, width=TW, wmode='fixed', name=n)
-        b.image(c, CDN + TEAM_IMG[i + 1], TW, {1200: 340, 960: 260, 640: 360, 480: 270, 360: 400}, wmode='fill', radius=4,
+        if i % 4 == 0:
+            row4 = b.group(rows, direction={1200: 'row', 640: 'column'}, gap={1200: 30, 960: 30, 640: 40, 360: 30}, align='flex-start', name='row')
+        if i % 2 == 0:
+            pair = b.group(row4, direction='row', gap={1200: 30, 960: 30, 640: 30, 480: 20, 360: 20}, align='flex-start', name='pair')
+        c = b.group(pair, gap=12, width=TW, wmode='fixed', name=n)
+        b.image(c, CDN + TEAM_IMG[i + 1], TW, {1200: 340, 960: 260, 640: 360, 480: 270, 360: 200}, wmode='fill', radius=4,
                 anim=('fadein', 0.08 * (i % 4)))
         b.text(c, n, {1200: 24, 360: 22}, weight=300, lh=1.2, anim=('fadeinup', 0.08 * (i % 4)))
         b.text(c, role, {1200: 13}, color=CREAM, weight=500, lh=1.45)
