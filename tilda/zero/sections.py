@@ -3,7 +3,7 @@ from zb import *
 
 DIKIDI = 'https://beauty.dikidi.net/record/376353'
 CDN = 'https://static.tildacdn.com/'
-OUT = os.path.dirname(__file__) + '/out'
+OUT = os.path.dirname(__file__) + '/json'
 os.makedirs(OUT, exist_ok=True)
 
 
