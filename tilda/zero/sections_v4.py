@@ -128,7 +128,7 @@ def spa():
         g = b.group(c, gap=12, padding='6 10 0 10', name='text')
         # fixed body height on desktop/tablet so every «Записаться» sits on one line
         gd = b.groups[-1]
-        gd.update({'heightmode': 'fixed', 'height': '236', 'height-res-960': '300',
+        gd.update({'heightmode': 'fixed', 'height': '206', 'height-res-960': '270',
                    'heightmode-res-640': 'hug', 'overflow': 'visible visible'})
         label(b, g, f'{dur}  ·  {price}', color=OLIVE, align='left', anim=('fadein', 0.12 * (i % 3) + 0.2))
         serif(b, g, t, {1200: 24, 960: 22, 360: 22}, align='left', lh=1.2, anim=('fadeinup', 0.12 * (i % 3) + 0.2))
