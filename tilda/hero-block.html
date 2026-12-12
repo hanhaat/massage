@@ -23,13 +23,13 @@
 .mm-slot img{display:block;width:100%;height:auto;opacity:0}
 .mm-burger{display:flex;align-items:center;height:34px}
 .mm-items{flex:1;display:flex;align-items:center;justify-content:flex-end;gap:32px;opacity:0}
-.mm-menu{display:none;flex:1;justify-content:center;gap:28px;white-space:nowrap;font-size:14px}
+.mm-menu{display:none;flex:1;justify-content:center;gap:22px;white-space:nowrap;font-size:16px}
 .mm-menu a{opacity:.85;transition:opacity .4s}.mm-menu a:hover{opacity:1}
 .mm-contacts{display:none;font-size:12px;line-height:1.45;color:rgba(239,228,214,.8)}
 .mm-contacts a{display:block;font-size:13px;font-weight:500;color:var(--cream)}
 @media (min-width:768px){.mm-header-row{padding:12px 32px}.mm-slot{width:152px;height:44px}}
 @media (min-width:1280px){.mm-menu,.mm-contacts{display:flex}.mm-contacts{display:block}.mm-burger{display:none}}
-@media (min-width:1536px){.mm-menu{gap:36px}}
+@media (max-width:1439px){.mm-menu{font-size:15px;gap:20px}.mm-contacts{white-space:nowrap}}@media (min-width:1440px){.mm-menu{gap:30px;font-size:17px}}@media (min-width:1536px){.mm-menu{gap:36px}}
 /* flying logo */
 .mm-logo{position:fixed;left:50%;top:44%;z-index:9995;width:78vw;max-width:760px;pointer-events:none;transform:translate(-50%,-50%);transform-origin:50% 50%;will-change:transform}
 @media (min-width:768px){.mm-logo{width:52vw}}
@@ -109,7 +109,17 @@
   .mm-c .mm-sub{font-size:10px;letter-spacing:.14em;padding:0 8px}
   .mm-c .mm-bottom{gap:12px}
 }
-@media (min-width:1024px){
+@media (min-width:768px) and (max-width:1366px) and (orientation:portrait){
+  /* tablets held upright: like phones (16:9 video centred, text right under it), bigger type */
+  .mm-pin{--vh:56.25vw}
+  .mm-logo{top:46%}
+  .mm-stage{top:calc(46% - var(--vh) / 2);bottom:auto;left:0;right:0;height:var(--vh);-webkit-mask-image:linear-gradient(to bottom,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 6%,#000 94%,transparent)}
+  .mm-bottom{top:calc(46% + var(--vh) / 2);bottom:64px;justify-content:center;gap:24px;overflow:hidden}
+  .mm-shade{display:none}
+  .mm-a .mm-btn{height:58px;padding:0 44px;font-size:15px}
+  .mm-a .mm-slogan{font-size:15px;max-width:640px}
+}
+@media (min-width:1024px) and (orientation:landscape){
   /* desktop: scene smaller and centred (looks further away, 720p source is barely upscaled), soft fade on all sides */
   .mm-stage{top:12vh;bottom:auto;left:50%;right:auto;height:min(66vh,calc(80vw * 9 / 16));aspect-ratio:16/9;transform:translateX(-50%);-webkit-mask-image:linear-gradient(to bottom,transparent,#000 10%,#000 88%,transparent),linear-gradient(to right,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 10%,#000 88%,transparent),linear-gradient(to right,transparent,#000 12%,#000 88%,transparent)}
   .mm-bottom{bottom:6vh}
@@ -207,7 +217,8 @@
   ready(function () {
     var gsap = window.gsap, ST = window.ScrollTrigger;
     gsap.registerPlugin(ST);
-    var LOGO_END = 0.14, VIDEO_END = 0.78, LENGTH = 3.6; // pinned for 3.6 screens of scroll
+    var LOGO_END = 0.14, VIDEO_END = 0.78, LENGTH = 3.6, HOLD = 1.4; // animation over 3.6 screens, then the final frame stays pinned for 1.4 more
+    var K = (LENGTH + HOLD) / LENGTH;
 
     var pin = root.querySelector(".mm-pin"), v = root.querySelector("video"), logo = root.querySelector(".mm-logo"), slot = root.querySelector(".mm-slot"), slotImg = root.querySelector(".mm-slot img");
 
@@ -220,7 +231,7 @@
 
     var target = 0, current = 0;
     (function loop() {
-      current += (target - current) * 0.1;
+      current += (target - current) * 0.18;
       var d = v.duration;
       if (d && isFinite(d)) {
         var t = Math.min(d - 0.04, current * d);
@@ -241,9 +252,9 @@
     var tl = gsap.timeline({
       defaults: { ease: "none" },
       scrollTrigger: {
-        trigger: pin, start: "top top", end: function () { return "+=" + window.innerHeight * LENGTH; },
+        trigger: pin, start: "top top", end: function () { return "+=" + window.innerHeight * (LENGTH + HOLD); },
         pin: true, scrub: 0.8, invalidateOnRefresh: true, onRefreshInit: measure,
-        onUpdate: function (self) { target = Math.min(1, Math.max(0, (self.progress - LOGO_END) / (VIDEO_END - LOGO_END))); }
+        onUpdate: function (self) { target = Math.min(1, Math.max(0, (self.progress * K - LOGO_END) / (VIDEO_END - LOGO_END))); }
       }
     });
     tl.to(logo, { x: function () { return d.x; }, y: function () { return d.y; }, scale: function () { return d.scale; }, ease: "power2.inOut", duration: LOGO_END }, 0)
@@ -260,7 +271,7 @@
     tl.fromTo(root.querySelectorAll(".mm-slogan i"), { opacity: 0 }, { opacity: 0.5, duration: 0.05 }, 0.8);
     tl.fromTo(root.querySelector(".mm-sub"), { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.06 }, 0.86);
     tl.fromTo(root.querySelector(".mm-btn"), { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.06 }, STYLE === "c" ? 0.9 : 0.7);
-    tl.to({}, { duration: Math.max(0, 1 - tl.duration()) });
+    tl.to({}, { duration: Math.max(0, K - tl.duration()) });
 
     /* Tilda lays blocks out late (fonts, lazy images) — re-measure once everything is in */
     window.addEventListener("load", function () { ST.refresh(); });
