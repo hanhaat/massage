@@ -145,8 +145,8 @@ class Builder:
                   'animscale': '', 'animtriggeroffset': '', 'animprx': '', 'animsbs': ''})
 
     def json(self):
-        d = {str(i): e for i, e in enumerate(self.els)}
-        d['groups'] = self.groups
+        d = {str(i): e for i, e in enumerate(reversed(self.els))}
+        d['groups'] = list(reversed(self.groups))
         d.update(self.ab)
         d['meta'] = {'migrations': {'elements': {'form': 3, 'image-fit': 1, 'feeds-tile': 1, 'gallery': 2},
                                     'artboard': {'screens': 2}}}
