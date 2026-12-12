@@ -64,4 +64,20 @@ body,#allrecords,.t-records{background-color:var(--mm-night)!important}
 
 /* карта: приглушить, чтобы не выбивалась из тёмной гаммы */
 #allrecords .t125 .t-map-lazyload,#allrecords .t125 ymaps{filter:grayscale(.85) brightness(.75) contrast(1.05)}
+
+/* виджет «Свяжитесь с нами» (t898): вместо красного — кремовый */
+.t898__btn_label,.t898__icon-wrapper,.t898 .t898__btn_label{background-color:var(--mm-cream)!important;color:#0E0809!important}
+.t898__btn_label svg path,.t898__icon svg path{fill:#0E0809!important}
+.t898__content{background:#17100F!important}
+.t898__content .t898__btn-text,.t898__content a{color:var(--mm-cream)!important}
+
+/* всплывающие окна (корзина t706, сертификат t750, обратный звонок t702) */
+.t706__cartwin-content,.t750 .t-popup__container,.t702 .t-popup__container{background:#17100F!important;color:var(--mm-cream)!important}
+.t706 :is(.t-name,.t-descr,.t-text,.t706__product-title,.t706__product-plusminus,.t706__cartwin-prodamount-label,.t706__cartwin-prodamount),
+.t750 :is(.t-name,.t-descr,.t-title,.t-text),.t702 :is(.t-title,.t-descr,.t-text){color:var(--mm-cream)!important}
+.t706 .t-input,.t702 .t-input,.t750 .t-input{background:transparent!important;color:var(--mm-cream)!important;border-color:rgba(239,228,214,.35)!important}
+.t706 .t-popup__close-icon path,.t750 .t-popup__close-icon path,.t702 .t-popup__close-icon path{fill:var(--mm-cream)!important}
+.t706__carticon-wrapper{background:var(--mm-cream)!important}
+.t706__carticon-imgwrap svg path{fill:#0E0809!important}
+.t890__arrow{background:var(--mm-cream)!important;border-radius:50%}
 </style>
