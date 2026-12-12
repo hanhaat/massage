@@ -65,11 +65,13 @@
 @media (min-width:768px){.mm-hint{bottom:64px}}
 /* intro text */
 .mm-intro{background:var(--wine);padding:14vh 20px;text-align:center}
-.mm-intro-in{max-width:760px;margin:0 auto}
+.mm-intro-in{max-width:1040px;margin:0 auto}
 .mm-intro p{font-size:17px;line-height:1.65;color:rgba(239,228,214,.85);margin-bottom:24px;opacity:0;transform:translateY(24px);transition:opacity 1.2s cubic-bezier(.22,1,.36,1),transform 1.2s cubic-bezier(.22,1,.36,1)}
 .mm-intro .is-in{opacity:1;transform:none}
-.mm-intro .mm-cta{display:inline-block;margin-top:24px;padding-bottom:3px;border-bottom:1px solid rgba(239,228,214,.5)}
-@media (min-width:768px){.mm-intro{padding:14vh 8vw}.mm-intro p{font-size:19px}}
+.mm-intro .mm-label{display:inline-flex;align-items:center;gap:18px;margin-bottom:28px;font-size:12px;font-weight:500;letter-spacing:.32em;text-transform:uppercase;color:rgba(239,228,214,.7)}
+.mm-intro .mm-label::before,.mm-intro .mm-label::after{content:"";width:36px;height:1px;background:rgba(239,228,214,.4)}
+.mm-intro .mm-lead{margin:0;font-size:clamp(26px,3.6vw,52px);font-weight:300;line-height:1.22;letter-spacing:-.005em;text-wrap:balance;color:var(--cream)}
+@media (min-width:768px){.mm-intro{padding:16vh 8vw}.mm-intro .mm-label{font-size:14px;margin-bottom:36px}.mm-intro .mm-label::before,.mm-intro .mm-label::after{width:56px}}
 /* mobile menu */
 .mm-overlay{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;padding:20px;background:var(--night);opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
 .mm-overlay.is-open{opacity:1;visibility:visible}
@@ -162,11 +164,10 @@
   <p class="mm-hint mm-caption">листайте</p>
 </section>
 
-<section class="mm-intro">
+<section class="mm-intro" id="about">
   <div class="mm-intro-in">
-    <p>Пора узнать, каким должен быть идеальный массаж — глубокий, гармоничный, преображающий тело и разум. Добро пожаловать в «Массажную мастерскую», где каждая деталь создана для вашего абсолютного расслабления.</p>
-    <p>Приходите к нам, чтобы оказаться на настоящем сеансе массажа, где вас ждет полный сервис, как это и должно быть: чистое полотенце, душ, музыка, аромасвечи, масла, кремы и сильные, опытные руки массажиста.</p>
-    <p><a class="mm-cta mm-caption" href="https://beauty.dikidi.net/record/376353" target="_blank" rel="noopener">Записаться</a></p>
+    <p class="mm-label">О студии</p>
+    <p class="mm-lead">Студия массажа и&nbsp;СПА в&nbsp;самом сердце Томска, где&nbsp;продумана каждая деталь</p>
   </div>
 </section>
 
