@@ -222,7 +222,7 @@ def section_head(over, title, btn=None, link=None, pad=(120, 20, 50, 20)):
 
 
 def cert_head():
-    b = section_head('Подарочные сертификаты', 'Массаж — подарок,<br>который точно понравится', 'Выбрать сертификат', '#order')
+    b = section_head('Подарочные сертификаты', 'Массаж — подарок,<br>который точно понравится', 'Выбрать сертификат', '#certorder')
     return b
 
 
