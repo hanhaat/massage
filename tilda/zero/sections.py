@@ -50,7 +50,7 @@ SERVICES = [
 def services():
     b = Builder(gap=60)
     head = b.group(None, direction={1200: 'row', 640: 'column'}, gap=30, wmode='fixed', justify='space-between',
-                   align={1200: 'flex-end', 640: 'flex-start'} if False else 'flex-end', name='Head')
+                   align={1200: 'flex-end', 640: 'flex-start'}, name='Head')
     hl = b.group(head, gap=24, width={1200: 700, 960: 560, 640: 600, 480: 440, 360: 320}, wmode={1200: 'fixed', 640: 'fill'}, name='Title')
     overline(b, hl, 'Что мы предлагаем')
     heading(b, hl, 'Массаж и СПА-процедуры')
@@ -219,7 +219,7 @@ def team():
 
 def section_head(over, title, btn=None, link=None, pad=(120, 20, 50, 20)):
     b = Builder(bg=NIGHT, pad=pad, pad_m=(80, 20, 30, 20), gap=30)
-    head = b.group(None, direction={1200: 'row', 640: 'column'}, gap=30, wmode='fixed', justify='space-between', align='flex-end', name='Head')
+    head = b.group(None, direction={1200: 'row', 640: 'column'}, gap=30, wmode='fixed', justify='space-between', align={1200: 'flex-end', 640: 'flex-start'}, name='Head')
     hl = b.group(head, gap=24, width={1200: 760, 960: 600, 640: 600, 480: 440, 360: 320}, wmode={1200: 'fixed', 640: 'fill'}, name='Title')
     overline(b, hl, over)
     heading(b, hl, title)

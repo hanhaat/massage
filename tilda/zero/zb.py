@@ -67,10 +67,12 @@ class Builder:
               justify='flex-start', wrap=False, name='Group', padding='0 0 0 0', bg=None, radius=0, hmode='hug', height=10):
         g = self._box(parent, width or dict(W), height, wmode, hmode)
         g.update({'id': nid(), 'name': name, 'type': 'physical', 'flex': 'auto', 'padding': padding,
-                  'flexalignitems': align, 'flexjustifycontent': justify, 'flexaligncontent': 'flex-start',
+                  'flexaligncontent': 'flex-start',
                   'overflow': 'visible visible', 'borderradius': f'{radius}px {radius}px {radius}px {radius}px',
                   'zindex': self._z()})
         g.update(per_res('flexdirection', direction))
+        g.update(per_res('flexalignitems', align))
+        g.update(per_res('flexjustifycontent', justify))
         gk = 'flexgapy' if (direction if isinstance(direction, str) else direction[1200]) == 'column' else 'flexgapx'
         g.update(per_res(gk, gap))
         if isinstance(direction, dict):
