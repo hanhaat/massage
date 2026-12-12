@@ -1,0 +1,93 @@
+<!--
+  «Массажная мастерская» — вариант 4: общая тема для всех блоков Tilda ниже первого экрана (блок T123, ставить в самый низ страницы).
+  Меняет только оформление: фон, цвета текста, шрифт Gilroy, кнопки, таблицы цен, карточки.
+  Тексты, цены, фото, ссылки, оплата и формы по-прежнему редактируются в обычных блоках Tilda.
+  Палитра: фон #0E0809, карточки #17100F, линии rgba(239,228,214,.14), текст #EFE4D6.
+-->
+<style>
+@font-face{font-family:"MM Gilroy";src:url("https://hanhaat.github.io/massage/tilda/fonts/Gilroy-Light.woff2") format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:"MM Gilroy";src:url("https://hanhaat.github.io/massage/tilda/fonts/Gilroy-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"MM Gilroy";src:url("https://hanhaat.github.io/massage/tilda/fonts/Gilroy-Medium.woff2") format("woff2");font-weight:500;font-display:swap}
+:root{--mm-night:#0E0809;--mm-card:#17100F;--mm-line:rgba(239,228,214,.14);--mm-cream:#EFE4D6;--mm-muted:rgba(239,228,214,.72)}
+
+/* фон страницы и всех блоков */
+body,#allrecords,.t-records{background-color:var(--mm-night)!important}
+#allrecords .t-rec{background-color:var(--mm-night)!important}
+
+/* шрифт и цвет текста */
+#allrecords .t-rec :is(.t-title,.t-name,.t-descr,.t-text,.t-uptitle,.t-heading,.t-card__title,.t-card__descr,.t-card__uptitle,.t-btnflex__text,.t-btn,.t-submit,.t-input,.t-input-title,.t-product__title,.t-store__card__title,td,th,li,p,a,span,strong,div){font-family:"MM Gilroy","Gilroy",Arial,sans-serif}
+#allrecords .t-rec:not(.t-popup):is(.t-rec) :is(.t-title,.t-name,.t-heading,.t-card__title,.t-uptitle,.t-card__uptitle){color:var(--mm-cream)!important;font-weight:400!important}
+#allrecords .t-rec :is(.t-descr,.t-text,.t-card__descr){color:var(--mm-muted)!important}
+#allrecords .t-rec :is(.t-descr,.t-text,.t-card__descr) :is(strong,span,b){color:inherit!important}
+
+/* заголовки разделов (нулевые блоки «Услуги и цены», «СПА программы»…) */
+
+/* кнопки: как «Записаться онлайн» на первом экране */
+#allrecords .t-rec :is(.t-btn,.t-btnflex,.t-submit){background:transparent!important;background-color:transparent!important;border:1px solid rgba(239,228,214,.55)!important;border-radius:999px!important;color:var(--mm-cream)!important;box-shadow:none!important;text-transform:uppercase;letter-spacing:.16em!important;font-weight:500!important;transition:background-color .35s,color .35s,border-color .35s!important}
+#allrecords .t-rec :is(.t-btn,.t-btnflex,.t-submit) :is(.t-btnflex__text,span,td){color:inherit!important;font-weight:500!important}
+#allrecords .t-rec :is(.t-btn,.t-btnflex,.t-submit):hover{background-color:var(--mm-cream)!important;color:var(--mm-night)!important;border-color:var(--mm-cream)!important}
+#allrecords .t-rec :is(.t-btn,.t-btnflex,.t-submit) svg path{fill:currentColor!important}
+
+/* услуги: карточки с фото */
+#allrecords .t959 .t-card__col,#allrecords .t959 .t959__card,#allrecords .t959 [class*="__bgimg"],#allrecords .t959 .t959__card-wrapper{border-radius:6px!important}
+
+/* цены: вкладки и таблицы */
+#allrecords .t397__tab{border-color:var(--mm-line)!important}
+#allrecords .t397__title{color:var(--mm-muted)!important;letter-spacing:.14em;font-weight:400!important}
+#allrecords .t397__tab_active .t397__title,#allrecords .t397__tab:hover .t397__title{color:var(--mm-cream)!important}
+#allrecords .t397__tab_active{border-bottom-color:var(--mm-cream)!important}
+#allrecords .t431 :is(.t431__oddrow,.t431__evenrow,tr,td,th){background:transparent!important}
+#allrecords .t431 :is(.t431__oddrow,.t431__evenrow){border-bottom:1px solid var(--mm-line)!important}
+#allrecords .t431 .t431__td{color:var(--mm-cream)!important;font-weight:300!important}
+#allrecords .t431 .t431__td:last-child{color:var(--mm-cream)!important;font-weight:500!important;white-space:nowrap}
+
+/* СПА-программы: карточки */
+#allrecords .t778 .t778__content,#allrecords .t778 .t778__wrapper{background-color:var(--mm-card)!important;border-radius:6px}
+#allrecords .t778 :is(.t778__content,.t778__textwrapper) :is(div,span,.t-name,.t-descr){color:var(--mm-cream)!important}
+#allrecords .t778 :is(.t778__price,.t778__price-value,.t778__price-currency){color:var(--mm-cream)!important}
+
+/* специалисты, отзывы, сертификаты */
+#allrecords .t1196 :is(.t1196__item,.t1196__item_top,.t-card__col){background-color:var(--mm-card)!important}
+#allrecords .t744 :is(.t-product__option-title,.t744__descr,strong){color:var(--mm-cream)!important}
+#allrecords .t744 .t-product__option-select{background-color:var(--mm-card)!important;color:var(--mm-cream)!important;border:1px solid var(--mm-line)!important;border-radius:6px}
+#allrecords .t744 .t-product__option-variants:after{border-color:var(--mm-cream) transparent transparent transparent!important}
+#allrecords .t744 .t-store__prod-popup__price,#allrecords .t744 .t744__price{color:var(--mm-cream)!important}
+#allrecords :is(.t979,.t829) .t-slds__arrow{background-color:var(--mm-card)!important;border-color:var(--mm-line)!important}
+#allrecords :is(.t979,.t829,.t1196) .t-slds__bullet_body{background-color:rgba(239,228,214,.3)!important}
+#allrecords :is(.t979,.t829,.t1196) .t-slds__bullet_active .t-slds__bullet_body{background-color:var(--mm-cream)!important}
+
+/* подвал */
+#allrecords .t420 :is(div,span,a,strong){color:var(--mm-muted)!important}
+#allrecords .t420 a:hover{color:var(--mm-cream)!important}
+
+/* карта: приглушить, чтобы не выбивалась из тёмной гаммы */
+#allrecords :is(.t125,.t117) :is(.t-map-lazyload,ymaps,iframe,.t-map){filter:grayscale(.85) brightness(.75) contrast(1.05)}
+
+/* виджет «Свяжитесь с нами» (t898): вместо красного — кремовый */
+.t898__btn_label,.t898__icon-wrapper,.t898 .t898__btn_label{background-color:var(--mm-cream)!important;color:#0E0809!important}
+.t898__btn_label svg path,.t898__icon svg path{fill:#0E0809!important}
+.t898__content{background:#17100F!important}
+.t898__content .t898__btn-text,.t898__content a{color:var(--mm-cream)!important}
+
+/* всплывающие окна (корзина t706, сертификат t750, обратный звонок t702) */
+.t706__cartwin-content,.t750 .t-popup__container,.t702 .t-popup__container{background:#17100F!important;color:var(--mm-cream)!important}
+.t706 :is(.t-name,.t-descr,.t-text,.t706__product-title,.t706__product-plusminus,.t706__cartwin-prodamount-label,.t706__cartwin-prodamount),
+.t750 :is(.t-name,.t-descr,.t-title,.t-text),.t702 :is(.t-title,.t-descr,.t-text){color:var(--mm-cream)!important}
+.t706 .t-input,.t702 .t-input,.t750 .t-input{background:transparent!important;color:var(--mm-cream)!important;border-color:rgba(239,228,214,.35)!important}
+.t706 .t-popup__close-icon path,.t750 .t-popup__close-icon path,.t702 .t-popup__close-icon path{fill:var(--mm-cream)!important}
+.t706__carticon-wrapper{background:var(--mm-cream)!important}
+.t706__carticon-imgwrap svg path{fill:#0E0809!important}
+.t890__arrow{background:var(--mm-cream)!important;border-radius:50%}
+@font-face{font-family:"MM Cormorant";src:url("https://hanhaat.github.io/massage/tilda/fonts/Cormorant-300i-cyrillic.woff2") format("woff2");font-weight:300;font-style:italic;font-display:swap;unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
+@font-face{font-family:"MM Cormorant";src:url("https://hanhaat.github.io/massage/tilda/fonts/Cormorant-300i-latin.woff2") format("woff2");font-weight:300;font-style:italic;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"MM Cormorant";src:url("https://hanhaat.github.io/massage/tilda/fonts/Cormorant-400i-cyrillic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap;unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
+@font-face{font-family:"MM Cormorant";src:url("https://hanhaat.github.io/massage/tilda/fonts/Cormorant-400i-latin.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"MM Cormorant";src:url("https://hanhaat.github.io/massage/tilda/fonts/Cormorant-300-cyrillic.woff2") format("woff2");font-weight:300;font-style:normal;font-display:swap;unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
+@font-face{font-family:"MM Cormorant";src:url("https://hanhaat.github.io/massage/tilda/fonts/Cormorant-300-latin.woff2") format("woff2");font-weight:300;font-style:normal;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"MM Cormorant";src:url("https://hanhaat.github.io/massage/tilda/fonts/Cormorant-400-cyrillic.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
+@font-face{font-family:"MM Cormorant";src:url("https://hanhaat.github.io/massage/tilda/fonts/Cormorant-400-latin.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"MM Cormorant";src:url("https://hanhaat.github.io/massage/tilda/fonts/Cormorant-500-cyrillic.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap;unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
+@font-face{font-family:"MM Cormorant";src:url("https://hanhaat.github.io/massage/tilda/fonts/Cormorant-500-latin.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+/* v4: native blocks sit on chocolate bands */
+body,#allrecords,.t-records,#allrecords .t-rec{background-color:#2a1a15!important}
+</style>

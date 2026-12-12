@@ -89,9 +89,9 @@ class Builder:
         return g['id']
 
     def text(self, parent, html, size, color=CREAM, weight=300, lh=1.3, ls=0, upper=False, width=None,
-             wmode='fill', align='left', link=None, anim=None, name=None):
+             wmode='fill', align='left', link=None, anim=None, name=None, font=None, italic=False):
         e = self._box(parent, width or dict(W), 40, wmode, 'hug')
-        e.update({'elem_id': nid(), 'elem_type': 'text', 'text': html, 'color': color, 'fontfamily': FONT,
+        e.update({'elem_id': nid(), 'elem_type': 'text', 'text': html, 'color': color, 'fontfamily': font or FONT,
                   'fontweight': str(weight), 'lineheight': str(lh), 'textfit': 'autoheight', 'valign': 'top',
                   'align': align, 'padding': '0 0 0 0', 'zindex': self._z()})
         e.update(per_res('fontsize', size))
@@ -103,14 +103,16 @@ class Builder:
             e['link'] = link
         if name:
             e['layer'] = name
+        if italic:
+            e['text'] = '<em>' + e['text'] + '</em>'
         self._anim(e, anim)
         self.els.append(e)
         return e['elem_id']
 
-    def image(self, parent, url, width, height, wmode='fill', radius=0, anim=None, name=None, link=None):
+    def image(self, parent, url, width, height, wmode='fill', radius=0, anim=None, name=None, link=None, br=None):
         e = self._box(parent, width, height, wmode, 'fixed')
         e.update({'elem_id': nid(), 'elem_type': 'image', 'img': url, 'imagefit': 'cover',
-                  'imageposition': 'center center', 'borderradius': f'{radius}px {radius}px {radius}px {radius}px',
+                  'imageposition': 'center center', 'borderradius': br or f'{radius}px {radius}px {radius}px {radius}px',
                   'zindex': self._z(), 'filewidth': '1200', 'fileheight': '800'})
         if name:
             e['layer'] = name
@@ -120,14 +122,14 @@ class Builder:
         self.els.append(e)
         return e['elem_id']
 
-    def line(self, parent, opacity=0.16, width=None):
+    def line(self, parent, opacity=0.16, width=None, color=None):
         e = self._box(parent, width or dict(W), 1, 'fill', 'fixed')
-        e.update({'elem_id': nid(), 'elem_type': 'shape', 'figure': 'rectangle', 'bgcolor': LINE,
+        e.update({'elem_id': nid(), 'elem_type': 'shape', 'figure': 'rectangle', 'bgcolor': color or LINE,
                   'opacity': str(opacity), 'borderradius': '0px 0px 0px 0px', 'zindex': self._z()})
         self.els.append(e)
         return e['elem_id']
 
-    def button(self, parent, caption, link, width=240, height=54, filled=False, anim=None):
+    def button(self, parent, caption, link, width=240, height=54, filled=False, anim=None, dark=False):
         e = self._box(parent, width, height, 'fixed', 'fixed')
         e.update({'elem_id': nid(), 'elem_type': 'button', 'caption': caption.upper(), 'link': link,
                   'color': NIGHT if filled else CREAM, 'bgcolor': CREAM if filled else '',
@@ -136,6 +138,9 @@ class Builder:
                   'align': 'center',
                   'bgcolorhover': CREAM if not filled else 'transparent', 'colorhover': CREAM if filled else NIGHT,
                   'speedhover': '0.3', 'zindex': self._z()})
+        if dark:  # dark pill on light background
+            e.update({'color': CREAM if filled else NIGHT, 'bgcolor': NIGHT if filled else '', 'bordercolor': NIGHT,
+                      'bgcolorhover': 'transparent' if filled else NIGHT, 'colorhover': NIGHT if filled else CREAM})
         if link.startswith('http'):
             e['linktarget'] = '_blank'
         self._anim(e, anim)
