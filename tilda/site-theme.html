@@ -63,7 +63,7 @@ body,#allrecords,.t-records{background-color:var(--mm-night)!important}
 #allrecords .t420 a:hover{color:var(--mm-cream)!important}
 
 /* карта: приглушить, чтобы не выбивалась из тёмной гаммы */
-#allrecords .t125 .t-map-lazyload,#allrecords .t125 ymaps{filter:grayscale(.85) brightness(.75) contrast(1.05)}
+#allrecords :is(.t125,.t117) :is(.t-map-lazyload,ymaps,iframe,.t-map){filter:grayscale(.85) brightness(.75) contrast(1.05)}
 
 /* виджет «Свяжитесь с нами» (t898): вместо красного — кремовый */
 .t898__btn_label,.t898__icon-wrapper,.t898 .t898__btn_label{background-color:var(--mm-cream)!important;color:#0E0809!important}
