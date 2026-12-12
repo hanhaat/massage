@@ -118,10 +118,13 @@ def spa():
                     align='flex-start', name=name)
         b.image(c, CDN + s1.SPA_IMG[i], {1200: 150, 960: 120, 640: 150, 480: 120, 360: 96},
                 {1200: 190, 960: 160, 640: 190, 480: 160, 360: 128}, wmode='fixed', anim=('zoomin', 0.1 * (i % 2), 1.2))
-        g = b.group(c, gap=10, name='t')
-        b.text(g, f'{dur}  ·  {price}', {1200: 12}, color=BLUSH, weight=500, ls=3, upper=True, anim=('fadein', 0.1 * (i % 2)))
-        b.text(g, name, {1200: 22, 360: 19}, weight=300, lh=1.2, anim=('fadeinup', 0.1 * (i % 2) + 0.1))
-        b.text(g, items, {1200: 13}, color=MUTED, weight=400, lh=1.55, anim=('fadein', 0.1 * (i % 2) + 0.2))
+        g = b.group(c, gap=10, justify='space-between', name='t')
+        # fixed height so «Записаться →» sits on one line across a row (vlad, v4 feedback)
+        b.groups[-1].update({'heightmode': 'fixed', 'height': '190', 'height-res-960': '220', 'heightmode-res-640': 'hug'})
+        top = b.group(g, gap=10, name='top')
+        b.text(top, f'{dur}  ·  {price}', {1200: 12}, color=BLUSH, weight=500, ls=3, upper=True, anim=('fadein', 0.1 * (i % 2)))
+        b.text(top, name, {1200: 22, 360: 19}, weight=300, lh=1.2, anim=('fadeinup', 0.1 * (i % 2) + 0.1))
+        b.text(top, items, {1200: 13}, color=MUTED, weight=400, lh=1.55, anim=('fadein', 0.1 * (i % 2) + 0.2))
         b.text(g, f'<a href="{DIKIDI}" target="_blank" style="color:inherit;border-bottom:1px solid rgba(239,228,214,.5);padding-bottom:3px">Записаться →</a>',
                {1200: 12}, color=CREAM, weight=500, ls=3, upper=True, anim=('fadein', 0.1 * (i % 2) + 0.3))
         if i % 2 == 1 or i == len(s1.SPA) - 1:
