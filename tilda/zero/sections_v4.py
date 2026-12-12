@@ -55,7 +55,7 @@ def about():
             ('22', 'года — максимальный<br>стаж в команде'), ('17А', 'ул. Вершинина, центр Томска')]
     for i, (n, d) in enumerate(nums):
         c = b.group(row, gap=8, align='center', name=n)
-        serif(b, c, n, {1200: 64, 960: 54, 360: 48}, color=OLIVE, lh=1, anim=('fadeinup', 0.1 * i))
+        b.text(c, n, {1200: 54, 960: 46, 360: 42}, color=OLIVE, weight=300, lh=1, align='center', anim=('fadeinup', 0.1 * i))
         b.text(c, d, {1200: 13}, color=INK_M, weight=400, lh=1.5, align='center', anim=('fadein', 0.1 * i + 0.1))
     return b
 
@@ -102,8 +102,8 @@ def prices():
             b.text(nt, n, {1200: 18, 360: 16}, weight=400, lh=1.35)
             if d:
                 b.text(nt, d, {1200: 13}, color=MUTED, weight=400, lh=1.4)
-            serif(b, r, p, {1200: 24, 360: 20}, color=CREAM, align='right', anim=None, lh=1.2,
-                  width={1200: 220, 360: 120}, wmode='fixed')
+            b.text(r, p, {1200: 18, 360: 16}, color=CREAM, weight=400, lh=1.35, align='right',
+                   width={1200: 220, 360: 120}, wmode='fixed')
             b.line(sp, opacity=0.12)
     b.button(None, 'Записаться онлайн', DIKIDI, width=260, filled=True, anim='fadeinup')
     return b
@@ -186,7 +186,7 @@ def gallery():
     for k in range(2):
         pr = b.group(right, direction='row', gap=14, name='pair')
         for q in range(2):
-            idx = 5 + k * 2 + q if 5 + k * 2 + q < 8 else 1 + q
+            idx = [5, 6, 7, 1][k * 2 + q]
             b.image(pr, CDN + s1.GAL[idx], {1200: 286, 960: 223, 640: 293, 480: 213, 360: 153},
                     {1200: 293, 960: 233, 640: 260, 480: 200, 360: 150}, wmode='fill', radius=4, anim=('fadein', 0.1 * (k * 2 + q)))
     return b
