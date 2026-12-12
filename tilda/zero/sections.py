@@ -20,7 +20,7 @@ def about():
             wmode='fixed', radius=4, anim='fadein', name='Фото студии')
     facts = b.group(row, gap=0, wmode='fill', name='Facts')
     items = [('Ежедневно', '10:00 — 21:00, без выходных'),
-             ('9 специалистов', 'С медицинским и спортивным образованием'),
+             ('8 мастеров', 'С медицинским и спортивным образованием'),
              ('Лицензия', 'На медицинскую деятельность'),
              ('Центр Томска', 'ул. Вершинина, 17А')]
     for i, (t, d) in enumerate(items):
@@ -108,7 +108,7 @@ def price_list(b, parent, title, rows, k):
         b.text(nt, n, {1200: 16, 360: 15}, color=CREAM, weight=400, lh=1.4)
         if d:
             b.text(nt, d, {1200: 13}, color=MUTED, weight=400, lh=1.4)
-        b.text(r, p, {1200: 16, 360: 15}, color=CREAM, weight=500, lh=1.4, width={1200: 170, 360: 120}, wmode='fixed', align='right')
+        b.text(r, p, {1200: 16, 360: 15}, color=CREAM, weight=500, lh=1.4, width={1200: 210, 960: 180, 360: 130}, wmode='fixed', align='right')
 
 
 def prices():
