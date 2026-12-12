@@ -65,7 +65,7 @@ class Builder:
         g.update({'id': nid(), 'name': name, 'type': 'physical', 'flex': 'auto', 'padding': padding,
                   'flexalignitems': align, 'flexjustifycontent': justify, 'flexaligncontent': 'flex-start',
                   'overflow': 'visible visible', 'borderradius': f'{radius}px {radius}px {radius}px {radius}px',
-                  'zindex': len(self.groups) + 1})
+                  'zindex': 400 - len(self.groups)})
         g.update(per_res('flexdirection', direction))
         gk = 'flexgapy' if (direction if isinstance(direction, str) else direction[1200]) == 'column' else 'flexgapx'
         g.update(per_res(gk, gap))
@@ -87,7 +87,7 @@ class Builder:
         e = self._box(parent, width or dict(W), 40, wmode, 'hug')
         e.update({'elem_id': nid(), 'elem_type': 'text', 'text': html, 'color': color, 'fontfamily': FONT,
                   'fontweight': str(weight), 'lineheight': str(lh), 'textfit': 'autoheight', 'valign': 'top',
-                  'align': align, 'padding': '0 0 0 0', 'zindex': 100 + len(self.els)})
+                  'align': align, 'padding': '0 0 0 0', 'zindex': 900 - len(self.els)})
         e.update(per_res('fontsize', size))
         if ls:
             e['letterspacing'] = str(ls)
@@ -105,7 +105,7 @@ class Builder:
         e = self._box(parent, width, height, wmode, 'fixed')
         e.update({'elem_id': nid(), 'elem_type': 'image', 'img': url, 'imagefit': 'cover',
                   'imageposition': 'center center', 'borderradius': f'{radius}px {radius}px {radius}px {radius}px',
-                  'zindex': 100 + len(self.els), 'filewidth': '1200', 'fileheight': '800'})
+                  'zindex': 900 - len(self.els), 'filewidth': '1200', 'fileheight': '800'})
         if name:
             e['layer'] = name
         if link:
@@ -117,7 +117,7 @@ class Builder:
     def line(self, parent, opacity=0.16, width=None):
         e = self._box(parent, width or dict(W), 1, 'fill', 'fixed')
         e.update({'elem_id': nid(), 'elem_type': 'shape', 'figure': 'rectangle', 'bgcolor': LINE,
-                  'opacity': str(opacity), 'borderradius': '0px 0px 0px 0px', 'zindex': 100 + len(self.els)})
+                  'opacity': str(opacity), 'borderradius': '0px 0px 0px 0px', 'zindex': 900 - len(self.els)})
         self.els.append(e)
         return e['elem_id']
 
@@ -129,7 +129,7 @@ class Builder:
                   'fontfamily': FONT, 'fontsize': '13', 'fontweight': '500', 'letterspacing': '2',
                   'align': 'center', 'texttransform': 'uppercase',
                   'bgcolorhover': CREAM if not filled else 'transparent', 'colorhover': CREAM if filled else NIGHT,
-                  'speedhover': '0.3', 'zindex': 100 + len(self.els)})
+                  'speedhover': '0.3', 'zindex': 900 - len(self.els)})
         if link.startswith('http'):
             e['linktarget'] = '_blank'
         self._anim(e, anim)
@@ -145,8 +145,8 @@ class Builder:
                   'animscale': '', 'animtriggeroffset': '', 'animprx': '', 'animsbs': ''})
 
     def json(self):
-        d = {str(i): e for i, e in enumerate(reversed(self.els))}
-        d['groups'] = list(reversed(self.groups))
+        d = {str(i): e for i, e in enumerate(self.els)}
+        d['groups'] = self.groups
         d.update(self.ab)
         d['meta'] = {'migrations': {'elements': {'form': 3, 'image-fit': 1, 'feeds-tile': 1, 'gallery': 2},
                                     'artboard': {'screens': 2}}}
