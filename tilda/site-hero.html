@@ -1,0 +1,279 @@
+<!--
+  ВАРИАНТ ДЛЯ ПОЛНОГО САЙТА: только шапка и первый экран, без второго блока (он сделан родным блоком Tilda).
+  «Массажная мастерская» — первый экран для Tilda (блок T123 «HTML-код»).
+  Вставить целиком в один блок T123. Все файлы (видео, лого, шрифты, GSAP) лежат по адресу в data-base.
+  Чтобы переехать на другой хостинг — поменять только data-base у #mm-hero.
+-->
+<div id="mm-hero" data-base="https://hanhaat.github.io/massage/tilda/" data-style="a">
+<style>
+@font-face{font-family:"MM Gilroy";src:url("https://hanhaat.github.io/massage/tilda/fonts/Gilroy-Light.woff2") format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:"MM Gilroy";src:url("https://hanhaat.github.io/massage/tilda/fonts/Gilroy-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"MM Gilroy";src:url("https://hanhaat.github.io/massage/tilda/fonts/Gilroy-Medium.woff2") format("woff2");font-weight:500;font-display:swap}
+#mm-hero{--night:#0E0809;--wine:#1E0C0F;--cream:#EFE4D6;font-family:"MM Gilroy","Gilroy",Arial,sans-serif;color:var(--cream);background:var(--night);-webkit-font-smoothing:antialiased}
+:where(#mm-hero) *{box-sizing:border-box;margin:0;padding:0}
+:where(#mm-hero) a{color:inherit;text-decoration:none}
+:where(#mm-hero) ul{list-style:none}
+:where(#mm-hero) button{background:none;border:0;color:inherit;font:inherit;cursor:pointer}
+.mm-caption{font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+/* header */
+.mm-header{position:fixed;left:0;right:0;top:0;z-index:9990}
+.mm-header-bg{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(14,8,9,.95),rgba(14,8,9,.7));-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);opacity:0}
+.mm-header-row{position:relative;display:flex;align-items:center;gap:32px;padding:12px 20px}
+.mm-slot{flex:0 0 auto;width:118px;height:34px}
+.mm-slot a{display:flex;align-items:center;width:100%;height:100%}
+.mm-slot img{display:block;width:100%;height:auto;opacity:0}
+.mm-burger{display:flex;align-items:center;height:34px}
+.mm-items{flex:1;display:flex;align-items:center;justify-content:flex-end;gap:32px;opacity:0}
+.mm-menu{display:none;flex:1;justify-content:center;gap:22px;white-space:nowrap;font-size:16px}
+.mm-menu a{opacity:.85;transition:opacity .4s}.mm-menu a:hover{opacity:1}
+.mm-contacts{display:none;font-size:12px;line-height:1.45;color:rgba(239,228,214,.8)}
+.mm-contacts a{display:block;font-size:13px;font-weight:500;color:var(--cream)}
+@media (min-width:768px){.mm-header-row{padding:12px 32px}.mm-slot{width:152px;height:44px}}
+@media (min-width:1280px){.mm-menu,.mm-contacts{display:flex}.mm-contacts{display:block}.mm-burger{display:none}}
+@media (max-width:1439px){.mm-menu{font-size:16px;gap:16px}.mm-contacts{white-space:nowrap;font-size:13px}.mm-contacts a{font-size:15px}}@media (min-width:1440px){.mm-menu{gap:24px;font-size:18px}.mm-contacts{font-size:14px;white-space:nowrap}.mm-contacts a{font-size:17px}}@media (min-width:1536px){.mm-menu{gap:36px}}
+/* flying logo */
+.mm-logo{position:fixed;left:50%;top:44%;z-index:9995;width:78vw;max-width:760px;pointer-events:none;transform:translate(-50%,-50%);transform-origin:50% 50%;will-change:transform}
+@media (min-width:768px){.mm-logo{width:52vw}}
+/* stage */
+.mm-pin{position:relative;height:100vh;height:100svh;overflow:hidden;background:var(--night)}
+.mm-stage{position:absolute;left:0;right:0;bottom:0;top:12vh;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 8%,#000 92%,transparent),linear-gradient(to right,transparent,#000 6%,#000 94%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,transparent,#000 8%,#000 92%,transparent),linear-gradient(to right,transparent,#000 6%,#000 94%,transparent);mask-composite:intersect}
+@media (min-width:768px){.mm-stage{top:10vh}}
+.mm-stage img,.mm-stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mm-stage video{opacity:0;transition:opacity .7s}
+.mm-stage video.is-ready{opacity:1}
+.mm-stage::after{content:"";position:absolute;inset:0;pointer-events:none}
+
+.mm-shade{position:absolute;left:0;right:0;bottom:0;height:50%;background:linear-gradient(to top,rgba(14,8,9,.9),rgba(14,8,9,.4),transparent)}
+.mm-veil{position:absolute;inset:0;background:rgba(14,8,9,.55);pointer-events:none}
+.mm-bottom{position:absolute;left:0;right:0;bottom:11vh;padding:0 20px;display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center}
+.mm-slogan span,.mm-slogan i{display:inline-block;opacity:0}
+.mm-btn{display:inline-flex;align-items:center;justify-content:center;opacity:0;text-transform:uppercase;transition:background-color .4s,color .4s,border-color .4s}
+/* style A: thin outline button, slogan as spaced caption */
+.mm-a .mm-slogan{max-width:640px;line-height:1.7;text-wrap:balance;font-size:12px;font-weight:400;letter-spacing:.34em;text-transform:uppercase;color:rgba(239,228,214,.85)}
+.mm-a .mm-slogan i{display:inline-block;margin:0 .9em;font-style:normal;opacity:.5}
+.mm-a .mm-btn{height:52px;padding:0 36px;border:1px solid rgba(239,228,214,.55);border-radius:999px;background:rgba(14,8,9,.3);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:var(--cream);font-size:12px;font-weight:500;letter-spacing:.22em}
+.mm-a .mm-btn:hover{background:var(--cream);color:var(--night);border-color:var(--cream)}
+@media (min-width:768px){.mm-a .mm-slogan{font-size:13px}}
+/* style B: solid cream button, slogan in light type between thin rules */
+.mm-b .mm-slogan{display:flex;align-items:center;gap:18px;font-size:20px;font-weight:300;letter-spacing:.02em;color:var(--cream)}
+.mm-b .mm-slogan::before,.mm-b .mm-slogan::after{content:"";width:36px;height:1px;background:rgba(239,228,214,.45)}
+.mm-b .mm-slogan i{display:none}
+.mm-b .mm-btn{height:54px;padding:0 42px;border:1px solid var(--cream);border-radius:2px;background:var(--cream);color:var(--wine);font-size:13px;font-weight:500;letter-spacing:.16em}
+.mm-b .mm-btn:hover{background:transparent;color:var(--cream)}
+@media (min-width:768px){.mm-b .mm-slogan{font-size:24px;gap:24px}.mm-b .mm-slogan::before,.mm-b .mm-slogan::after{width:56px}}
+@media (min-width:768px){.mm-bottom{bottom:9vh}}
+.mm-hint{position:absolute;left:0;right:0;bottom:80px;text-align:center;color:rgba(239,228,214,.7)}
+@media (min-width:768px){.mm-hint{bottom:64px}}
+/* intro text */
+.mm-intro{background:var(--night);padding:14vh 20px;text-align:center}
+.mm-intro-in{max-width:760px;margin:0 auto}
+.mm-intro p{font-size:17px;line-height:1.65;color:rgba(239,228,214,.85);margin-bottom:24px;opacity:0;transform:translateY(24px);transition:opacity 1.2s cubic-bezier(.22,1,.36,1),transform 1.2s cubic-bezier(.22,1,.36,1)}
+.mm-intro .is-in{opacity:1;transform:none}
+.mm-intro .mm-label{display:inline-flex;align-items:center;gap:18px;margin-bottom:28px;font-size:12px;font-weight:500;letter-spacing:.32em;text-transform:uppercase;color:rgba(239,228,214,.7)}
+.mm-intro .mm-label::before,.mm-intro .mm-label::after{content:"";width:36px;height:1px;background:rgba(239,228,214,.4)}
+.mm-intro .mm-lead{margin:0;font-size:clamp(22px,2.3vw,34px);font-weight:300;line-height:1.22;letter-spacing:-.005em;text-wrap:balance;color:var(--cream)}
+@media (min-width:768px){.mm-intro{padding:14vh 8vw}.mm-intro .mm-label{font-size:14px;margin-bottom:36px}.mm-intro .mm-label::before,.mm-intro .mm-label::after{width:56px}}
+/* mobile menu */
+.mm-overlay{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;padding:20px;background:var(--night);opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
+.mm-overlay.is-open{opacity:1;visibility:visible}
+.mm-overlay .mm-close{align-self:flex-end}
+.mm-overlay ul{margin-top:40px;font-size:26px;font-weight:300}
+.mm-overlay li{margin-bottom:16px}
+.mm-overlay .mm-contacts{display:block;margin-top:auto}
+/* reduced motion: static */
+#mm-hero.mm-still .mm-header-bg,#mm-hero.mm-still .mm-items,#mm-hero.mm-still .mm-slogan span,#mm-hero.mm-still .mm-slogan i,#mm-hero.mm-still .mm-btn,#mm-hero.mm-still .mm-sub{opacity:1}
+#mm-hero.mm-still .mm-veil,#mm-hero.mm-still .mm-hint,#mm-hero.mm-still video{display:none}
+#mm-hero.mm-still .mm-logo{display:none}
+#mm-hero.mm-still .mm-slot img{opacity:1}
+/* style C (default): as the first variant — big thin lowercase heading, small caps caption, quiet text link */
+.mm-sub{display:none}
+.mm-c .mm-bottom{gap:14px}
+.mm-c .mm-slogan{order:2;font-size:2.6vw;font-weight:300;line-height:1.05;letter-spacing:-.01em;text-transform:lowercase;color:var(--cream)}
+.mm-c .mm-slogan span{margin:0 .12em}
+.mm-c .mm-slogan span::after{content:"."}
+.mm-c .mm-slogan i{display:none}
+.mm-c .mm-sub{display:block;text-wrap:balance;order:3;opacity:0;max-width:460px;font-size:11px;line-height:1.6;letter-spacing:.18em;text-transform:uppercase;color:rgba(239,228,214,.7)}
+.mm-c .mm-btn{order:1;margin-bottom:6px;padding-bottom:4px;border-bottom:1px solid rgba(239,228,214,.5);font-size:11px;font-weight:500;letter-spacing:.2em;color:var(--cream)}
+.mm-c .mm-btn:hover{border-bottom-color:var(--cream)}
+/* mobile: full 16:9 frame centred, text in the space below */
+@media (max-width:767px){
+  .mm-pin{--vh:max(56.25vw,34svh)}
+  .mm-logo{top:46%}
+  .mm-stage{top:calc(46% - var(--vh) / 2);bottom:auto;height:var(--vh);-webkit-mask-image:linear-gradient(to bottom,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 6%,#000 94%,transparent)}
+  .mm-bottom{top:calc(46% + var(--vh) / 2);bottom:44px;justify-content:center;gap:16px;overflow:hidden}
+  .mm-hint{bottom:20px}
+  .mm-shade{display:none}
+  .mm-a .mm-slogan{font-size:10px;letter-spacing:.16em;max-width:300px}
+  .mm-a .mm-slogan i{margin:0 .4em}
+  .mm-b .mm-slogan{font-size:16px;gap:10px;white-space:nowrap}
+  .mm-b .mm-slogan::before,.mm-b .mm-slogan::after{display:none}
+  .mm-b .mm-slogan i{display:inline-block;opacity:.5}
+  .mm-c .mm-slogan{font-size:6.2vw;line-height:1.15}
+  .mm-c .mm-sub{font-size:10px;letter-spacing:.14em;padding:0 8px}
+  .mm-c .mm-bottom{gap:12px}
+}
+@media (min-width:768px) and (max-width:1366px) and (orientation:portrait){
+  /* tablets held upright: like phones (16:9 video centred, text right under it), bigger type */
+  .mm-pin{--vh:56.25vw}
+  .mm-logo{top:46%}
+  .mm-stage{top:calc(46% - var(--vh) / 2);bottom:auto;left:0;right:0;height:var(--vh);-webkit-mask-image:linear-gradient(to bottom,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 6%,#000 94%,transparent)}
+  .mm-bottom{top:calc(46% + var(--vh) / 2);bottom:64px;justify-content:center;gap:24px;overflow:hidden}
+  .mm-shade{display:none}
+  .mm-a .mm-btn{height:58px;padding:0 44px;font-size:15px}
+  .mm-a .mm-slogan{font-size:15px;max-width:640px}
+}
+@media (min-width:1024px) and (orientation:landscape){
+  /* desktop: scene smaller and centred (looks further away, 720p source is barely upscaled), soft fade on all sides */
+  .mm-stage{top:12vh;bottom:auto;left:50%;right:auto;height:min(66vh,calc(80vw * 9 / 16));aspect-ratio:16/9;transform:translateX(-50%);-webkit-mask-image:linear-gradient(to bottom,transparent,#000 10%,#000 88%,transparent),linear-gradient(to right,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 10%,#000 88%,transparent),linear-gradient(to right,transparent,#000 12%,#000 88%,transparent)}
+  .mm-bottom{bottom:6vh}
+  .mm-a .mm-btn{height:62px;padding:0 48px;font-size:17px;letter-spacing:.18em}
+  .mm-a .mm-slogan{font-size:18px;letter-spacing:.26em;max-width:860px}
+}
+</style>
+
+<header class="mm-header">
+  <div class="mm-header-bg"></div>
+  <div class="mm-header-row">
+    <div class="mm-slot"><a href="#" data-mm-top aria-label="Массажная мастерская"><img alt="" src="https://hanhaat.github.io/massage/tilda/media/logo.png"></a></div>
+    <div class="mm-items">
+      <ul class="mm-menu" data-mm-menu></ul>
+      <div class="mm-contacts" data-mm-contacts></div>
+      <button class="mm-burger mm-caption" type="button" data-mm-open>Меню</button>
+    </div>
+  </div>
+</header>
+
+<img class="mm-logo" alt="Массажная мастерская" src="https://hanhaat.github.io/massage/tilda/media/logo.png">
+
+<section class="mm-pin">
+  <div class="mm-stage">
+    <img alt="" fetchpriority="high" src="https://hanhaat.github.io/massage/tilda/media/v3/hero-poster.webp">
+    <video muted playsinline preload="auto" aria-hidden="true">
+      <source data-src="media/v3/hero.webm" type="video/webm" media="(max-width: 767px)">
+      <source data-src="media/v3/hero.mp4" type="video/mp4" media="(max-width: 767px)">
+      <source data-src="media/v3/hero.webm" type="video/webm">
+      <source data-src="media/v3/hero.mp4" type="video/mp4">
+    </video>
+    <div class="mm-shade"></div>
+  </div>
+  <div class="mm-veil"></div>
+  <div class="mm-bottom">
+    <a class="mm-btn" href="https://beauty.dikidi.net/record/376353?p=0.pi">Записаться онлайн</a>
+    <p class="mm-sub">Глубокий, гармоничный, преображающий тело и разум</p>
+    <p class="mm-slogan"><span>Глубокий, гармоничный массаж, преображающий тело и разум</span></p>
+  </div>
+  <p class="mm-hint mm-caption">листайте</p>
+</section>
+
+
+
+<div class="mm-overlay" data-mm-overlay>
+  <button class="mm-close mm-caption" type="button" data-mm-close>Закрыть</button>
+  <ul data-mm-menu></ul>
+  <div class="mm-contacts" data-mm-contacts></div>
+</div>
+
+<script>
+(function () {
+  var root = document.getElementById("mm-hero");
+  var BASE = root.getAttribute("data-base");
+  var STYLE = (location.search.match(/[?&]style=([abc])/) || [])[1] || root.getAttribute("data-style") || "a";
+  root.classList.add("mm-" + STYLE);
+
+  /* ── content (edit here) ── */
+  var MENU = [
+    ["О нас", "/#about"], ["Услуги и цены", "/#services"], ["Спа программы", "/#SPA"], ["Специалисты", "/#team"],
+    ["Сертификаты", "/#cert"], ["Наша студия", "/#ourstudio"], ["Вакансии", "/page37284441.html"], ["Контакты", "/#contact"]
+  ];
+  var CONTACTS = '<a href="tel:+79539212323">+7 (953) 921 23 23</a><p>г. Томск, ул. Вершинина 17А</p><p>ежедневно 10:00–21:00</p>';
+
+  var overlay = root.querySelector("[data-mm-overlay]");
+  root.querySelectorAll("[data-mm-menu]").forEach(function (ul) {
+    ul.innerHTML = MENU.map(function (m) { return '<li><a href="' + m[1] + '">' + m[0] + "</a></li>"; }).join("");
+  });
+  root.querySelectorAll("[data-mm-contacts]").forEach(function (el) { el.innerHTML = CONTACTS; });
+  root.querySelector("[data-mm-open]").onclick = function () { overlay.classList.add("is-open"); document.body.style.overflow = "hidden"; };
+  function closeMenu() { overlay.classList.remove("is-open"); document.body.style.overflow = ""; }
+  root.querySelector("[data-mm-close]").onclick = closeMenu;
+  overlay.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", closeMenu); });
+  root.querySelector("[data-mm-top]").onclick = function (e) { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); };
+
+  /* intro text reveal */
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } });
+  }, { threshold: 0.2 });
+  root.querySelectorAll(".mm-intro p").forEach(function (p, i) { p.style.transitionDelay = i * 0.12 + "s"; io.observe(p); });
+
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { root.classList.add("mm-still"); return; }
+
+  function load(src, cb) {
+    var s = document.createElement("script"); s.src = src; s.onload = cb; document.head.appendChild(s);
+  }
+  function ready(cb) { window.gsap && window.ScrollTrigger ? cb() : load(BASE + "js/gsap.min.js", function () { load(BASE + "js/ScrollTrigger.min.js", cb); }); }
+
+  ready(function () {
+    var gsap = window.gsap, ST = window.ScrollTrigger;
+    gsap.registerPlugin(ST);
+    var LOGO_END = 0.14, VIDEO_END = 0.78, LENGTH = 3.6, HOLD = 1.4; // animation over 3.6 screens, then the final frame stays pinned for 1.4 more
+    var K = (LENGTH + HOLD) / LENGTH;
+
+    var pin = root.querySelector(".mm-pin"), v = root.querySelector("video"), logo = root.querySelector(".mm-logo"), slot = root.querySelector(".mm-slot"), slotImg = root.querySelector(".mm-slot img");
+
+    /* video: sources resolved against BASE, scrubbed by scroll */
+    v.querySelectorAll("source").forEach(function (s) { s.src = BASE + s.getAttribute("data-src"); });
+    v.load();
+    function onReady() { v.classList.add("is-ready"); }
+    if (v.readyState >= 2) onReady(); else v.addEventListener("loadeddata", onReady);
+    var p = v.play(); if (p && p.then) p.then(function () { v.pause(); }).catch(function () {});
+
+    var target = 0, current = 0;
+    (function loop() {
+      current += (target - current) * 0.18;
+      var d = v.duration;
+      if (d && isFinite(d)) {
+        var t = Math.min(d - 0.04, current * d);
+        if (Math.abs(v.currentTime - t) > 1 / 48 && !v.seeking) v.currentTime = t;
+      }
+      requestAnimationFrame(loop);
+    })();
+
+    /* logo flight: centre of screen -> header slot */
+    var d = { x: 0, y: 0, scale: 1 };
+    function measure() {
+      gsap.set(logo, { xPercent: -50, yPercent: -50, x: 0, y: 0, scale: 1 });
+      var a = logo.getBoundingClientRect(), b = slotImg.getBoundingClientRect();
+      d = { x: b.left + b.width / 2 - (a.left + a.width / 2), y: b.top + b.height / 2 - (a.top + a.height / 2), scale: b.width / a.width };
+    }
+    measure();
+
+    var tl = gsap.timeline({
+      defaults: { ease: "none" },
+      scrollTrigger: {
+        trigger: pin, start: "top top", end: function () { return "+=" + window.innerHeight * (LENGTH + HOLD); },
+        pin: true, scrub: 0.8, invalidateOnRefresh: true, onRefreshInit: measure,
+        onUpdate: function (self) { target = Math.min(1, Math.max(0, (self.progress * K - LOGO_END) / (VIDEO_END - LOGO_END))); }
+      }
+    });
+    tl.to(logo, { x: function () { return d.x; }, y: function () { return d.y; }, scale: function () { return d.scale; }, ease: "power2.inOut", duration: LOGO_END }, 0)
+      .set(logo, { autoAlpha: 0 }, LOGO_END)
+      .set(slotImg, { opacity: 1 }, LOGO_END)
+      .to(root.querySelector(".mm-hint"), { opacity: 0, duration: 0.04 }, 0)
+      .to(root.querySelector(".mm-veil"), { opacity: 0, duration: LOGO_END }, 0)
+      .fromTo(root.querySelector(".mm-items"), { opacity: 0, y: -8 }, { opacity: 1, y: 0, duration: 0.05 }, LOGO_END - 0.04)
+      .fromTo(root.querySelector(".mm-header-bg"), { opacity: 0 }, { opacity: 1, duration: 0.05 }, LOGO_END - 0.02);
+    root.querySelectorAll(".mm-slogan span").forEach(function (w, i) {
+      if (STYLE === "c") tl.fromTo(w, { opacity: 0, y: 30, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.06 }, 0.72 + i * 0.05);
+      else tl.fromTo(w, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.05 }, 0.74 + i * 0.04);
+    });
+    tl.fromTo(root.querySelectorAll(".mm-slogan i"), { opacity: 0 }, { opacity: 0.5, duration: 0.05 }, 0.8);
+    tl.fromTo(root.querySelector(".mm-sub"), { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.06 }, 0.86);
+    tl.fromTo(root.querySelector(".mm-btn"), { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.06 }, STYLE === "c" ? 0.9 : 0.7);
+    tl.to({}, { duration: Math.max(0, K - tl.duration()) });
+
+    /* Tilda lays blocks out late (fonts, lazy images) — re-measure once everything is in */
+    window.addEventListener("load", function () { ST.refresh(); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { ST.refresh(); });
+  });
+})();
+</script>
+</div>
