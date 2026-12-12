@@ -151,9 +151,16 @@ class Builder:
     def _anim(e, anim):
         if not anim:
             return
-        style, delay = (anim, 0) if isinstance(anim, str) else anim
-        e.update({'animstyle': style, 'animduration': '1', 'animdelay': str(delay), 'animdistance': '40',
+        style, delay = (anim, 0) if isinstance(anim, str) else anim[:2]
+        dur = anim[2] if isinstance(anim, tuple) and len(anim) > 2 else 1
+        e.update({'animstyle': style, 'animduration': str(dur), 'animdelay': str(delay), 'animdistance': '40',
                   'animscale': '', 'animtriggeroffset': '', 'animprx': '', 'animsbs': ''})
+
+    def prx(self, eid, speed):
+        """Scroll parallax on an element (speed 80-120, 100 = none)."""
+        for e in self.els:
+            if e['elem_id'] == eid:
+                e.update({'animprx': 'scroll', 'animprxs': str(speed), 'animprxo': '', 'animprxdx': '', 'animprxdy': ''})
 
     def json(self):
         d = {str(i): e for i, e in enumerate(self.els)}
