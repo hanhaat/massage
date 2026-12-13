@@ -1,14 +1,14 @@
 <!--
-  «Массажная мастерская» — вариант 6 (СВЕТЛАЯ тема: беж #F3E7D7, текст #3A221B): общая тема для всех блоков Tilda ниже первого экрана (блок T123, ставить в самый низ страницы).
+  «Массажная мастерская» — вариант 6 (СВЕТЛАЯ тема: беж #EFEBE4, текст #241913): общая тема для всех блоков Tilda ниже первого экрана (блок T123, ставить в самый низ страницы).
   Меняет только оформление: фон, цвета текста, шрифт Gilroy, кнопки, таблицы цен, карточки.
   Тексты, цены, фото, ссылки, оплата и формы по-прежнему редактируются в обычных блоках Tilda.
-  Палитра: фон #F3E7D7, карточки #FBF4EA, линии rgba(58,34,27,.14), текст #EFE4D6.
+  Палитра: фон #EFEBE4, карточки #F9F7F3, линии rgba(36,25,19,.14), текст #EFE4D6.
 -->
 <style>
 @font-face{font-family:"MM Gilroy";src:url("https://hanhaat.github.io/massage/tilda/fonts/Gilroy-Light.woff2") format("woff2");font-weight:300;font-display:swap}
 @font-face{font-family:"MM Gilroy";src:url("https://hanhaat.github.io/massage/tilda/fonts/Gilroy-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"MM Gilroy";src:url("https://hanhaat.github.io/massage/tilda/fonts/Gilroy-Medium.woff2") format("woff2");font-weight:500;font-display:swap}
-:root{--mm-night:#F3E7D7;--mm-card:#FBF4EA;--mm-line:rgba(58,34,27,.14);--mm-cream:#3A221B;--mm-muted:rgba(58,34,27,.72)}
+:root{--mm-night:#EFEBE4;--mm-card:#F9F7F3;--mm-line:rgba(36,25,19,.14);--mm-cream:#241913;--mm-muted:rgba(36,25,19,.86)}
 
 /* фон страницы и всех блоков */
 body,#allrecords,.t-records{background-color:var(--mm-night)!important}
@@ -23,7 +23,7 @@ body,#allrecords,.t-records{background-color:var(--mm-night)!important}
 /* заголовки разделов (нулевые блоки «Услуги и цены», «СПА программы»…) */
 
 /* кнопки: как «Записаться онлайн» на первом экране */
-#allrecords .t-rec :is(.t-btn,.t-btnflex,.t-submit){background:transparent!important;background-color:transparent!important;border:1px solid rgba(58,34,27,.55)!important;border-radius:999px!important;color:var(--mm-cream)!important;box-shadow:none!important;text-transform:uppercase;letter-spacing:.16em!important;font-weight:500!important;transition:background-color .35s,color .35s,border-color .35s!important}
+#allrecords .t-rec :is(.t-btn,.t-btnflex,.t-submit){background:transparent!important;background-color:transparent!important;border:1px solid rgba(36,25,19,.55)!important;border-radius:999px!important;color:var(--mm-cream)!important;box-shadow:none!important;text-transform:uppercase;letter-spacing:.16em!important;font-weight:500!important;transition:background-color .35s,color .35s,border-color .35s!important}
 #allrecords .t-rec :is(.t-btn,.t-btnflex,.t-submit) :is(.t-btnflex__text,span,td){color:inherit!important;font-weight:500!important}
 #allrecords .t-rec :is(.t-btn,.t-btnflex,.t-submit):hover{background-color:var(--mm-cream)!important;color:var(--mm-night)!important;border-color:var(--mm-cream)!important}
 #allrecords .t-rec :is(.t-btn,.t-btnflex,.t-submit) svg path{fill:currentColor!important}
@@ -53,7 +53,7 @@ body,#allrecords,.t-records{background-color:var(--mm-night)!important}
 #allrecords .t744 .t-product__option-variants:after{border-color:var(--mm-cream) transparent transparent transparent!important}
 #allrecords .t744 .t-store__prod-popup__price,#allrecords .t744 .t744__price{color:var(--mm-cream)!important}
 #allrecords :is(.t979,.t829) .t-slds__arrow{background-color:var(--mm-card)!important;border-color:var(--mm-line)!important}
-#allrecords :is(.t979,.t829,.t1196) .t-slds__bullet_body{background-color:rgba(58,34,27,.3)!important}
+#allrecords :is(.t979,.t829,.t1196) .t-slds__bullet_body{background-color:rgba(36,25,19,.3)!important}
 #allrecords :is(.t979,.t829,.t1196) .t-slds__bullet_active .t-slds__bullet_body{background-color:var(--mm-cream)!important}
 
 /* подвал */
@@ -64,28 +64,28 @@ body,#allrecords,.t-records{background-color:var(--mm-night)!important}
 #allrecords :is(.t125,.t117) :is(.t-map-lazyload,ymaps,iframe,.t-map){filter:grayscale(.85) brightness(.75) contrast(1.05)}
 
 /* виджет «Свяжитесь с нами» (t898): вместо красного — кремовый */
-.t898__btn_label,.t898__icon-wrapper,.t898 .t898__btn_label{background-color:var(--mm-cream)!important;color:#F3E7D7!important}
-.t898__btn_label svg path,.t898__icon svg path{fill:#F3E7D7!important}
-.t898__content{background:#FBF4EA!important}
+.t898__btn_label,.t898__icon-wrapper,.t898 .t898__btn_label{background-color:var(--mm-cream)!important;color:#EFEBE4!important}
+.t898__btn_label svg path,.t898__icon svg path{fill:#EFEBE4!important}
+.t898__content{background:#F9F7F3!important}
 .t898__content .t898__btn-text,.t898__content a{color:var(--mm-cream)!important}
 
 /* всплывающие окна (корзина t706, сертификат t750, обратный звонок t702) */
-.t706__cartwin-content,.t750 .t-popup__container,.t702 .t-popup__container{background:#FBF4EA!important;color:var(--mm-cream)!important}
+.t706__cartwin-content,.t750 .t-popup__container,.t702 .t-popup__container{background:#F9F7F3!important;color:var(--mm-cream)!important}
 .t706 :is(.t-name,.t-descr,.t-text,.t706__product-title,.t706__product-plusminus,.t706__cartwin-prodamount-label,.t706__cartwin-prodamount),
 .t750 :is(.t-name,.t-descr,.t-title,.t-text),.t702 :is(.t-title,.t-descr,.t-text){color:var(--mm-cream)!important}
-.t706 .t-input,.t702 .t-input,.t750 .t-input{background:transparent!important;color:var(--mm-cream)!important;border-color:rgba(58,34,27,.35)!important}
+.t706 .t-input,.t702 .t-input,.t750 .t-input{background:transparent!important;color:var(--mm-cream)!important;border-color:rgba(36,25,19,.35)!important}
 .t706 .t-popup__close-icon path,.t750 .t-popup__close-icon path,.t702 .t-popup__close-icon path{fill:var(--mm-cream)!important}
 .t706__carticon-wrapper{background:var(--mm-cream)!important}
-.t706__carticon-imgwrap svg path{fill:#F3E7D7!important}
+.t706__carticon-imgwrap svg path{fill:#EFEBE4!important}
 .t890__arrow{background:var(--mm-cream)!important;border-radius:50%}
 /* v6: widget tooltip «Свяжитесь с нами» readable on light theme */
-.t898__btn-text{background:#3A221B!important}
-.t898__btn-text,.t898__btn-text *{color:#F3E7D7!important}
+.t898__btn-text{background:#241913!important}
+.t898__btn-text,.t898__btn-text *{color:#EFEBE4!important}
 /* v6: price tabs and tables */
 #allrecords .t397__title{font-size:14px!important}
-#allrecords .t431 td{font-size:17px!important;padding-top:16px!important;padding-bottom:16px!important}
-#allrecords .t431 :is(table,tr,td,th,.t431__table){border-color:rgba(58,34,27,.16)!important}
+#allrecords .t431 td{color:#241913!important;font-size:17px!important;padding-top:16px!important;padding-bottom:16px!important}
+#allrecords .t431 :is(table,tr,td,th,.t431__table){border-color:rgba(36,25,19,.16)!important}
 #allrecords .t431 td:first-child{text-align:left!important}
 #allrecords .t431 td:last-child{text-align:right!important;white-space:nowrap}
-#allrecords .t431 s,#allrecords .t431 del{color:rgba(58,34,27,.45)!important;margin-left:10px}
+#allrecords .t431 s,#allrecords .t431 del{color:rgba(36,25,19,.45)!important;margin-left:10px}
 </style>

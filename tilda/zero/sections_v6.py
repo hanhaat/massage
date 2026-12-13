@@ -8,8 +8,9 @@ import sections_v3 as s3
 DIKIDI, CDN = s1.DIKIDI, s1.CDN
 OUT = os.path.dirname(os.path.abspath(__file__)) + '/json'
 # palette from Anna's earthy reference (cream / rust-brown)
-BEIGE, BEIGE2, CARDL = '#f3e7d7', '#eadac4', '#fbf4ea'
-INK, BROWN, MUT = '#3a221b', '#7b4330', '#8d7466'
+# 2026-12-13 Anna: cooler (less pink) beige, more contrast
+BEIGE, BEIGE2, CARDL = '#efebe4', '#e5dfd5', '#f9f7f3'
+INK, BROWN, MUT = '#241913', '#6e3b28', '#5c5047'
 
 
 def ov(b, p, t, anim='fadein', align='center'):
