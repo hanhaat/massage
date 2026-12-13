@@ -11,6 +11,8 @@ OUT = os.path.dirname(os.path.abspath(__file__)) + '/json'
 # 2026-12-13 Anna: cooler (less pink) beige, more contrast
 BEIGE, BEIGE2, CARDL = '#efebe4', '#e5dfd5', '#f9f7f3'
 INK, BROWN, MUT = '#241913', '#6e3b28', '#5c5047'
+# 2026-12-13 Anna: alternate dark / light sections (softer jump from the dark hero)
+DARK, CREAM_T, TAN, MUT_D = '#2a1e18', '#efe6da', '#c9a27e', '#bfb2a4'
 
 
 def ov(b, p, t, anim='fadein', align='center'):
@@ -21,11 +23,17 @@ def big(b, p, t, size=None, anim=('fadeinup', 0.1, 1.2), align='center'):
     return b.text(p, t, size or {1200: 48, 960: 42, 640: 36, 360: 28}, color=INK, weight=300, lh=1.15, align=align, anim=anim)
 
 
-def head(b, over, title, sub=None, size=None):
+def head(b, over, title, sub=None, size=None, dark=False):
     h = b.group(None, gap=22, wmode='fixed', align='center',
                 width={1200: 900, 960: 800, 640: 600, 480: 440, 360: 320}, name='Head')
-    ov(b, h, over)
-    big(b, h, title, size)
+    t = ov(b, h, over)
+    g = big(b, h, title, size)
+    if dark:
+        for e in b.els:
+            if e['elem_id'] == t:
+                e['color'] = TAN
+            if e['elem_id'] == g:
+                e['color'] = CREAM_T
     if sub:
         b.text(h, sub, {1200: 17, 360: 15}, color=MUT, weight=400, lh=1.6, align='center', anim=('fadeinup', 0.2),
                width={1200: 640, 960: 640, 640: 600, 480: 440, 360: 320}, wmode='fixed')
@@ -34,16 +42,16 @@ def head(b, over, title, sub=None, size=None):
 
 def about():
     # Anna: lighter background, no quotation marks, less empty space above the block
-    b = Builder(bg=BEIGE, pad=(120, 20, 90, 20), pad_m=(100, 20, 60, 20), gap=60)
+    b = Builder(bg=DARK, pad=(120, 20, 90, 20), pad_m=(100, 20, 60, 20), gap=60)
     head(b, 'Массажная мастерская · Томск', 'Студия массажа и СПА в самом сердце Томска, где продумана каждая деталь',
-         size={1200: 40, 960: 36, 640: 30, 360: 24})
+         size={1200: 40, 960: 36, 640: 30, 360: 24}, dark=True)
     row = b.group(None, direction={1200: 'row', 640: 'column'}, gap={1200: 0, 640: 36}, wmode='fixed', name='Numbers')
     nums = [('10–21', 'ежедневно,<br>без выходных'), ('8', 'мастеров с медицинским<br>и спортивным образованием'),
             ('22', 'года — максимальный<br>стаж в команде'), ('17А', 'ул. Вершинина,<br>центр Томска')]
     for i, (n, d) in enumerate(nums):
         c = b.group(row, gap=10, align='center', name=n)
-        b.text(c, n, {1200: 64, 960: 54, 640: 52, 360: 46}, color=BROWN, weight=300, lh=1, align='center', anim=('zoomin', 0.12 * i, 1.1))
-        b.text(c, d, {1200: 14}, color=MUT, weight=400, lh=1.5, align='center', anim=('fadeinup', 0.12 * i + 0.15))
+        b.text(c, n, {1200: 64, 960: 54, 640: 52, 360: 46}, color=TAN, weight=300, lh=1, align='center', anim=('zoomin', 0.12 * i, 1.1))
+        b.text(c, d, {1200: 14}, color=MUT_D, weight=400, lh=1.5, align='center', anim=('fadeinup', 0.12 * i + 0.15))
     return b
 
 
@@ -61,7 +69,7 @@ PROBLEMS = [
 
 
 def problems():
-    b = Builder(bg=BEIGE2, pad=(110, 20, 110, 20), pad_m=(70, 20, 70, 20), gap=60)
+    b = Builder(bg=BEIGE, pad=(90, 20, 90, 20), pad_m=(60, 20, 60, 20), gap=50)
     head(b, 'С чем к нам приходят', 'Какую задачу решим',
          'Не обязательно разбираться в видах массажа. Выберите, что беспокоит, а администратор поможет с процедурой и длительностью.')
     TW = {1200: 272, 960: 211, 640: 290, 480: 210, 360: 150}
@@ -95,8 +103,8 @@ def problems():
 
 
 def price_head():
-    b = Builder(bg=BEIGE, pad=(100, 20, 10, 20), pad_m=(70, 20, 10, 20), gap=20)
-    head(b, 'Стоимость', 'Прайс')
+    b = Builder(bg=DARK, pad=(80, 20, 0, 20), pad_m=(60, 20, 0, 20), gap=20)
+    head(b, 'Стоимость', 'Прайс', dark=True)
     return b
 
 

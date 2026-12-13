@@ -1,0 +1,19 @@
+/* /site-v6 page-specific rules (record ids of page 466270709), appended to site-v6-style.html in the style T123 */
+/* мягкий переход от первого экрана к тёмно-коричневому блоку «О студии» */
+#rec6809225801 .t396__artboard{background:linear-gradient(180deg,#0e0809 0,#2a1e18 90px)!important}
+#rec6809225801 :is(.t396__carrier,.t396__filter){background:transparent!important}
+/* прайс: тёмный раздел, компактная колонка по центру */
+:is(#rec6809226401,#rec6809226601,#rec6809226801,#rec6809227001,#rec6809227101){background:#2a1e18!important}
+#rec6809226401{padding-top:10px!important;padding-bottom:10px!important}
+#rec6809227101{padding-bottom:90px!important}
+:is(#rec6809226601,#rec6809226801,#rec6809227001,#rec6809227101){padding-top:0!important}
+#rec6809226401 .t397__wrapper,#rec6809226401 .t-container,
+:is(#rec6809226601,#rec6809226801,#rec6809227001,#rec6809227101) :is(.t-container,.t431__table-wrapper,.t431__wrapper){max-width:820px!important;margin-left:auto!important;margin-right:auto!important}
+:is(#rec6809226601,#rec6809226801,#rec6809227001,#rec6809227101) .t-col{max-width:820px!important;width:100%!important;margin-left:auto!important;margin-right:auto!important;float:none!important}
+#rec6809226401 .t397__title{color:rgba(239,230,218,.6)!important;font-size:13px!important}
+#rec6809226401 :is(.t397__tab_active .t397__title,.t397__tab:hover .t397__title){color:#efe6da!important}
+#rec6809226401 .t397__tab{border-color:rgba(239,230,218,.14)!important}
+#rec6809226401 .t397__tab_active{border-bottom-color:#c9a27e!important}
+:is(#rec6809226601,#rec6809226801,#rec6809227001,#rec6809227101) td{color:#efe6da!important;font-size:16px!important;padding-top:12px!important;padding-bottom:12px!important}
+:is(#rec6809226601,#rec6809226801,#rec6809227001,#rec6809227101) :is(table,tr,td,th,.t431__table,.t431__oddrow,.t431__evenrow){border-color:rgba(239,230,218,.14)!important}
+:is(#rec6809226601,#rec6809226801,#rec6809227001,#rec6809227101) s{color:rgba(239,230,218,.45)!important}
