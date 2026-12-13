@@ -7,8 +7,9 @@ import sections_v3 as s3
 
 DIKIDI, CDN = s1.DIKIDI, s1.CDN
 OUT = os.path.dirname(os.path.abspath(__file__)) + '/json'
-BEIGE, BEIGE2, CARDL = '#f2ebe2', '#e9dfd2', '#fbf8f3'
-INK, BROWN, MUT = '#3b2a22', '#7a5238', '#86756a'
+# palette from Anna's earthy reference (cream / rust-brown)
+BEIGE, BEIGE2, CARDL = '#f3e7d7', '#eadac4', '#fbf4ea'
+INK, BROWN, MUT = '#3a221b', '#7b4330', '#8d7466'
 
 
 def ov(b, p, t, anim='fadein', align='center'):
@@ -83,7 +84,7 @@ def problems():
         b.text(top, 'Подойдёт', {1200: 11}, color=BROWN, weight=500, ls=3, upper=True)
         b.text(top, fit, {1200: 14, 360: 13}, color=INK, weight=400, lh=1.45)
         cap = 'Подарить сертификат →' if link == '#cert' else 'Записаться →'
-        b.text(body, f'<a href="{link}"{" target=\"_blank\"" if link.startswith("http") else ""} style="color:inherit;border-bottom:1px solid rgba(122,82,56,.45);padding-bottom:3px">{cap}</a>',
+        b.text(body, f'<a href="{link}"{" target=\"_blank\"" if link.startswith("http") else ""} style="color:inherit;border-bottom:1px solid rgba(123,67,48,.45);padding-bottom:3px">{cap}</a>',
                {1200: 12}, color=BROWN, weight=500, ls=2, upper=True, anim=('fadein', 0.1 * (i % 4) + 0.3))
     bt = b.group(None, direction={1200: 'row', 480: 'column'}, gap=16, wmode='fixed', justify='center', align='center',
                  width={1200: 560, 960: 560, 640: 560, 480: 440, 360: 320}, name='btns')
