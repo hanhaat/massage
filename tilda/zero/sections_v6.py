@@ -94,7 +94,7 @@ def problems():
         b.text(top, fit, {1200: 14, 360: 13}, color=INK, weight=400, lh=1.45)
         cap = 'Подарить сертификат →' if link == '#cert' else 'Записаться →'
         b.text(body, f'<a href="{link}"{" target=\"_blank\"" if link.startswith("http") else ""} style="color:inherit;border-bottom:1px solid rgba(123,67,48,.45);padding-bottom:3px">{cap}</a>',
-               {1200: 12}, color=BROWN, weight=500, ls=2, upper=True, anim=('fadein', 0.1 * (i % 4) + 0.3))
+               {1200: 12, 480: 11, 360: 10}, color=BROWN, weight=500, ls=1, upper=True, anim=('fadein', 0.1 * (i % 4) + 0.3))
     bt = b.group(None, direction={1200: 'row', 480: 'column'}, gap=16, wmode='fixed', justify='center', align='center',
                  width={1200: 560, 960: 560, 640: 560, 480: 440, 360: 320}, name='btns')
     b.button(bt, 'Помочь выбрать массаж', '#popup:myform1', width=260, filled=True, dark=True, anim='fadeinup')
@@ -108,7 +108,138 @@ def price_head():
     return b
 
 
-ALL = ['about', 'problems', 'price_head']
+CW = {1200: 1100, 960: 900, 640: 600, 480: 440, 360: 320}   # compact content width (Anna: side margins)
+CARDD = '#35271f'   # card on dark sections
+
+
+def whyus():
+    b = Builder(bg=BEIGE, pad=(90, 20, 90, 20), pad_m=(60, 20, 60, 20), gap=50)
+    head(b, 'Почему мы', 'Массаж, к которому хочется вернуться')
+    pts = [('Мастера с образованием', 'Медицинское и спортивное образование, стаж в команде до 22 лет.'),
+           ('Массаж под вашу задачу', 'Уточним, что беспокоит, и подберём процедуру и длительность.'),
+           ('Время только для вас', 'Тихие кабинеты, тёплый свет, отдых и чай после сеанса.'),
+           ('В центре Томска', 'Ул. Вершинина, 17А. Ежедневно с 10:00 до 21:00, онлайн-запись.')]
+    rows = b.group(None, direction={1200: 'row', 640: 'column'}, gap={1200: 24, 960: 18, 640: 18}, wmode='fixed', width=CW, name='Points')
+    for k in range(2):
+        pair = b.group(rows, direction='row', gap={1200: 24, 960: 18, 640: 18, 480: 14, 360: 12}, align='flex-start', name='pair')
+        for q in range(2):
+            i = k * 2 + q
+            t, d = pts[i]
+            c = b.group(pair, gap=12, width={1200: 257, 960: 211, 640: 291, 480: 213, 360: 154}, wmode='fixed',
+                        padding='26 22 28 22', bg=CARDL, radius=16, name=t)
+            b.groups[-1].update({'heightmode': 'fixed', 'height': '220', 'height-res-960': '240',
+                                 'heightmode-res-640': 'hug', 'height-res-640': '10'})
+            b.text(c, f'{i+1:02d}', {1200: 34, 360: 28}, color=BROWN, weight=300, lh=1, anim=('zoomin', 0.1 * i, 1.1))
+            b.text(c, t, {1200: 19, 360: 16}, color=INK, weight=400, lh=1.25, anim=('fadeinup', 0.1 * i + 0.1))
+            b.text(c, d, {1200: 14, 360: 13}, color=MUT, weight=400, lh=1.55, anim=('fadein', 0.1 * i + 0.2))
+    return b
+
+
+def team():
+    b = Builder(bg=DARK, pad=(90, 20, 90, 20), pad_m=(60, 20, 60, 20), gap=50)
+    head(b, 'Команда', 'Мастера студии', dark=True)
+    TW = {1200: 257, 960: 211, 640: 291, 480: 213, 360: 154}
+    TH = {1200: 320, 960: 270, 640: 340, 480: 260, 360: 190}
+    rows = b.group(None, gap={1200: 36, 640: 28}, wmode='fixed', width=CW, name='Masters')
+    for i, (n, role, bio) in enumerate(s1.TEAM):
+        if i % 4 == 0:
+            r4 = b.group(rows, direction={1200: 'row', 640: 'column'}, gap={1200: 24, 960: 18, 640: 28}, name='row')
+        if i % 2 == 0:
+            pair = b.group(r4, direction='row', gap={1200: 24, 960: 18, 640: 18, 480: 14, 360: 12}, align='flex-start', name='pair')
+        c = b.group(pair, gap=8, width=TW, wmode='fixed', name=n)
+        b.image(c, CDN + s1.TEAM_IMG[i + 1], TW, TH, wmode='fill', radius=14, anim=('fadein', 0.1 * (i % 4), 1.2))
+        b.text(c, n, {1200: 21, 360: 17}, color=CREAM_T, weight=400, lh=1.2, anim=('fadeinup', 0.1 * (i % 4) + 0.1))
+        b.text(c, role, {1200: 13, 360: 12}, color=MUT_D, weight=400, lh=1.45)
+    bt = b.group(None, direction='row', gap=16, wmode='fixed', justify='center', width={1200: 300, 360: 300}, name='btns')
+    b.button(bt, 'Записаться к мастеру', DIKIDI, width=280, anim='fadeinup')
+    return b
+
+
+def reviews_head():
+    b = Builder(bg=BEIGE, pad=(90, 20, 30, 20), pad_m=(60, 20, 20, 20), gap=30)
+    head(b, 'Отзывы', 'Что говорят гости')
+    b.button(None, 'Читать все отзывы', '#popup:embedcode', width=260, dark=True, anim=('fadeinup', 0.2))
+    return b
+
+
+def spa():
+    # Anna: new design, images must not be stretched -> fixed-ratio cards in a 3-column grid
+    b = Builder(bg=DARK, pad=(90, 20, 90, 20), pad_m=(60, 20, 60, 20), gap=50)
+    head(b, 'СПА-программы', 'Ритуалы для тела и мыслей',
+         'Программы от 60 до 120 минут. Каждая заканчивается отдыхом и чаем.')
+    for e in b.els:
+        if e.get('text', '').startswith('Программы'):
+            e['color'] = MUT_D
+    TW = {1200: 350, 960: 288, 640: 600, 480: 440, 360: 320}
+    TH = {1200: 230, 960: 190, 640: 300, 480: 240, 360: 190}
+    rows = b.group(None, gap={1200: 24, 640: 20}, wmode='fixed', width=CW, name='Programs')
+    for i, (t, dur, price, items) in enumerate(s1.SPA):
+        if i % 3 == 0:
+            r3 = b.group(rows, direction={1200: 'row', 640: 'column'}, gap={1200: 25, 960: 18, 640: 20}, align='flex-start', name='row')
+        c = b.group(r3, gap=0, width=TW, wmode='fixed', bg=CARDD, radius=16, name=t)
+        b.image(c, CDN + s1.SPA_IMG[i], TW, TH, wmode='fill', br='16px 16px 0px 0px', anim=('fadein', 0.1 * (i % 3), 1.2))
+        body = b.group(c, gap=14, padding='22 24 26 24', name='body')
+        top = b.group(body, gap=10, name='top')
+        b.groups[-1].update({'heightmode': 'fixed', 'height': '236', 'height-res-960': '290',
+                             'heightmode-res-640': 'hug', 'height-res-640': '10'})
+        b.text(top, f'{dur}  ·  {price}', {1200: 12}, color=TAN, weight=500, ls=2, upper=True, anim=('fadein', 0.1 * (i % 3) + 0.1))
+        b.text(top, t, {1200: 22, 960: 20, 360: 19}, color=CREAM_T, weight=400, lh=1.2, anim=('fadeinup', 0.1 * (i % 3) + 0.1))
+        b.text(top, items[0].upper() + items[1:], {1200: 13, 360: 13}, color=MUT_D, weight=400, lh=1.55)
+        b.text(body, f'<a href="{DIKIDI}" target="_blank" style="color:inherit;border-bottom:1px solid rgba(201,162,126,.5);padding-bottom:3px">Записаться →</a>'
+               f'&nbsp;&nbsp;&nbsp;&nbsp;<a href="#cert" style="color:inherit;border-bottom:1px solid rgba(201,162,126,.5);padding-bottom:3px">Подарить →</a>',
+               {1200: 12, 360: 11}, color=TAN, weight=500, ls=1, upper=True)
+    return b
+
+
+def cert_head():
+    b = Builder(bg=BEIGE, pad=(90, 20, 20, 20), pad_m=(60, 20, 10, 20), gap=30)
+    head(b, 'Подарочные сертификаты', 'Подарите время для себя',
+         'Электронный сертификат придёт сразу после оплаты. Сертификат в конверте можно забрать в студии или заказать доставку по городу.')
+    return b
+
+
+def gallery():
+    b = Builder(bg=DARK, pad=(90, 20, 90, 20), pad_m=(60, 20, 60, 20), gap=50)
+    head(b, 'Наша студия', 'Атмосфера', dark=True)
+    strip = b.group(None, gap=12, width=CW, wmode='fixed', name='Grid')
+    IW = {1200: 266, 960: 216, 640: 294, 480: 214, 360: 154}
+    IH = {1200: 330, 960: 270, 640: 340, 480: 250, 360: 180}
+    for k in range(2):
+        r = b.group(strip, direction={1200: 'row', 640: 'column'}, gap=12, name='row')
+        for p in range(2):
+            pr = b.group(r, direction='row', gap=12, name='pair')
+            for q in range(2):
+                idx = k * 4 + p * 2 + q
+                b.image(pr, CDN + s1.GAL[idx], IW, IH, wmode='fixed', radius=14, anim=('fadein', 0.1 * (p * 2 + q), 1.2))
+    return b
+
+
+def contacts():
+    b = Builder(bg=BEIGE, pad=(90, 20, 60, 20), pad_m=(60, 20, 40, 20), gap=34)
+    head(b, 'Контакты', 'Ждём вас в студии')
+    b.text(None, '<a href="tel:+79539212323" style="color:inherit">+7 (953) 921-23-23</a>', {1200: 44, 960: 40, 640: 34, 360: 28},
+           color=BROWN, weight=300, lh=1.1, align='center', anim=('zoomin', 0.1))
+    b.text(None, 'г. Томск, ул. Вершинина, 17А<br>Ежедневно с 10:00 до 21:00', {1200: 18, 360: 16}, color=INK, weight=400, lh=1.6,
+           align='center', anim=('fadeinup', 0.2))
+    b.text(None, '<a href="https://t.me/Massagemasterskaya_bot" style="color:inherit">Telegram</a>   ·   <a href="https://vk.com/mmassage_tomsk" style="color:inherit">ВКонтакте</a>   ·   <a href="https://max.ru/id7024044722_bot" style="color:inherit">Max</a>',
+           {1200: 13}, color=MUT, weight=500, ls=3, upper=True, align='center', anim=('fadein', 0.3))
+    bt = b.group(None, direction={1200: 'row', 480: 'column'}, gap=16, wmode='fixed', justify='center', align='center',
+                 width={1200: 560, 960: 560, 640: 560, 480: 440, 360: 320}, name='btns')
+    b.button(bt, 'Записаться онлайн', DIKIDI, width=250, filled=True, dark=True)
+    b.button(bt, 'Позвонить', 'tel:+79539212323', width=250, dark=True)
+    return b
+
+
+def footer():
+    b = Builder(bg=DARK, pad=(50, 20, 50, 20), pad_m=(40, 20, 40, 20), gap=16)
+    b.text(None, 'Имеются противопоказания, необходима консультация специалиста', {1200: 13, 360: 11}, color=TAN, weight=500, ls=3,
+           upper=True, align='center')
+    b.text(None, 'ООО «Эпицентр» · ОГРН 1197031055044 · ИНН 7024044722<br><a href="https://static.tildacdn.com/tild6363-3131-4035-a137-643530636239/0053_1.png" style="color:inherit">Лицензия № Л041-01043-70/00361045 от 29.03.2021</a> · <a href="/policy" style="color:inherit">Политика конфиденциальности</a> · <a href="/page37284441.html" style="color:inherit">Вакансии</a>',
+           {1200: 13}, color=MUT_D, weight=400, lh=1.7, align='center')
+    return b
+
+
+ALL = ['about', 'problems', 'price_head', 'whyus', 'team', 'reviews_head', 'spa', 'cert_head', 'gallery', 'contacts', 'footer']
 
 if __name__ == '__main__':
     for name in sys.argv[1:] or ALL:
