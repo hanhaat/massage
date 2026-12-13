@@ -30,4 +30,10 @@
 /* карта: в колонку 1100 px, светлее под светлую тему */
 #allrecords #rec6820875601{padding:0 20px 90px!important}
 #allrecords #rec6820875601 .t117{max-width:1100px;margin:0 auto;border-radius:16px;overflow:hidden}
-#allrecords #rec6820875601 :is(.t-map-lazyload,ymaps,iframe,.t-map){filter:grayscale(.6) sepia(.12) brightness(1.02)!important}
+#allrecords #rec6820875601 :is(.t-map-lazyload,ymaps,iframe,.t-map){filter:none!important}
+/* отзывы: 6 в ряд вместо «кирпичной» раскладки Tilda (3 на планшете, 2 на телефоне) */
+#allrecords #rec6820873801 .t979__grid{display:grid!important;grid-template-columns:repeat(6,1fr);gap:12px;height:auto!important}
+#allrecords #rec6820873801 .t979__grid-item{position:static!important;width:auto!important;height:auto!important}
+#allrecords #rec6820873801 .t979__image{width:100%!important;height:auto!important;display:block}
+@media (max-width:960px){#allrecords #rec6820873801 .t979__grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:480px){#allrecords #rec6820873801 .t979__grid{grid-template-columns:repeat(2,1fr);gap:8px}}

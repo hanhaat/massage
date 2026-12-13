@@ -88,7 +88,7 @@ def problems():
         # fixed text height on desktop/tablet so the links line up in a row
         b.groups[-1].update({'heightmode': 'fixed', 'height': '178', 'height-res-960': '210',
                              'heightmode-res-640': 'hug', 'height-res-640': '10'})
-        b.text(top, t, {1200: 21, 960: 19, 360: 17}, color=INK, weight=400, lh=1.2, anim=('fadeinup', 0.1 * (i % 4) + 0.1))
+        b.text(top, t, {1200: 21, 960: 19, 480: 17, 360: 15}, color=INK, weight=400, lh=1.2, anim=('fadeinup', 0.1 * (i % 4) + 0.1))
         b.text(top, d, {1200: 14, 360: 13}, color=MUT, weight=400, lh=1.5, anim=('fadein', 0.1 * (i % 4) + 0.2))
         b.text(top, 'Подойдёт', {1200: 11}, color=BROWN, weight=500, ls=3, upper=True)
         b.text(top, fit, {1200: 14, 360: 13}, color=INK, weight=400, lh=1.45)
