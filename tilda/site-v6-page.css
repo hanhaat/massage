@@ -37,3 +37,5 @@
 #allrecords #rec6820873801 .t979__image{width:100%!important;height:auto!important;display:block}
 @media (max-width:960px){#allrecords #rec6820873801 .t979__grid{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:480px){#allrecords #rec6820873801 .t979__grid{grid-template-columns:repeat(2,1fr);gap:8px}}
+/* телефон: подпись «Свяжитесь с нами» у виджета наезжала на кнопки — оставляем только круглую иконку */
+@media (max-width:640px){#allrecords .t898__btn-text{display:none!important}}
