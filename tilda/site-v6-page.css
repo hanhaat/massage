@@ -17,3 +17,17 @@
 #allrecords :is(#rec6809226601,#rec6809226801,#rec6809227001,#rec6809227101) td{color:#efe6da!important;font-size:16px!important;padding-top:12px!important;padding-bottom:12px!important}
 #allrecords :is(#rec6809226601,#rec6809226801,#rec6809227001,#rec6809227101) :is(table,tr,td,th,.t431__table,.t431__oddrow,.t431__evenrow){border-color:rgba(239,230,218,.14)!important}
 #allrecords :is(#rec6809226601,#rec6809226801,#rec6809227001,#rec6809227101) s{color:rgba(239,230,218,.45)!important}
+
+/* отзывы: компактная сетка с полями по бокам */
+#allrecords #rec6820873801{padding-bottom:90px!important}
+#allrecords #rec6820873801 .t979__container{max-width:1100px!important;margin:0 auto!important;padding:0 20px!important;box-sizing:border-box}
+#allrecords #rec6820873801 .t979__image{border-radius:14px!important}
+/* сертификат: скруглённое фото, заметная кнопка */
+#allrecords #rec6820874701{padding-top:20px!important;padding-bottom:90px!important}
+#allrecords #rec6820874701 .t-slds__main{overflow:hidden!important;border-radius:16px!important}
+#allrecords #rec6820874701 .t744__btn{background-color:#241913!important;color:#efebe4!important;border:1px solid #241913!important;border-radius:999px!important;padding:0 36px!important}
+#allrecords #rec6820874701 .t744__btn:hover{background-color:transparent!important;color:#241913!important}
+/* карта: в колонку 1100 px, светлее под светлую тему */
+#allrecords #rec6820875601{padding:0 20px 90px!important}
+#allrecords #rec6820875601 .t117{max-width:1100px;margin:0 auto;border-radius:16px;overflow:hidden}
+#allrecords #rec6820875601 :is(.t-map-lazyload,ymaps,iframe,.t-map){filter:grayscale(.6) sepia(.12) brightness(1.02)!important}
