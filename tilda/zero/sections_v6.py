@@ -32,7 +32,7 @@ def head(b, over, title, sub=None, size=None):
 
 def about():
     # Anna: lighter background, no quotation marks, less empty space above the block
-    b = Builder(bg=BEIGE, pad=(70, 20, 90, 20), pad_m=(50, 20, 60, 20), gap=60)
+    b = Builder(bg=BEIGE, pad=(120, 20, 90, 20), pad_m=(100, 20, 60, 20), gap=60)
     head(b, 'Массажная мастерская · Томск', 'Студия массажа и СПА в самом сердце Томска, где продумана каждая деталь',
          size={1200: 40, 960: 36, 640: 30, 360: 24})
     row = b.group(None, direction={1200: 'row', 640: 'column'}, gap={1200: 0, 640: 36}, wmode='fixed', name='Numbers')
@@ -87,7 +87,7 @@ def problems():
                {1200: 12}, color=BROWN, weight=500, ls=2, upper=True, anim=('fadein', 0.1 * (i % 4) + 0.3))
     bt = b.group(None, direction={1200: 'row', 480: 'column'}, gap=16, wmode='fixed', justify='center', align='center',
                  width={1200: 560, 960: 560, 640: 560, 480: 440, 360: 320}, name='btns')
-    b.button(bt, 'Помочь выбрать массаж', '#popup:myform', width=260, filled=True, dark=True, anim='fadeinup')
+    b.button(bt, 'Помочь выбрать массаж', '#popup:myform1', width=260, filled=True, dark=True, anim='fadeinup')
     b.button(bt, 'Записаться онлайн', DIKIDI, width=260, dark=True, anim=('fadeinup', 0.1))
     return b
 
