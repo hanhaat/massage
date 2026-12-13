@@ -72,29 +72,36 @@ def problems():
     b = Builder(bg=BEIGE, pad=(90, 20, 90, 20), pad_m=(60, 20, 60, 20), gap=50)
     head(b, 'С чем к нам приходят', 'Какую задачу решим',
          'Не обязательно разбираться в видах массажа. Выберите, что беспокоит, а администратор поможет с процедурой и длительностью.')
-    TW = {1200: 272, 960: 211, 640: 290, 480: 210, 360: 150}
-    rows = b.group(None, gap={1200: 24, 640: 20}, wmode='fixed', name='Cards')
+    # phones (vlad 2026-12-13): one column of horizontal cards (thumbnail left, text right)
+    TW = {1200: 272, 960: 211, 640: 290, 480: 440, 360: 320}
+    rows = b.group(None, gap={1200: 24, 640: 20, 480: 14, 360: 12}, wmode='fixed', name='Cards')
     for i, (t, d, fit, img, link) in enumerate(PROBLEMS):
         if i % 4 == 0:
             r4 = b.group(rows, direction={1200: 'row', 640: 'column'}, gap={1200: 24, 960: 18, 640: 20}, name='row')
         if i % 2 == 0:
-            pair = b.group(r4, direction='row', gap={1200: 24, 960: 18, 640: 20}, align='flex-start', name='pair')
-        c = b.group(pair, gap=0, width=TW, wmode='fixed', bg=CARDL, radius=16, name=t)
+            pair = b.group(r4, direction={1200: 'row', 480: 'column'}, gap={1200: 24, 960: 18, 640: 20, 480: 14, 360: 12},
+                           align='flex-start', name='pair')
+        c = b.group(pair, direction={1200: 'column', 480: 'row'}, gap={1200: 0, 480: 14}, width=TW, wmode='fixed',
+                    bg=CARDL, radius=16, name=t)
+        b.groups[-1].update({'padding-res-480': '14 14 16 14', 'flexalignitems-res-480': 'flex-start'})
         src = CDN + (s3.SERV_IMG[img[1]] if img[0] == 's' else s1.GAL[img[1]])
-        b.image(c, src, TW, {1200: 180, 960: 150, 640: 190, 480: 150, 360: 120}, wmode='fill',
+        b.image(c, src, {1200: 272, 960: 211, 640: 290, 480: 104, 360: 88},
+                {1200: 180, 960: 150, 640: 190, 480: 104, 360: 88}, wmode={1200: 'fill', 480: 'fixed'},
                 br='16px 16px 0px 0px', anim=('fadein', 0.1 * (i % 4), 1.2))
+        b.els[-1]['borderradius-res-480'] = '12px 12px 12px 12px'
         body = b.group(c, gap=10, padding='20 20 22 20', name='body')
+        b.groups[-1].update({'padding-res-480': '2 0 0 0', 'flexgapy-res-480': '8'})
         top = b.group(body, gap=10, name='top')
         # fixed text height on desktop/tablet so the links line up in a row
         b.groups[-1].update({'heightmode': 'fixed', 'height': '178', 'height-res-960': '210',
                              'heightmode-res-640': 'hug', 'height-res-640': '10'})
-        b.text(top, t, {1200: 21, 960: 19, 480: 17, 360: 15}, color=INK, weight=400, lh=1.2, anim=('fadeinup', 0.1 * (i % 4) + 0.1))
+        b.text(top, t, {1200: 21, 960: 19, 480: 18, 360: 17}, color=INK, weight=400, lh=1.2, anim=('fadeinup', 0.1 * (i % 4) + 0.1))
         b.text(top, d, {1200: 14, 360: 13}, color=MUT, weight=400, lh=1.5, anim=('fadein', 0.1 * (i % 4) + 0.2))
         b.text(top, 'Подойдёт', {1200: 11}, color=BROWN, weight=500, ls=3, upper=True)
         b.text(top, fit, {1200: 14, 360: 13}, color=INK, weight=400, lh=1.45)
-        cap = 'Подарить сертификат →' if link == '#cert' else 'Записаться →'
+        cap = 'Подарить →' if link == '#cert' else 'Записаться →'
         b.text(body, f'<a href="{link}"{" target=\"_blank\"" if link.startswith("http") else ""} style="color:inherit;border-bottom:1px solid rgba(123,67,48,.45);padding-bottom:3px">{cap}</a>',
-               {1200: 12, 480: 11, 360: 10}, color=BROWN, weight=500, ls=1, upper=True, anim=('fadein', 0.1 * (i % 4) + 0.3))
+               {1200: 12, 480: 11}, color=BROWN, weight=500, ls=1, upper=True, anim=('fadein', 0.1 * (i % 4) + 0.3))
     bt = b.group(None, direction={1200: 'row', 480: 'column'}, gap=16, wmode='fixed', justify='center', align='center',
                  width={1200: 560, 960: 560, 640: 560, 480: 440, 360: 320}, name='btns')
     b.button(bt, 'Помочь выбрать массаж', '#popup:myform1', width=260, filled=True, dark=True, anim='fadeinup')
