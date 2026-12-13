@@ -166,7 +166,7 @@ def spa():
     # Anna: new design, images must not be stretched -> fixed-ratio cards in a 3-column grid
     b = Builder(bg=DARK, pad=(90, 20, 90, 20), pad_m=(60, 20, 60, 20), gap=50)
     head(b, 'СПА-программы', 'Ритуалы для тела и мыслей',
-         'Программы от 60 до 120 минут. Каждая заканчивается отдыхом и чаем.')
+         'Программы от 60 до 120 минут. Каждая заканчивается отдыхом и чаем.', dark=True)
     for e in b.els:
         if e.get('text', '').startswith('Программы'):
             e['color'] = MUT_D
@@ -180,14 +180,17 @@ def spa():
         b.image(c, CDN + s1.SPA_IMG[i], TW, TH, wmode='fill', br='16px 16px 0px 0px', anim=('fadein', 0.1 * (i % 3), 1.2))
         body = b.group(c, gap=14, padding='22 24 26 24', name='body')
         top = b.group(body, gap=10, name='top')
-        b.groups[-1].update({'heightmode': 'fixed', 'height': '236', 'height-res-960': '290',
+        b.groups[-1].update({'heightmode': 'fixed', 'height': '170', 'height-res-960': '225',
                              'heightmode-res-640': 'hug', 'height-res-640': '10'})
         b.text(top, f'{dur}  ·  {price}', {1200: 12}, color=TAN, weight=500, ls=2, upper=True, anim=('fadein', 0.1 * (i % 3) + 0.1))
         b.text(top, t, {1200: 22, 960: 20, 360: 19}, color=CREAM_T, weight=400, lh=1.2, anim=('fadeinup', 0.1 * (i % 3) + 0.1))
         b.text(top, items[0].upper() + items[1:], {1200: 13, 360: 13}, color=MUT_D, weight=400, lh=1.55)
-        b.text(body, f'<a href="{DIKIDI}" target="_blank" style="color:inherit;border-bottom:1px solid rgba(201,162,126,.5);padding-bottom:3px">Записаться →</a>'
-               f'&nbsp;&nbsp;&nbsp;&nbsp;<a href="#cert" style="color:inherit;border-bottom:1px solid rgba(201,162,126,.5);padding-bottom:3px">Подарить →</a>',
-               {1200: 12, 360: 11}, color=TAN, weight=500, ls=1, upper=True)
+        lk = b.group(body, direction='row', gap=24, name='links')
+        st = 'color:inherit;border-bottom:1px solid rgba(201,162,126,.5);padding-bottom:3px'
+        b.text(lk, f'<a href="{DIKIDI}" target="_blank" style="{st}">Записаться →</a>', {1200: 12, 360: 11},
+               color=TAN, weight=500, ls=1, upper=True, wmode='fixed', width=130)
+        b.text(lk, f'<a href="#cert" style="{st}">Подарить →</a>', {1200: 12, 360: 11},
+               color=TAN, weight=500, ls=1, upper=True, wmode='fixed', width=110)
     return b
 
 
