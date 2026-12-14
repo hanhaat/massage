@@ -85,8 +85,8 @@ def problems():
     for e in b.els:
         if e.get('text', '').startswith('Выберите'):
             e['color'] = INK
-    TW = {1200: 266, 960: 211, 640: 291, 480: 213, 360: 154}
-    TH = {1200: 300, 960: 240, 640: 300, 480: 220, 360: 170}
+    TW = {1200: 281, 960: 216, 640: 291, 480: 213, 360: 154}
+    TH = {1200: 310, 960: 240, 640: 300, 480: 220, 360: 170}
     rows = b.group(None, gap={1200: 36, 640: 28, 360: 22}, wmode='fixed', name='Tiles')
     for i, ((t, kind), (_, _, _, img, link)) in enumerate(zip(TILES, PROBLEMS)):
         if i % 4 == 0:
