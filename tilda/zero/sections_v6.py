@@ -170,7 +170,7 @@ def reviews_head():
     bt = b.group(None, direction={1200: 'row', 480: 'column'}, gap=16, wmode='fixed', justify='center', align='center',
                  width={1200: 560, 960: 560, 640: 560, 480: 440, 360: 320}, name='btns')
     b.button(bt, 'Все отзывы в 2ГИС', GIS2, width=260, filled=True, dark=True, anim=('fadeinup', 0.2))
-    b.button(bt, 'Истории гостей', '#popup:embedcode', width=260, dark=True, anim=('fadeinup', 0.25))
+    b.button(bt, 'Отзывы в Яндекс Картах', '#popup:embedcode', width=280, dark=True, anim=('fadeinup', 0.25))
     return b
 
 
