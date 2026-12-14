@@ -13,6 +13,7 @@ BEIGE, BEIGE2, CARDL = '#efebe4', '#e5dfd5', '#f9f7f3'
 INK, BROWN, MUT = '#241913', '#6e3b28', '#5c5047'
 # 2026-12-13 Anna: alternate dark / light sections (softer jump from the dark hero)
 DARK, CREAM_T, TAN, MUT_D = '#2a1e18', '#efe6da', '#c9a27e', '#bfb2a4'
+GIS2 = 'https://2gis.ru/tomsk/firm/70000001043751588/tab/reviews'
 ABOUT_BG = s1.CDN + s3.SERV_IMG[0]   # placeholder until Anna's hands reference is chosen
 
 
@@ -163,7 +164,13 @@ def team():
 def reviews_head():
     b = Builder(bg=BEIGE, pad=(90, 20, 30, 20), pad_m=(60, 20, 20, 20), gap=30)
     head(b, 'Отзывы', 'Что говорят гости')
-    b.button(None, 'Читать все отзывы', '#popup:embedcode', width=260, dark=True, anim=('fadeinup', 0.2))
+    # vlad 2026-12-14: 2GIS has no free reviews widget -> rating + link to the live 2GIS reviews
+    b.text(None, '<span style="color:#6e3b28">★★★★★</span>&nbsp;&nbsp;5,0 в 2ГИС · более 600 отзывов', {1200: 18, 360: 15},
+           color=INK, weight=500, lh=1.4, align='center', anim=('fadeinup', 0.15))
+    bt = b.group(None, direction={1200: 'row', 480: 'column'}, gap=16, wmode='fixed', justify='center', align='center',
+                 width={1200: 560, 960: 560, 640: 560, 480: 440, 360: 320}, name='btns')
+    b.button(bt, 'Все отзывы в 2ГИС', GIS2, width=260, filled=True, dark=True, anim=('fadeinup', 0.2))
+    b.button(bt, 'Истории гостей', '#popup:embedcode', width=260, dark=True, anim=('fadeinup', 0.25))
     return b
 
 

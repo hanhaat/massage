@@ -54,3 +54,7 @@
 #allrecords :is(#rec6809226601,#rec6809226801,#rec6809227001,#rec6809227101){padding-bottom:60px!important}
 #allrecords :is(#rec6809226601,#rec6809226801,#rec6809227001,#rec6809227101) td{font-size:14px!important}
 }
+/* «О студии» (референс vlad 2026-12-14, pin «стиль презентации»): мягко размытые руки, тёплое свечение */
+#allrecords #rec6809225801 .t396__artboard{overflow:hidden}
+#allrecords #rec6809225801 .t396__carrier{filter:blur(5px) saturate(1.35) brightness(1.15);transform:scale(1.05)}
+#allrecords #rec6809225801 .t396__filter{background-image:radial-gradient(ellipse 60% 70% at 70% 55%,rgba(214,128,56,.35),transparent 70%),linear-gradient(180deg,rgba(14,8,9,.92) 0,rgba(42,30,24,.74) 45%,rgba(42,30,24,.68) 100%)!important}
