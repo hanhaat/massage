@@ -13,6 +13,7 @@ BEIGE, BEIGE2, CARDL = '#efebe4', '#e5dfd5', '#f9f7f3'
 INK, BROWN, MUT = '#241913', '#6e3b28', '#5c5047'
 # 2026-12-13 Anna: alternate dark / light sections (softer jump from the dark hero)
 DARK, CREAM_T, TAN, MUT_D = '#2a1e18', '#efe6da', '#c9a27e', '#bfb2a4'
+ABOUT_BG = s1.CDN + s3.SERV_IMG[0]   # placeholder until Anna's hands reference is chosen
 
 
 def ov(b, p, t, anim='fadein', align='center'):
@@ -52,6 +53,9 @@ def about():
         c = b.group(row, gap=10, align='center', name=n)
         b.text(c, n, {1200: 64, 960: 54, 640: 52, 360: 46}, color=TAN, weight=300, lh=1, align='center', anim=('zoomin', 0.12 * i, 1.1))
         b.text(c, d, {1200: 14}, color=MUT_D, weight=400, lh=1.5, align='center', anim=('fadeinup', 0.12 * i + 0.15))
+    # round 4 (Anna): photo of hands behind the numbers, darkened by a gradient filter (hero black -> brown)
+    b.ab.update({'ab_bgimg': ABOUT_BG, 'ab_bgsize': 'cover', 'ab_bgposition': 'center center', 'ab_bgattachment': 'scroll',
+                 'ab_filtercolor': '#0e0809', 'ab_filteropacity': '0.92', 'ab_filtercolor2': '#2a1e18', 'ab_filteropacity2': '0.78'})
     return b
 
 
@@ -68,40 +72,34 @@ PROBLEMS = [
 ]
 
 
+# round 4 (Anna): less text, bolder, more visual -> photo tiles with a short bold label
+TILES = [('Болит спина и шея', 'Лечебный массаж'), ('Сидячая работа', 'Классический массаж'),
+         ('Хочу расслабиться', 'Релакс · горячие камни'), ('После спорта', 'Спортивный массаж'),
+         ('Отёки и тяжесть', 'Лимфодренаж · LPG'), ('Коррекция фигуры', 'Антицеллюлитный · LPG'),
+         ('Уставшее лицо', 'Массаж лица'), ('Подарок близким', 'Сертификат')]
+
+
 def problems():
-    b = Builder(bg=BEIGE, pad=(90, 20, 90, 20), pad_m=(60, 20, 60, 20), gap=50)
-    head(b, 'С чем к нам приходят', 'Какую задачу решим',
-         'Не обязательно разбираться в видах массажа. Выберите, что беспокоит, а администратор поможет с процедурой и длительностью.')
-    # phones (vlad 2026-12-13): one column of horizontal cards (thumbnail left, text right)
-    TW = {1200: 272, 960: 211, 640: 290, 480: 440, 360: 320}
-    rows = b.group(None, gap={1200: 24, 640: 20, 480: 14, 360: 12}, wmode='fixed', name='Cards')
-    for i, (t, d, fit, img, link) in enumerate(PROBLEMS):
+    b = Builder(bg=BEIGE, pad=(90, 20, 90, 20), pad_m=(60, 20, 60, 20), gap=46)
+    head(b, 'С чем к нам приходят', 'Какую задачу решим', 'Выберите, что беспокоит. Процедуру подскажет администратор.')
+    for e in b.els:
+        if e.get('text', '').startswith('Выберите'):
+            e['color'] = INK
+    TW = {1200: 266, 960: 211, 640: 291, 480: 213, 360: 154}
+    TH = {1200: 300, 960: 240, 640: 300, 480: 220, 360: 170}
+    rows = b.group(None, gap={1200: 36, 640: 28, 360: 22}, wmode='fixed', name='Tiles')
+    for i, ((t, kind), (_, _, _, img, link)) in enumerate(zip(TILES, PROBLEMS)):
         if i % 4 == 0:
-            r4 = b.group(rows, direction={1200: 'row', 640: 'column'}, gap={1200: 24, 960: 18, 640: 20}, name='row')
+            r4 = b.group(rows, direction={1200: 'row', 640: 'column'}, gap={1200: 12, 960: 12, 640: 28, 360: 22}, name='row')
         if i % 2 == 0:
-            pair = b.group(r4, direction={1200: 'row', 480: 'column'}, gap={1200: 24, 960: 18, 640: 20, 480: 14, 360: 12},
-                           align='flex-start', name='pair')
-        c = b.group(pair, direction={1200: 'column', 480: 'row'}, gap={1200: 0, 480: 14}, width=TW, wmode='fixed',
-                    bg=CARDL, radius=16, name=t)
-        b.groups[-1].update({'padding-res-480': '14 14 16 14', 'flexalignitems-res-480': 'flex-start'})
+            pair = b.group(r4, direction='row', gap={1200: 12, 960: 12, 640: 18, 480: 14, 360: 12}, align='flex-start', name='pair')
+        c = b.group(pair, gap=12, width=TW, wmode='fixed', name=t)
         src = CDN + (s3.SERV_IMG[img[1]] if img[0] == 's' else s1.GAL[img[1]])
-        b.image(c, src, {1200: 272, 960: 211, 640: 290, 480: 104, 360: 88},
-                {1200: 180, 960: 150, 640: 190, 480: 104, 360: 88}, wmode={1200: 'fill', 480: 'fixed'},
-                br='16px 16px 0px 0px', anim=('fadein', 0.1 * (i % 4), 1.2))
-        b.els[-1]['borderradius-res-480'] = '12px 12px 12px 12px'
-        body = b.group(c, gap=10, padding='20 20 22 20', name='body')
-        b.groups[-1].update({'padding-res-480': '2 0 0 0', 'flexgapy-res-480': '8'})
-        top = b.group(body, gap=10, name='top')
-        # fixed text height on desktop/tablet so the links line up in a row
-        b.groups[-1].update({'heightmode': 'fixed', 'height': '178', 'height-res-960': '210',
-                             'heightmode-res-640': 'hug', 'height-res-640': '10'})
-        b.text(top, t, {1200: 21, 960: 19, 480: 18, 360: 17}, color=INK, weight=400, lh=1.2, anim=('fadeinup', 0.1 * (i % 4) + 0.1))
-        b.text(top, d, {1200: 14, 360: 13}, color=MUT, weight=400, lh=1.5, anim=('fadein', 0.1 * (i % 4) + 0.2))
-        b.text(top, 'Подойдёт', {1200: 11}, color=BROWN, weight=500, ls=3, upper=True)
-        b.text(top, fit, {1200: 14, 360: 13}, color=INK, weight=400, lh=1.45)
-        cap = 'Подарить →' if link == '#cert' else 'Записаться →'
-        b.text(body, f'<a href="{link}"{" target=\"_blank\"" if link.startswith("http") else ""} style="color:inherit;border-bottom:1px solid rgba(123,67,48,.45);padding-bottom:3px">{cap}</a>',
-               {1200: 12, 480: 11}, color=BROWN, weight=500, ls=1, upper=True, anim=('fadein', 0.1 * (i % 4) + 0.3))
+        b.image(c, src, TW, TH, wmode='fill', radius=18, link=link, anim=('fadein', 0.1 * (i % 4), 1.2))
+        tx = b.group(c, gap=4, padding='0 4 0 4', name='label')
+        b.text(tx, f'<a href="{link}"{" target=\"_blank\"" if link.startswith("http") else ""} style="color:inherit">{t}&nbsp;→</a>',
+               {1200: 21, 960: 19, 480: 17, 360: 16}, color=INK, weight=500, lh=1.2, anim=('fadeinup', 0.1 * (i % 4) + 0.1))
+        b.text(tx, kind, {1200: 12, 360: 11}, color=BROWN, weight=500, ls=1, upper=True)
     bt = b.group(None, direction={1200: 'row', 480: 'column'}, gap=16, wmode='fixed', justify='center', align='center',
                  width={1200: 560, 960: 560, 640: 560, 480: 440, 360: 320}, name='btns')
     b.button(bt, 'Помочь выбрать массаж', '#popup:myform1', width=260, filled=True, dark=True, anim='fadeinup')

@@ -1,7 +1,5 @@
 /* /site-v6 page-specific rules (record ids of page 466270709), appended to site-v6-style.html in the style T123 */
-/* мягкий переход от первого экрана к тёмно-коричневому блоку «О студии» */
-#allrecords #rec6809225801 .t396__artboard{background:linear-gradient(180deg,#0e0809 0,#2a1e18 90px)!important}
-#allrecords #rec6809225801 :is(.t396__carrier,.t396__filter){background:transparent!important}
+/* «О студии»: фото рук + градиентный фильтр заданы в самом Zero-блоке */
 /* прайс: тёмный раздел, компактная колонка по центру */
 #allrecords :is(#rec6809226401,#rec6809226601,#rec6809226801,#rec6809227001,#rec6809227101){background-color:#2a1e18!important}
 #allrecords #rec6809226401{padding-top:10px!important;padding-bottom:10px!important}
@@ -39,3 +37,20 @@
 @media (max-width:480px){#allrecords #rec6820873801 .t979__grid{grid-template-columns:repeat(2,1fr);gap:8px}}
 /* телефон: подпись «Свяжитесь с нами» у виджета наезжала на кнопки — оставляем только круглую иконку */
 @media (max-width:640px){#allrecords .t898__btn-text{display:none!important}}
+/* прайс (Анна, раунд 4): одинаковые отступы сверху/снизу, без швов-линий между блоками, на телефоне вкладки 2×2 вместо прокрутки */
+#allrecords :is(#rec6809226601,#rec6809226801,#rec6809227001,#rec6809227101){padding-bottom:80px!important}
+#allrecords :is(#rec6809226601,#rec6809226801,#rec6809227001,#rec6809227101) tr:first-child td{border-top:0!important}
+#allrecords :is(#rec6809226401,#rec6809226601,#rec6809226801,#rec6809227001,#rec6809227101){margin-top:-1px!important;position:relative}
+#allrecords #rec6809226401 .t397__tab{border-bottom-color:transparent!important}
+#allrecords #rec6809226401 .t397__tab_active{border-bottom:1px solid #c9a27e!important}
+@media (max-width:640px){
+#allrecords #rec6809226401{padding-top:16px!important;padding-bottom:18px!important}
+#allrecords #rec6809226401 .t397__col{padding:0 20px!important;box-sizing:border-box;width:100%!important;margin:0!important}
+#allrecords #rec6809226401 .t397__wrapper{display:grid!important;grid-template-columns:1fr 1fr;gap:8px!important;overflow:visible!important;white-space:normal!important;padding:0!important;margin:0!important}
+#allrecords #rec6809226401 .t397__tab{width:auto!important;margin:0!important;padding:0!important;border:1px solid rgba(239,230,218,.28)!important;border-radius:999px!important;display:flex!important;justify-content:center}
+#allrecords #rec6809226401 .t397__tab_active{background:#c9a27e!important;border-color:#c9a27e!important}
+#allrecords #rec6809226401 .t397__tab_active .t397__title{color:#241913!important}
+#allrecords #rec6809226401 .t397__title{padding:11px 6px!important;font-size:11px!important;letter-spacing:.08em!important;white-space:nowrap}
+#allrecords :is(#rec6809226601,#rec6809226801,#rec6809227001,#rec6809227101){padding-bottom:60px!important}
+#allrecords :is(#rec6809226601,#rec6809226801,#rec6809227001,#rec6809227101) td{font-size:14px!important}
+}
