@@ -1,0 +1,31 @@
+<!-- /site-v6 прайс: стрелки «назад / далее» под вкладками (Анна, 2026-12-15: показать, что вкладки листаются) -->
+<style>
+.mm-tabnav{display:flex;align-items:center;justify-content:center;gap:22px;margin:22px auto 0;font-family:"MM Gilroy","Gilroy",Arial,sans-serif;color:#efe6da}
+.mm-tabnav button{all:unset;cursor:pointer;width:46px;height:46px;border:1px solid rgba(239,230,218,.35);border-radius:50%;display:flex;align-items:center;justify-content:center;transition:background .3s,border-color .3s,transform .3s}
+.mm-tabnav button:hover{background:#efe6da;border-color:#efe6da}
+.mm-tabnav button:hover svg{stroke:#241913}
+.mm-tabnav button:active{transform:scale(.94)}
+.mm-tabnav svg{width:18px;height:18px;fill:none;stroke:#efe6da;stroke-width:1.4;transition:stroke .3s}
+.mm-tabnav span{font-size:12px;letter-spacing:.2em;min-width:150px;text-align:center;text-transform:uppercase;color:#c9a27e}
+@media (max-width:640px){.mm-tabnav{margin-top:14px;gap:14px}.mm-tabnav button{width:40px;height:40px}.mm-tabnav span{min-width:120px;font-size:11px}}
+</style>
+<script>
+(function(){
+ function init(){
+  var rec=document.getElementById('rec6809226401'); if(!rec||rec.querySelector('.mm-tabnav'))return !!rec;
+  var tabs=[].slice.call(rec.querySelectorAll('.t397__tab')); if(tabs.length<2)return false;
+  var arr='<svg viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg>';
+  var nav=document.createElement('div'); nav.className='mm-tabnav';
+  nav.innerHTML='<button type="button" aria-label="Предыдущая вкладка" style="transform:scaleX(-1)">'+arr+'</button><span></span><button type="button" aria-label="Следующая вкладка">'+arr+'</button>';
+  var wrap=rec.querySelector('.t397__wrapper'); (wrap.parentNode).insertBefore(nav,wrap.nextSibling);
+  var lab=nav.querySelector('span'), b=nav.querySelectorAll('button');
+  function cur(){for(var i=0;i<tabs.length;i++)if(tabs[i].classList.contains('t397__tab_active'))return i;return 0}
+  function upd(){lab.textContent=(cur()+1)+' / '+tabs.length}
+  function go(d){var i=(cur()+d+tabs.length)%tabs.length; tabs[i].click(); setTimeout(upd,50);}
+  b[0].addEventListener('click',function(){go(-1)}); b[1].addEventListener('click',function(){go(1)});
+  tabs.forEach(function(t){t.addEventListener('click',function(){setTimeout(upd,50)})});
+  upd(); return true;
+ }
+ var n=0,t=setInterval(function(){if(init()||++n>40)clearInterval(t)},250);
+})();
+</script>

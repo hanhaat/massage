@@ -225,10 +225,11 @@ def reviews_head():
 
 
 def tag(b, parent, txt, dark=True):
-    g = b.group(parent, direction='row', padding='6 12 6 12', bg='#3d2e25' if dark else BEIGE2, radius=999, wmode='hug' if False else 'fill', name='tag')
-    b.groups[-1].update({'widthmode': 'hug'})
-    b.text(g, txt, {1200: 11}, color=TAN if dark else BROWN, weight=500, ls=1, upper=True, wmode='hug' if False else 'fill')
-    b.els[-1].update({'widthmode': 'hug'})
+    # Tilda autolayout can't size text by content ("hug" overlapped) -> fixed width estimated from the caption length
+    w = round(len(txt) * 8.3 + 6)
+    g = b.group(parent, direction='row', justify='center', padding='6 12 6 12', bg='#3d2e25' if dark else BEIGE2, radius=999,
+                wmode='fixed', width=w + 24, name='tag')
+    b.text(g, txt, {1200: 11}, color=TAN if dark else BROWN, weight=500, ls=1, upper=True, wmode='fixed', width=w, align='center')
 
 
 def spa():
