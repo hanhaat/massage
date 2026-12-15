@@ -244,12 +244,13 @@ def spa():
         if i % 2 == 0:
             r2 = b.group(rows, direction={1200: 'row', 640: 'column'}, gap={1200: 24, 960: 18, 640: 20}, align='stretch', name='row')
         if it is None:
-            c = b.group(r2, gap=18, width=TW, wmode='fixed', bg='#1d1410', radius=16, padding='40 36 40 36', justify='space-between', name='gift')
-            b.groups[-1].update({'heightmode': 'fixed', 'height': '490', 'height-res-960': '480', 'heightmode-res-640': 'hug', 'height-res-640': '10'})
-            b.text(c, f'{len(s1.SPA)}', {1200: 96, 960: 80, 360: 64}, color=TAN, weight=300, lh=1, anim=('zoomin', 0.1, 1.2))
+            c = b.group(r2, gap=18, width=TW, wmode='fixed', bg='#1d1410', radius=16, padding='30 34 30 34', justify='space-between', name='gift')
+            # vlad 2026-12-15: card was taller than the neighbours (their photo+text have no background) -> same height as the photo
+            b.groups[-1].update({'heightmode': 'fixed', 'height': str(TH[1200]), 'height-res-960': str(TH[960]), 'heightmode-res-640': 'hug', 'height-res-640': '10'})
+            b.text(c, f'{len(s1.SPA)}', {1200: 80, 960: 56, 360: 56}, color=TAN, weight=300, lh=1, anim=('zoomin', 0.1, 1.2))
             tg = b.group(c, gap=18, name='txt')
             b.text(tg, 'программ: от ухода за лицом до манговых, шоколадных и кедровых ритуалов. Любую можно подарить сертификатом.',
-                   {1200: 20, 960: 18, 360: 16}, color=CREAM_T, weight=400, lh=1.4, anim=('fadeinup', 0.15))
+                   {1200: 19, 960: 16, 360: 16}, color=CREAM_T, weight=400, lh=1.4, anim=('fadeinup', 0.15))
             b.text(tg, '<a href="#cert" style="color:inherit;border-bottom:1px solid rgba(201,162,126,.6);padding-bottom:3px">Подарить СПА →</a>',
                    {1200: 12}, color=TAN, weight=500, ls=2, upper=True)
             continue
