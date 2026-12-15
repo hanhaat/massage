@@ -224,35 +224,58 @@ def reviews_head():
     return b
 
 
+def tag(b, parent, txt, dark=True):
+    g = b.group(parent, direction='row', padding='6 12 6 12', bg='#3d2e25' if dark else BEIGE2, radius=999, wmode='hug' if False else 'fill', name='tag')
+    b.groups[-1].update({'widthmode': 'hug'})
+    b.text(g, txt, {1200: 11}, color=TAN if dark else BROWN, weight=500, ls=1, upper=True, wmode='hug' if False else 'fill')
+    b.els[-1].update({'widthmode': 'hug'})
+
+
 def spa():
-    # Anna: new design, images must not be stretched -> fixed-ratio cards in a 3-column grid
-    b = Builder(bg=DARK, pad=(90, 20, 90, 20), pad_m=(60, 20, 60, 20), gap=50)
-    head(b, 'СПА-программы', 'Ритуалы для тела и мыслей',
-         'Программы от 60 до 120 минут. Каждая заканчивается отдыхом и чаем.', dark=True)
-    for e in b.els:
-        if e.get('text', '').startswith('Программы'):
-            e['color'] = MUT_D
-    TW = {1200: 350, 960: 288, 640: 600, 480: 440, 360: 320}
-    TH = {1200: 230, 960: 190, 640: 300, 480: 240, 360: 190}
+    # vlad's mock 2026-12-15: large 2-column cards (photo, tags, title, contents, price + button); 12th slot = dark "gift" card
+    b = Builder(bg=DARK, pad=(100, 20, 100, 20), pad_m=(60, 20, 60, 20), gap=50)
+    hd = b.group(None, direction={1200: 'row', 640: 'column'}, justify='space-between', align={1200: 'flex-end', 640: 'flex-start'},
+                 gap={1200: 40, 640: 16}, wmode='fixed', width=CW, name='Head')
+    hl = b.group(hd, gap=16, wmode='fixed', width={1200: 640, 960: 520, 640: 600, 480: 440, 360: 320}, name='title')
+    ov(b, hl, 'СПА-программы', align='left')
+    b.els[-1]['color'] = TAN
+    b.text(hl, 'Ритуалы для тела и мыслей', {1200: 44, 960: 40, 640: 34, 360: 27}, color=CREAM_T, weight=400, lh=1.15,
+           anim=('fadeinup', 0.1, 1.2))
+    b.text(hd, 'Программы от 60 до 120 минут. Каждая заканчивается отдыхом и чаем.', {1200: 15, 360: 14}, color=MUT_D, weight=400,
+           lh=1.55, wmode='fixed', width={1200: 300, 960: 300, 640: 600, 480: 440, 360: 320}, anim=('fadein', 0.2))
+    TW = {1200: 538, 960: 441, 640: 600, 480: 440, 360: 320}
+    TH = {1200: 300, 960: 250, 640: 340, 480: 250, 360: 190}
     rows = b.group(None, gap={1200: 24, 640: 20}, wmode='fixed', width=CW, name='Programs')
-    for i, (t, dur, price, items) in enumerate(s1.SPA):
-        if i % 3 == 0:
-            r3 = b.group(rows, direction={1200: 'row', 640: 'column'}, gap={1200: 25, 960: 18, 640: 20}, align='flex-start', name='row')
-        c = b.group(r3, gap=0, width=TW, wmode='fixed', bg=CARDD, radius=16, name=t)
-        b.image(c, CDN + s1.SPA_IMG[i], TW, TH, wmode='fill', br='16px 16px 0px 0px', anim=('fadein', 0.1 * (i % 3), 1.2))
-        body = b.group(c, gap=14, padding='22 24 26 24', name='body')
-        top = b.group(body, gap=10, name='top')
-        b.groups[-1].update({'heightmode': 'fixed', 'height': '170', 'height-res-960': '225',
-                             'heightmode-res-640': 'hug', 'height-res-640': '10'})
-        b.text(top, f'{dur}  ·  {price}', {1200: 12}, color=TAN, weight=500, ls=2, upper=True, anim=('fadein', 0.1 * (i % 3) + 0.1))
-        b.text(top, t, {1200: 22, 960: 20, 360: 19}, color=CREAM_T, weight=400, lh=1.2, anim=('fadeinup', 0.1 * (i % 3) + 0.1))
-        b.text(top, items[0].upper() + items[1:], {1200: 13, 360: 13}, color=MUT_D, weight=400, lh=1.55)
-        lk = b.group(body, direction='row', gap=24, name='links')
-        st = 'color:inherit;border-bottom:1px solid rgba(201,162,126,.5);padding-bottom:3px'
-        b.text(lk, f'<a href="{DIKIDI}" target="_blank" style="{st}">Записаться →</a>', {1200: 12, 360: 11},
-               color=TAN, weight=500, ls=1, upper=True, wmode='fixed', width=130)
-        b.text(lk, f'<a href="#cert" style="{st}">Подарить →</a>', {1200: 12, 360: 11},
-               color=TAN, weight=500, ls=1, upper=True, wmode='fixed', width=110)
+    items = list(s1.SPA) + [None]
+    for i, it in enumerate(items):
+        if i % 2 == 0:
+            r2 = b.group(rows, direction={1200: 'row', 640: 'column'}, gap={1200: 24, 960: 18, 640: 20}, align='stretch', name='row')
+        if it is None:
+            c = b.group(r2, gap=18, width=TW, wmode='fixed', bg='#1d1410', radius=16, padding='40 36 40 36', justify='space-between', name='gift')
+            b.groups[-1].update({'heightmode': 'fixed', 'height': '490', 'height-res-960': '480', 'heightmode-res-640': 'hug', 'height-res-640': '10'})
+            b.text(c, f'{len(s1.SPA)}', {1200: 96, 960: 80, 360: 64}, color=TAN, weight=300, lh=1, anim=('zoomin', 0.1, 1.2))
+            tg = b.group(c, gap=18, name='txt')
+            b.text(tg, 'программ: от ухода за лицом до манговых, шоколадных и кедровых ритуалов. Любую можно подарить сертификатом.',
+                   {1200: 20, 960: 18, 360: 16}, color=CREAM_T, weight=400, lh=1.4, anim=('fadeinup', 0.15))
+            b.text(tg, '<a href="#cert" style="color:inherit;border-bottom:1px solid rgba(201,162,126,.6);padding-bottom:3px">Подарить СПА →</a>',
+                   {1200: 12}, color=TAN, weight=500, ls=2, upper=True)
+            continue
+        t, dur, price, sub = it
+        c = b.group(r2, gap=0, width=TW, wmode='fixed', name=t)
+        b.image(c, CDN + s1.SPA_IMG[i], TW, TH, wmode='fill', radius=16, anim=('fadein', 0.1 * (i % 2), 1.3))
+        body = b.group(c, gap=12, padding='18 2 0 2', name='body')
+        b.groups[-1].update({'heightmode': 'fixed', 'height': '190', 'height-res-960': '230', 'heightmode-res-640': 'hug', 'height-res-640': '10'})
+        tags = b.group(body, direction='row', gap=8, name='tags')
+        tag(b, tags, dur)
+        tag(b, tags, 'СПА' if 'СПА' in t or 'спа' in t.lower() else 'ритуал')
+        line = b.group(body, direction={1200: 'row', 480: 'column'}, gap={1200: 20, 480: 12}, justify='space-between', align='flex-start', name='line')
+        L = b.group(line, gap=8, wmode={1200: 'fixed', 480: 'fill'}, width={1200: 350, 960: 270, 640: 420, 480: 440, 360: 320}, name='txt')
+        b.text(L, t, {1200: 22, 960: 20, 360: 19}, color=CREAM_T, weight=400, lh=1.2, anim=('fadeinup', 0.1 * (i % 2) + 0.1))
+        b.text(L, sub[0].upper() + sub[1:], {1200: 13}, color=MUT_D, weight=400, lh=1.55)
+        R = b.group(line, gap=12, align={1200: 'flex-end', 480: 'flex-start'}, wmode='fixed', width={1200: 165, 960: 150, 640: 160, 480: 440, 360: 320}, name='price')
+        b.text(R, price, {1200: 19, 960: 17, 360: 18}, color=CREAM_T, weight=400, lh=1.2, align='right')
+        b.els[-1].update({'align-res-480': 'left', 'align-res-360': 'left'})
+        b.button(R, 'Записаться', DIKIDI, width=140, height=42)
     return b
 
 
@@ -264,18 +287,27 @@ def cert_head():
 
 
 def gallery():
-    b = Builder(bg=DARK, pad=(90, 20, 90, 20), pad_m=(60, 20, 60, 20), gap=50)
-    head(b, 'Наша студия', 'Атмосфера', dark=True)
-    strip = b.group(None, gap=12, width=CW, wmode='fixed', name='Grid')
-    IW = {1200: 266, 960: 216, 640: 294, 480: 214, 360: 154}
-    IH = {1200: 330, 960: 270, 640: 340, 480: 250, 360: 180}
-    for k in range(2):
-        r = b.group(strip, direction={1200: 'row', 640: 'column'}, gap=12, name='row')
-        for p in range(2):
-            pr = b.group(r, direction='row', gap=12, name='pair')
-            for q in range(2):
-                idx = k * 4 + p * 2 + q
-                b.image(pr, CDN + s1.GAL[idx], IW, IH, wmode='fixed', radius=14, anim=('fadein', 0.1 * (p * 2 + q), 1.2))
+    # vlad's mock 2026-12-15: two staggered photos + short text instead of an 8-photo grid
+    b = Builder(bg=DARK, pad=(100, 20, 100, 20), pad_m=(60, 20, 60, 20), gap=30)
+    top = b.group(None, wmode='fixed', width=CW, name='Head')
+    ov(b, top, 'Наша студия', align='left')
+    b.els[-1]['color'] = TAN
+    row = b.group(None, direction={1200: 'row', 640: 'column'}, gap={1200: 40, 640: 40}, justify='space-between',
+                  align='flex-start', wmode='fixed', width=CW, name='row')
+    L = b.group(row, gap=22, padding='0 0 0 100', wmode='fixed', width={1200: 460, 960: 400, 640: 600, 480: 440, 360: 320}, name='left')
+    b.groups[-1].update({'padding-res-640': '0 0 0 0'})
+    b.image(L, CDN + s1.GAL[3], {1200: 300, 960: 260, 640: 300, 480: 260, 360: 220}, {1200: 380, 960: 330, 640: 380, 480: 330, 360: 280},
+            wmode='fixed', radius=4, anim=('fadeinup', 0, 1.3))
+    b.text(L, 'Тёплые материалы, приглушённый свет и тишина — всё, чтобы вы смогли по-настоящему отдохнуть.',
+           {1200: 16, 360: 15}, color=MUT_D, weight=400, lh=1.6, wmode='fixed', width={1200: 300, 960: 260, 640: 300, 480: 300, 360: 300},
+           anim=('fadein', 0.2))
+    R = b.group(row, gap=22, padding='90 0 0 0', wmode='fixed', width={1200: 460, 960: 400, 640: 600, 480: 440, 360: 320},
+                align={1200: 'flex-start', 640: 'flex-end'}, name='right')
+    b.groups[-1].update({'padding-res-640': '0 0 0 0'})
+    b.image(R, CDN + s1.GAL[6], {1200: 420, 960: 360, 640: 420, 480: 340, 360: 280}, {1200: 520, 960: 450, 640: 520, 480: 420, 360: 350},
+            wmode='fixed', radius=4, anim=('fadeinup', 0.15, 1.3))
+    b.text(R, '<a href="https://2gis.ru/tomsk/firm/70000001043751588/tab/photos" target="_blank" style="color:inherit;border-bottom:1px solid rgba(201,162,126,.6);padding-bottom:3px">Смотреть студию →</a>',
+           {1200: 12}, color=TAN, weight=500, ls=2, upper=True, wmode='fixed', width=220)
     return b
 
 
