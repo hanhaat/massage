@@ -143,7 +143,7 @@ def problems():
     return b
 
 
-PRICE_BG = '#5b4335'   # vlad 2026-12-15: price must differ from the dark «Подберём массаж» block -> cocoa
+PRICE_BG = DARK   # cocoa #5b4335 tried 2026-12-15, vlad rejected (only two colours on the site)
 
 
 def price_head():

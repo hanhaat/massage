@@ -1,7 +1,7 @@
 /* /site-v6 page-specific rules (record ids of page 466270709), appended to site-v6-style.html in the style T123 */
 /* «О студии»: фото рук + градиентный фильтр заданы в самом Zero-блоке */
 /* прайс: тёмный раздел, компактная колонка по центру */
-#allrecords :is(#rec6809226401,#rec6809226601,#rec6809226801,#rec6809227001,#rec6809227101){background-color:#5b4335!important}
+#allrecords :is(#rec6809226401,#rec6809226601,#rec6809226801,#rec6809227001,#rec6809227101){background-color:#2a1e18!important}
 #allrecords #rec6809226401{padding-top:10px!important;padding-bottom:10px!important}
 #allrecords #rec6809227101{padding-bottom:90px!important}
 #allrecords :is(#rec6809226601,#rec6809226801,#rec6809227001,#rec6809227101){padding-top:0!important}
