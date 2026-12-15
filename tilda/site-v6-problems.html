@@ -1,0 +1,142 @@
+<!-- «Подберём массаж» — интерактивный список (vlad, 2026-12-15).
+     ТЕКСТЫ И ФОТО МЕНЯТЬ ЗДЕСЬ, в массиве MM_PICK ниже: t — пункт, k — что подойдёт, d — пояснение, img — ссылка на фото
+     (загрузите фото в Тильду → «Скопировать ссылку»). link — куда ведёт кнопка (по умолчанию онлайн-запись). -->
+<script>
+window.MM_PICK = [
+  {"t": "Болит спина или шея", "k": "Лечебный · классический массаж", "d": "Зажимы, скованность, головная боль от напряжения.", "img": "https://static.tildacdn.com/tild6636-6630-4466-b532-396663346631/image.png"},
+  {"t": "Много сижу и устаю", "k": "Классический массаж · 60 мин", "d": "К вечеру тянет плечи и поясницу, тело просит движения.", "img": "https://static.tildacdn.com/tild3739-6263-4232-a539-343665376362/image.png"},
+  {"t": "Хочу расслабиться", "k": "Релакс · горячие камни", "d": "Снять стресс, замедлиться и выключить голову.", "img": "https://static.tildacdn.com/tild6565-3764-4137-b937-643232663066/image.png"},
+  {"t": "Восстановиться после спорта", "k": "Спортивный массаж", "d": "Забитые мышцы, подготовка к нагрузкам и соревнованиям.", "img": "https://static.tildacdn.com/tild3735-6430-4236-b766-366138616433/image.png"},
+  {"t": "Отёки и тяжесть в ногах", "k": "Лимфодренаж · LPG", "d": "Лёгкость в теле и меньше отёчности.", "img": "https://static.tildacdn.com/tild3138-6263-4130-b433-313463383533/image.png"},
+  {"t": "Коррекция фигуры", "k": "Антицеллюлитный · LPG", "d": "Подтянуть контуры и улучшить качество кожи.", "img": "https://static.tildacdn.com/tild3464-3966-4765-b838-653461316465/image.png"},
+  {"t": "Уставшее лицо", "k": "Массаж лица · СПА для лица", "d": "Отёчность, тусклый цвет, напряжение в мышцах лица.", "img": "https://static.tildacdn.com/tild3039-3464-4363-a531-323039626534/image.png"},
+  {"t": "Хочу сделать подарок", "k": "Подарочный сертификат", "d": "Время для себя, которое приятно дарить.", "img": "https://static.tildacdn.com/tild3663-3534-4433-b136-393139623962/novoselovphoto_0065.jpg"}
+];
+window.MM_PICK_BOOK = 'https://beauty.dikidi.net/record/376353';
+</script>
+<section class="mmp" id="mm-pick">
+ <div class="mmp__in">
+  <div class="mmp__left">
+   <h2 class="mmp__h"><span><span>Подберём массаж,</span></span><span><span>который нужен вашему телу</span></span></h2>
+   <p class="mmp__sub mmp-rv">Не обязательно разбираться в видах массажа. Выберите, что беспокоит, — подскажем, какой массаж подойдёт.</p>
+   <ol class="mmp__list" role="tablist"></ol>
+  </div>
+  <div class="mmp__right">
+   <div class="mmp__media"></div>
+   <div class="mmp__cap">
+    <div class="mmp__over">Подойдёт</div>
+    <div class="mmp__kind"><span></span></div>
+    <p class="mmp__desc"></p>
+    <div class="mmp__btns">
+     <a class="mmp__btn mmp__btn--fill" href="" target="_blank">Записаться</a>
+     <a class="mmp__btn" href="#popup:myform1">Помочь выбрать</a>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<style>
+.mmp{--bg:#2a1e18;--cr:#efe6da;--tan:#c9a27e;--mut:#bfb2a4;--pill:#e8dccb;--ink:#241913;--e:cubic-bezier(.77,0,.18,1);--e2:cubic-bezier(.22,1,.36,1);
+ background:var(--bg);color:var(--cr);font-family:"MM Gilroy","Gilroy",Arial,sans-serif;padding:110px 20px 100px;overflow:hidden}
+.mmp *{box-sizing:border-box}
+.mmp__in{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:minmax(0,560px) 440px;justify-content:space-between;gap:60px;align-items:end}
+.mmp__h{margin:0;font-weight:400;font-size:40px;line-height:1.15;letter-spacing:-.01em;color:var(--cr)}
+.mmp__h>span{display:block;overflow:hidden}
+.mmp__h>span>span{display:block;transform:translateY(105%);transition:transform 1.1s var(--e2)}
+.mmp__h>span:nth-child(2)>span{transition-delay:.12s}
+.mmp.is-in .mmp__h>span>span{transform:none}
+.mmp__sub{margin:22px 0 34px;font-size:17px;line-height:1.55;color:var(--mut);max-width:520px}
+.mmp-rv{opacity:0;transform:translateY(18px);transition:opacity .9s var(--e2) .25s,transform .9s var(--e2) .25s}
+.mmp.is-in .mmp-rv{opacity:1;transform:none}
+.mmp__list{list-style:none;margin:0;padding:0}
+.mmp__row{border-bottom:1px solid rgba(239,230,218,.14);opacity:0;transform:translateY(16px);transition:opacity .8s var(--e2),transform .8s var(--e2),border-color .4s}
+.mmp.is-in .mmp__row{opacity:1;transform:none}
+.mmp__btnrow{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;padding:15px 18px;margin:3px 0;border-radius:999px;position:relative;isolation:isolate;box-sizing:border-box}
+.mmp__btnrow::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--pill);transform:scaleX(.6);opacity:0;transform-origin:left;transition:transform .45s var(--e),opacity .3s;z-index:-1}
+.mmp__row.is-on .mmp__btnrow::before{transform:scaleX(1);opacity:1;transition:transform .75s var(--e),opacity .35s}
+.mmp__row.is-on{border-color:transparent}
+.mmp__t{font-size:18px;line-height:1.3;color:var(--cr);transition:color .45s,transform .6s var(--e2);display:flex;gap:12px}
+.mmp__n{color:var(--tan);font-variant-numeric:tabular-nums;transition:color .45s}
+.mmp__k{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--tan);text-align:right;transition:color .45s,opacity .45s}
+.mmp__row.is-on .mmp__t,.mmp__row.is-on .mmp__n{color:var(--ink);transition:color .4s .18s,transform .6s var(--e2)}
+.mmp__row:not(.is-on) .mmp__t,.mmp__row:not(.is-on) .mmp__n{transition:color .2s,transform .6s var(--e2)}
+.mmp__row.is-on .mmp__k{color:#6e3b28}
+.mmp__row:not(.is-on) .mmp__btnrow:hover .mmp__t{transform:translateX(6px)}
+.mmp__btnrow:focus-visible{outline:1px solid var(--tan);outline-offset:2px}
+.mmp__right{opacity:0;transform:translateY(30px);transition:opacity 1.2s var(--e2) .2s,transform 1.2s var(--e2) .2s}
+.mmp.is-in .mmp__right{opacity:1;transform:none}
+.mmp__media{position:relative;aspect-ratio:440/500;border-radius:240px 240px 0 0;overflow:hidden;background:#35271f}
+.mmp__img{position:absolute;inset:0;background:center/cover no-repeat;clip-path:inset(100% 0 0 0);transform:scale(1.12);transition:clip-path 1s var(--e),transform 1.6s var(--e2);will-change:clip-path,transform}
+.mmp__img.is-on{clip-path:inset(0 0 0 0);transform:scale(1);z-index:2}
+.mmp__img.is-out{clip-path:inset(0 0 0 0);z-index:1;transform:scale(1.04);transition:transform 1s var(--e)}
+.mmp__cap{padding-top:26px}
+.mmp__over{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--tan)}
+.mmp__kind{overflow:hidden;margin-top:10px;font-size:24px;line-height:1.25;color:var(--cr);min-height:30px}
+.mmp__kind span,.mmp__desc{display:block;transition:transform .7s var(--e2),opacity .5s}
+.mmp__swap .mmp__kind span{transform:translateY(100%);opacity:0;transition:none}
+.mmp__swap .mmp__desc{opacity:0;transform:translateY(8px);transition:none}
+.mmp__desc{margin:10px 0 24px;font-size:15px;line-height:1.55;color:var(--mut);min-height:46px}
+.mmp__btns{display:flex;gap:12px;flex-wrap:wrap}
+.mmp__btn{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 30px;border-radius:999px;border:1px solid var(--cr);color:var(--cr)!important;text-decoration:none!important;font-size:12px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;transition:background .35s,color .35s}
+.mmp__btn:hover{background:var(--cr);color:var(--ink)!important}
+.mmp__btn--fill{background:var(--cr);color:var(--ink)!important}
+.mmp__btn--fill:hover{background:transparent;color:var(--cr)!important}
+.mmp__acc{display:none}
+@media (max-width:960px){.mmp__in{grid-template-columns:minmax(0,1fr) 360px;gap:40px}.mmp__h{font-size:34px}}
+@media (max-width:760px){
+ .mmp{padding:70px 20px 60px}
+ .mmp__in{display:block}
+ .mmp__h{font-size:28px}.mmp__sub{font-size:15px;margin:16px 0 22px}
+ .mmp__right{display:none}
+ .mmp__btnrow{padding:14px 14px;margin:2px 0}
+ .mmp__t{font-size:16px;gap:10px}
+ .mmp__k{display:none}
+ .mmp__acc{display:grid;grid-template-rows:0fr;transition:grid-template-rows .7s var(--e)}
+ .mmp__acc>div{overflow:hidden}
+ .mmp__row.is-on .mmp__acc{grid-template-rows:1fr}
+ .mmp__accin{padding:14px 4px 22px}
+ .mmp__accimg{aspect-ratio:16/11;border-radius:120px 120px 0 0;background:center/cover no-repeat #35271f;transform:scale(1.06);transition:transform 1.2s var(--e2)}
+ .mmp__row.is-on .mmp__accimg{transform:none}
+ .mmp__acc .mmp__over{margin-top:16px}
+ .mmp__acck{font-size:19px;margin:8px 0 6px;color:var(--cr)}
+ .mmp__accd{font-size:14px;line-height:1.5;color:var(--mut);margin:0 0 16px}
+ .mmp__acc .mmp__btn{height:46px;padding:0 24px;font-size:11px}
+}
+@media (prefers-reduced-motion:reduce){.mmp *{transition:none!important}}
+</style>
+<script>
+(function(){
+ var root=document.getElementById('mm-pick'); if(!root||root.dataset.ok)return; root.dataset.ok=1;
+ var D=window.MM_PICK||[], BOOK=window.MM_PICK_BOOK, list=root.querySelector('.mmp__list'), media=root.querySelector('.mmp__media'),
+     cap=root.querySelector('.mmp__cap'), kind=cap.querySelector('.mmp__kind span'), desc=cap.querySelector('.mmp__desc'),
+     book=cap.querySelector('.mmp__btn--fill'), cur=-1, rows=[], imgs=[], timer;
+ function lk(i){return D[i].link||BOOK}
+ function ext(u){return /^https?:/.test(u)}
+ D.forEach(function(it,i){
+  var li=document.createElement('li'); li.className='mmp__row'; li.style.transitionDelay=(0.35+i*0.06)+'s';
+  var n=(i<9?'0':'')+(i+1)+'/';
+  li.innerHTML='<button class="mmp__btnrow" role="tab" type="button"><span class="mmp__t"><span class="mmp__n">'+n+'</span><span>'+it.t+'</span></span><span class="mmp__k">'+it.k+'</span></button>'+
+   '<div class="mmp__acc"><div><div class="mmp__accin"><div class="mmp__accimg" style="background-image:url(\''+it.img+'\')"></div><div class="mmp__over">Подойдёт</div><div class="mmp__acck">'+it.k+'</div><p class="mmp__accd">'+it.d+'</p>'+
+   '<a class="mmp__btn mmp__btn--fill" href="'+lk(i)+'"'+(ext(lk(i))?' target="_blank"':'')+'>Записаться</a></div></div></div>';
+  var b=li.querySelector('.mmp__btnrow');
+  b.addEventListener('click',function(){set(i)});
+  b.addEventListener('mouseenter',function(){ if(matchMedia('(hover:hover) and (min-width:761px)').matches){clearTimeout(timer);timer=setTimeout(function(){set(i)},90)} });
+  list.appendChild(li); rows.push(li);
+  var im=document.createElement('div'); im.className='mmp__img'; im.style.backgroundImage="url('"+it.img+"')"; media.appendChild(im); imgs.push(im);
+ });
+ function set(i){
+  if(i===cur){ if(!matchMedia('(min-width:761px)').matches){rows[i].classList.remove('is-on');cur=-1} return }
+  var prev=cur; cur=i;
+  rows.forEach(function(r,k){r.classList.toggle('is-on',k===i); r.querySelector('.mmp__btnrow').setAttribute('aria-selected',k===i)});
+  imgs.forEach(function(m,k){ m.classList.remove('is-out'); if(k===prev){m.classList.remove('is-on');m.classList.add('is-out')} else if(k!==i) m.classList.remove('is-on') });
+  void imgs[i].offsetWidth; imgs[i].classList.add('is-on');
+  cap.classList.add('mmp__swap'); kind.textContent=D[i].k; desc.textContent=D[i].d;
+  book.href=lk(i); book.target=ext(lk(i))?'_blank':'';
+  requestAnimationFrame(function(){requestAnimationFrame(function(){cap.classList.remove('mmp__swap')})});
+ }
+ D.forEach(function(it){var p=new Image(); p.src=it.img});
+ set(0);
+ var io=new IntersectionObserver(function(e){ if(e[0].isIntersecting){root.classList.add('is-in');io.disconnect()} },{threshold:.15});
+ io.observe(root);
+})();
+</script>
