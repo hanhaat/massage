@@ -69,13 +69,14 @@ def about():
     top = b.group(None, direction='row', justify='flex-end', wmode='fixed', width=CW, name='top link')
     b.text(top, '<a href="#services" style="color:inherit;border-bottom:1px solid #241913;padding-bottom:2px">Подобрать массаж</a>',
            {1200: 14, 360: 12}, color=INK, weight=500, ls=0.5, upper=True, wmode='fixed', width=200, align='right', anim='fadein')
-    wrap = b.group(None, wmode='fixed', width=CW, padding='190 0 0 0', name='wrap')
-    b.groups[-1].update({'padding-res-960': '150 0 0 0', 'padding-res-640': '120 0 0 0', 'padding-res-480': '110 0 0 0', 'padding-res-360': '90 0 0 0'})
-    L = b.group(wrap, gap=22, width={1200: 640, 960: 560, 640: 600, 480: 440, 360: 320}, wmode='fixed', name='text')
+    # Anna 2026-12-15: too much empty space on top (desktop + phone)
+    wrap = b.group(None, wmode='fixed', width=CW, padding='70 0 0 0', name='wrap')
+    b.groups[-1].update({'padding-res-960': '60 0 0 0', 'padding-res-640': '50 0 0 0', 'padding-res-480': '40 0 0 0', 'padding-res-360': '36 0 0 0'})
+    L = b.group(wrap, gap=22, width={1200: 820, 960: 760, 640: 600, 480: 440, 360: 320}, wmode='fixed', name='text')
     b.text(L, 'Массажная мастерская Томск', {1200: 14, 360: 12}, color=INK, weight=500, ls=0.5, upper=True, anim='fadein')
-    b.text(L, 'Студия массажа и СПА в самом сердце Томска, где продумана каждая деталь', {1200: 32, 960: 30, 640: 28, 360: 23},
+    b.text(L, 'Студия массажа и СПА в самом сердце Томска,<br>где продумана каждая деталь', {1200: 32, 960: 30, 640: 28, 360: 23},
            color=INK, weight=400, lh=1.2, anim=('fadeinup', 0.1, 1.2))
-    nb = b.group(L, gap=0, name='numbers')
+    nb = b.group(L, gap=0, name='numbers', wmode='fixed', width={1200: 640, 960: 600, 640: 600, 480: 440, 360: 320})
     b.line(nb, opacity=0.55, color=INK)
     nr = b.group(nb, direction='row', gap={1200: 14, 360: 8}, align='stretch', name='nums')
     nums = [('10–21', 'ежедневно, без выходных'), ('8', 'мастеров с медицинским и спортивным образованием'),
