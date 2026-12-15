@@ -143,8 +143,11 @@ def problems():
     return b
 
 
+PRICE_BG = '#5b4335'   # vlad 2026-12-15: price must differ from the dark «Подберём массаж» block -> cocoa
+
+
 def price_head():
-    b = Builder(bg=DARK, pad=(80, 20, 0, 20), pad_m=(60, 20, 0, 20), gap=20)
+    b = Builder(bg=PRICE_BG, pad=(80, 20, 0, 20), pad_m=(60, 20, 0, 20), gap=20)
     head(b, 'Стоимость', 'Прайс', dark=True)
     return b
 
