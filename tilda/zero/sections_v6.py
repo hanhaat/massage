@@ -62,41 +62,30 @@ def photo_or_hole(b, parent, src, w, h, br, anim, ph_bg='#d9cbb7'):
 
 
 def about():
-    # vlad's mock 2026-12-15: light block over the hands-shadow drawing, left-aligned text, 3 numbers with dividers,
-    # + two studio photos on the right for "air" (between the two hands)
-    b = Builder(bg=SAND, pad=(70, 20, 90, 20), pad_m=(50, 20, 60, 20), gap=30)
+    # vlad 2026-12-15 (2nd try): clean version like his mock — hands drawing, text + numbers bottom-left, NO photos
+    b = Builder(bg=SAND, pad=(60, 20, 80, 20), pad_m=(40, 20, 50, 20), gap=0)
     b.ab.update({'ab_bgimg': HANDS_BG, 'ab_bgsize': 'cover', 'ab_bgposition': 'center center', 'ab_bgattachment': 'scroll',
                  'ab_flexalignitems': 'center'})
     top = b.group(None, direction='row', justify='flex-end', wmode='fixed', width=CW, name='top link')
     b.text(top, '<a href="#services" style="color:inherit;border-bottom:1px solid #241913;padding-bottom:2px">Подобрать массаж</a>',
-           {1200: 14, 360: 12}, color=INK, weight=500, ls=1, upper=True, wmode='fixed', width=200, align='right', anim='fadein')
-    row = b.group(None, direction={1200: 'row', 640: 'column'}, gap={1200: 60, 960: 40, 640: 50}, wmode='fixed', width=CW,
-                  align={1200: 'center', 640: 'flex-start'}, justify='space-between', name='row')
-    L = b.group(row, gap=26, width={1200: 560, 960: 500, 640: 600, 480: 440, 360: 320}, wmode='fixed', name='text')
-    b.text(L, 'Массажная мастерская · Томск', {1200: 13, 360: 11}, color=INK, weight=500, ls=3, upper=True, anim='fadein')
-    b.text(L, 'Студия массажа и СПА в самом сердце Томска, где продумана каждая деталь', {1200: 38, 960: 34, 640: 30, 360: 25},
-           color=INK, weight=400, lh=1.18, anim=('fadeinup', 0.1, 1.2))
+           {1200: 14, 360: 12}, color=INK, weight=500, ls=0.5, upper=True, wmode='fixed', width=200, align='right', anim='fadein')
+    wrap = b.group(None, wmode='fixed', width=CW, padding='190 0 0 0', name='wrap')
+    b.groups[-1].update({'padding-res-960': '150 0 0 0', 'padding-res-640': '120 0 0 0', 'padding-res-480': '110 0 0 0', 'padding-res-360': '90 0 0 0'})
+    L = b.group(wrap, gap=22, width={1200: 640, 960: 560, 640: 600, 480: 440, 360: 320}, wmode='fixed', name='text')
+    b.text(L, 'Массажная мастерская Томск', {1200: 14, 360: 12}, color=INK, weight=500, ls=0.5, upper=True, anim='fadein')
+    b.text(L, 'Студия массажа и СПА в самом сердце Томска, где продумана каждая деталь', {1200: 32, 960: 30, 640: 28, 360: 23},
+           color=INK, weight=400, lh=1.2, anim=('fadeinup', 0.1, 1.2))
     nb = b.group(L, gap=0, name='numbers')
     b.line(nb, opacity=0.55, color=INK)
-    nr = b.group(nb, direction='row', gap={1200: 18, 360: 10}, align='stretch', name='nums')
-    nums = [('10–21', 'ежедневно,<br>без выходных'), ('8', 'мастеров с медицинским и спортивным образованием'),
+    nr = b.group(nb, direction='row', gap={1200: 14, 360: 8}, align='stretch', name='nums')
+    nums = [('10–21', 'ежедневно, без выходных'), ('8', 'мастеров с медицинским и спортивным образованием'),
             ('22', 'года — максимальный стаж в команде')]
     for i, (n, d) in enumerate(nums):
         if i:
-            vline(b, nr, {1200: 110, 360: 120}, INK, 0.55)
-        c = b.group(nr, gap=10, padding='18 0 0 0', name=n, wmode='fixed', width={1200: 162, 960: 142, 640: 175, 480: 132, 360: 92})
-        b.text(c, n, {1200: 46, 960: 42, 360: 32}, color=INK, weight=300, lh=1, anim=('fadeinup', 0.12 * i, 1.1))
-        b.text(c, d, {1200: 13, 360: 11}, color=MUT, weight=500, lh=1.4, anim=('fadein', 0.12 * i + 0.15))
-    R = b.group(row, direction='row', gap={1200: 18, 360: 12}, align='flex-start', wmode='fixed',
-                width={1200: 420, 960: 340, 640: 600, 480: 440, 360: 320}, justify={1200: 'flex-end', 640: 'flex-start'}, name='photos')
-    PW1 = {1200: 190, 960: 160, 640: 240, 480: 190, 360: 150}
-    PH1 = {1200: 250, 960: 210, 640: 300, 480: 240, 360: 190}
-    PW2 = {1200: 150, 960: 125, 640: 190, 480: 150, 360: 120}
-    PH2 = {1200: 190, 960: 160, 640: 240, 480: 190, 360: 150}
-    c1 = b.group(R, padding='60 0 0 0', name='p1')
-    photo_or_hole(b, c1, ABOUT_PH[0], PW1, PH1, '200px 200px 0px 0px', ('fadein', 0.2, 1.4))
-    c2 = b.group(R, name='p2')
-    photo_or_hole(b, c2, ABOUT_PH[1], PW2, PH2, '14px 14px 14px 14px', ('fadein', 0.35, 1.4))
+            vline(b, nr, {1200: 100, 360: 110}, INK, 0.55)
+        c = b.group(nr, gap=12, padding='16 0 0 0', name=n, wmode='fixed', width={1200: 190, 960: 165, 640: 180, 480: 132, 360: 96})
+        b.text(c, n, {1200: 40, 960: 36, 360: 30}, color=INK, weight=300, lh=1, anim=('fadeinup', 0.12 * i, 1.1))
+        b.text(c, d, {1200: 12, 360: 11}, color=MUT, weight=500, lh=1.35, anim=('fadein', 0.12 * i + 0.15))
     return b
 
 
