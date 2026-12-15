@@ -42,21 +42,61 @@ def head(b, over, title, sub=None, size=None, dark=False):
     return h
 
 
+HANDS_BG = 'https://raw.githubusercontent.com/hanhaat/massage/39e1271e06134624d347610a9ed4727e50dfdd1c/public/tilda/media/v6/hands-shadow.jpg'   # vlad 2026-12-15: hands-shadow drawing (client asked for "a drawing", not a photo)
+SAND = '#ece0cf'            # matches the hands image edges
+ABOUT_PH = [s1.GAL[2], s1.GAL[4]]   # studio photos for "air"; '' = empty placeholder for vlad to fill
+
+
+def vline(b, parent, h, color, opacity=0.5):
+    e = b._box(parent, 1, h, 'fixed', 'fixed')
+    e.update({'elem_id': nid(), 'elem_type': 'shape', 'figure': 'rectangle', 'bgcolor': color,
+              'opacity': str(opacity), 'borderradius': '0px 0px 0px 0px', 'zindex': b._z()})
+    b.els.append(e)
+
+
+def photo_or_hole(b, parent, src, w, h, br, anim, ph_bg='#d9cbb7'):
+    if src:
+        return b.image(parent, CDN + src, w, h, wmode='fixed', br=br, anim=anim)
+    g = b.group(parent, width=w, wmode='fixed', hmode='fixed', height=h, bg=ph_bg, name='ФОТО — добавить')
+    b.groups[-1]['borderradius'] = br
+
+
 def about():
-    # Anna: lighter background, no quotation marks, less empty space above the block
-    b = Builder(bg=DARK, pad=(120, 20, 90, 20), pad_m=(100, 20, 60, 20), gap=60)
-    head(b, 'Массажная мастерская · Томск', 'Студия массажа и СПА в самом сердце Томска, где продумана каждая деталь',
-         size={1200: 40, 960: 36, 640: 30, 360: 24}, dark=True)
-    row = b.group(None, direction={1200: 'row', 640: 'column'}, gap={1200: 0, 640: 36}, wmode='fixed', name='Numbers')
-    nums = [('10–21', 'ежедневно,<br>без выходных'), ('8', 'мастеров с медицинским<br>и спортивным образованием'),
-            ('22', 'года — максимальный<br>стаж в команде'), ('17А', 'ул. Вершинина,<br>центр Томска')]
+    # vlad's mock 2026-12-15: light block over the hands-shadow drawing, left-aligned text, 3 numbers with dividers,
+    # + two studio photos on the right for "air" (between the two hands)
+    b = Builder(bg=SAND, pad=(70, 20, 90, 20), pad_m=(50, 20, 60, 20), gap=30)
+    b.ab.update({'ab_bgimg': HANDS_BG, 'ab_bgsize': 'cover', 'ab_bgposition': 'center center', 'ab_bgattachment': 'scroll',
+                 'ab_flexalignitems': 'center'})
+    top = b.group(None, direction='row', justify='flex-end', wmode='fixed', width=CW, name='top link')
+    b.text(top, '<a href="#services" style="color:inherit;border-bottom:1px solid #241913;padding-bottom:2px">Подобрать массаж</a>',
+           {1200: 14, 360: 12}, color=INK, weight=500, ls=1, upper=True, wmode='fixed', width=200, align='right', anim='fadein')
+    row = b.group(None, direction={1200: 'row', 640: 'column'}, gap={1200: 60, 960: 40, 640: 50}, wmode='fixed', width=CW,
+                  align={1200: 'center', 640: 'flex-start'}, justify='space-between', name='row')
+    L = b.group(row, gap=26, width={1200: 560, 960: 500, 640: 600, 480: 440, 360: 320}, wmode='fixed', name='text')
+    b.text(L, 'Массажная мастерская · Томск', {1200: 13, 360: 11}, color=INK, weight=500, ls=3, upper=True, anim='fadein')
+    b.text(L, 'Студия массажа и СПА в самом сердце Томска, где продумана каждая деталь', {1200: 38, 960: 34, 640: 30, 360: 25},
+           color=INK, weight=400, lh=1.18, anim=('fadeinup', 0.1, 1.2))
+    nb = b.group(L, gap=0, name='numbers')
+    b.line(nb, opacity=0.55, color=INK)
+    nr = b.group(nb, direction='row', gap={1200: 18, 360: 10}, align='stretch', name='nums')
+    nums = [('10–21', 'ежедневно,<br>без выходных'), ('8', 'мастеров с медицинским и спортивным образованием'),
+            ('22', 'года — максимальный стаж в команде')]
     for i, (n, d) in enumerate(nums):
-        c = b.group(row, gap=10, align='center', name=n)
-        b.text(c, n, {1200: 64, 960: 54, 640: 52, 360: 46}, color=TAN, weight=300, lh=1, align='center', anim=('zoomin', 0.12 * i, 1.1))
-        b.text(c, d, {1200: 14}, color=MUT_D, weight=400, lh=1.5, align='center', anim=('fadeinup', 0.12 * i + 0.15))
-    # round 4 (Anna): photo of hands behind the numbers, darkened by a gradient filter (hero black -> brown)
-    b.ab.update({'ab_bgimg': ABOUT_BG, 'ab_bgsize': 'cover', 'ab_bgposition': 'center center', 'ab_bgattachment': 'scroll',
-                 'ab_filtercolor': '#0e0809', 'ab_filteropacity': '0.92', 'ab_filtercolor2': '#2a1e18', 'ab_filteropacity2': '0.78'})
+        if i:
+            vline(b, nr, {1200: 110, 360: 120}, INK, 0.55)
+        c = b.group(nr, gap=10, padding='18 0 0 0', name=n, wmode='fixed', width={1200: 162, 960: 142, 640: 175, 480: 132, 360: 92})
+        b.text(c, n, {1200: 46, 960: 42, 360: 32}, color=INK, weight=300, lh=1, anim=('fadeinup', 0.12 * i, 1.1))
+        b.text(c, d, {1200: 13, 360: 11}, color=MUT, weight=500, lh=1.4, anim=('fadein', 0.12 * i + 0.15))
+    R = b.group(row, direction='row', gap={1200: 18, 360: 12}, align='flex-start', wmode='fixed',
+                width={1200: 420, 960: 340, 640: 600, 480: 440, 360: 320}, justify={1200: 'flex-end', 640: 'flex-start'}, name='photos')
+    PW1 = {1200: 190, 960: 160, 640: 240, 480: 190, 360: 150}
+    PH1 = {1200: 250, 960: 210, 640: 300, 480: 240, 360: 190}
+    PW2 = {1200: 150, 960: 125, 640: 190, 480: 150, 360: 120}
+    PH2 = {1200: 190, 960: 160, 640: 240, 480: 190, 360: 150}
+    c1 = b.group(R, padding='60 0 0 0', name='p1')
+    photo_or_hole(b, c1, ABOUT_PH[0], PW1, PH1, '200px 200px 0px 0px', ('fadein', 0.2, 1.4))
+    c2 = b.group(R, name='p2')
+    photo_or_hole(b, c2, ABOUT_PH[1], PW2, PH2, '14px 14px 14px 14px', ('fadein', 0.35, 1.4))
     return b
 
 
@@ -81,30 +121,36 @@ TILES = [('Болит спина и шея', 'Лечебный массаж'), (
 
 
 def problems():
-    b = Builder(bg=BEIGE, pad=(90, 20, 90, 20), pad_m=(60, 20, 60, 20), gap=46)
-    head(b, 'С чем к нам приходят', 'Какую задачу решим', 'Выберите, что беспокоит. Процедуру подскажет администратор.')
-    for e in b.els:
-        if e.get('text', '').startswith('Выберите'):
-            e['color'] = INK
-    TW = {1200: 281, 960: 216, 640: 291, 480: 213, 360: 154}
-    TH = {1200: 310, 960: 240, 640: 300, 480: 220, 360: 170}
-    rows = b.group(None, gap={1200: 36, 640: 28, 360: 22}, wmode='fixed', name='Tiles')
-    for i, ((t, kind), (_, _, _, img, link)) in enumerate(zip(TILES, PROBLEMS)):
-        if i % 4 == 0:
-            r4 = b.group(rows, direction={1200: 'row', 640: 'column'}, gap={1200: 12, 960: 12, 640: 28, 360: 22}, name='row')
-        if i % 2 == 0:
-            pair = b.group(r4, direction='row', gap={1200: 12, 960: 12, 640: 18, 480: 14, 360: 12}, align='flex-start', name='pair')
-        c = b.group(pair, gap=12, width=TW, wmode='fixed', name=t)
-        src = CDN + (s3.SERV_IMG[img[1]] if img[0] == 's' else s1.GAL[img[1]])
-        b.image(c, src, TW, TH, wmode='fill', radius=18, link=link, anim=('fadein', 0.1 * (i % 4), 1.2))
-        tx = b.group(c, gap=4, padding='0 4 0 4', name='label')
-        b.text(tx, f'<a href="{link}"{" target=\"_blank\"" if link.startswith("http") else ""} style="color:inherit">{t}&nbsp;→</a>',
-               {1200: 21, 960: 19, 480: 17, 360: 16}, color=INK, weight=500, lh=1.2, anim=('fadeinup', 0.1 * (i % 4) + 0.1))
-        b.text(tx, kind, {1200: 12, 360: 11}, color=BROWN, weight=500, ls=1, upper=True)
-    bt = b.group(None, direction={1200: 'row', 480: 'column'}, gap=16, wmode='fixed', justify='center', align='center',
-                 width={1200: 560, 960: 560, 640: 560, 480: 440, 360: 320}, name='btns')
-    b.button(bt, 'Помочь выбрать массаж', '#popup:myform1', width=260, filled=True, dark=True, anim='fadeinup')
-    b.button(bt, 'Записаться онлайн', DIKIDI, width=260, dark=True, anim=('fadeinup', 0.1))
+    # vlad's mock 2026-12-15 (Anna liked the heading): dark split block, numbered list left, arch photo right.
+    # Native Zero only (no tab switching): each row shows the suitable massage and links to booking.
+    b = Builder(bg=DARK, pad=(100, 20, 70, 20), pad_m=(60, 20, 40, 20), gap=40)
+    row = b.group(None, direction={1200: 'row', 640: 'column'}, gap={1200: 60, 960: 40, 640: 40}, wmode='fixed', width=CW,
+                  justify='space-between', align={1200: 'flex-end', 640: 'flex-start'}, name='row')
+    L = b.group(row, gap=22, width={1200: 560, 960: 480, 640: 600, 480: 440, 360: 320}, wmode='fixed', name='list')
+    b.text(L, 'Подберём массаж,<br>который нужен вашему телу', {1200: 38, 960: 34, 640: 30, 360: 25}, color=CREAM_T,
+           weight=400, lh=1.18, anim=('fadeinup', 0, 1.2))
+    b.text(L, 'Не обязательно разбираться в видах массажа. Выберите, что беспокоит, а администратор поможет с процедурой и длительностью.',
+           {1200: 17, 360: 15}, color=MUT_D, weight=400, lh=1.55, anim=('fadeinup', 0.1))
+    lst = b.group(L, gap=0, padding='14 0 0 0', name='rows')
+    for i, ((t, kind), (full, _, _, _, link)) in enumerate(zip(TILES, PROBLEMS)):
+        tgt = ' target="_blank"' if link.startswith('http') else ''
+        r = b.group(lst, direction={1200: 'row', 480: 'column'}, gap={1200: 16, 480: 4}, justify='space-between',
+                    align={1200: 'center', 480: 'flex-start'}, padding='13 4 13 4', name=full)
+        b.text(r, f'<a href="{link}"{tgt} style="color:inherit"><span style="color:#c9a27e">{i+1:02d}/</span>&nbsp;&nbsp;{full}</a>',
+               {1200: 17, 360: 15}, color=CREAM_T, weight=400, lh=1.3, wmode={1200: 'fixed', 480: 'fill'},
+               width={1200: 330, 960: 280, 640: 380, 480: 440, 360: 320}, anim=('fadein', 0.05 * i))
+        b.text(r, kind, {1200: 11, 360: 10}, color=TAN, weight=500, ls=1, upper=True, align='right',
+               wmode='fixed', width={1200: 190, 960: 180, 640: 200, 480: 440, 360: 320})
+        b.els[-1].update({'align-res-480': 'left', 'align-res-360': 'left'})
+        b.line(lst, opacity=0.16, color=CREAM_T)
+    R = b.group(row, gap=22, width={1200: 440, 960: 380, 640: 600, 480: 440, 360: 320}, wmode='fixed', name='photo')
+    b.image(R, CDN + s3.SERV_IMG[1], {1200: 440, 960: 380, 640: 600, 480: 440, 360: 320},
+            {1200: 470, 960: 420, 640: 460, 480: 380, 360: 300}, wmode='fixed', br='240px 240px 0px 0px', anim=('fadein', 0.1, 1.4))
+    b.text(R, 'Не знаете, что выбрать? Опишите задачу — подскажем процедуру и длительность.', {1200: 15, 360: 14}, color=MUT_D,
+           weight=400, lh=1.5, anim=('fadein', 0.2))
+    bt = b.group(R, direction={1200: 'row', 480: 'column'}, gap=12, name='btns')
+    b.button(bt, 'Записаться', DIKIDI, width=200, filled=True, anim=('fadeinup', 0.2))
+    b.button(bt, 'Помочь выбрать', '#popup:myform1', width=210, anim=('fadeinup', 0.25))
     return b
 
 
@@ -119,25 +165,29 @@ CARDD = '#35271f'   # card on dark sections
 
 
 def whyus():
-    b = Builder(bg=BEIGE, pad=(90, 20, 90, 20), pad_m=(60, 20, 60, 20), gap=50)
-    head(b, 'Почему мы', 'Массаж, к которому хочется вернуться')
-    pts = [('Мастера с образованием', 'Медицинское и спортивное образование, стаж в команде до 22 лет.'),
-           ('Массаж под вашу задачу', 'Уточним, что беспокоит, и подберём процедуру и длительность.'),
-           ('Время только для вас', 'Тихие кабинеты, тёплый свет, отдых и чай после сеанса.'),
-           ('В центре Томска', 'Ул. Вершинина, 17А. Ежедневно с 10:00 до 21:00, онлайн-запись.')]
-    rows = b.group(None, direction={1200: 'row', 640: 'column'}, gap={1200: 24, 960: 18, 640: 18}, wmode='fixed', width=CW, name='Points')
+    # vlad's mock 2026-12-15: big outlined numbers, arch photos, staggered columns
+    b = Builder(bg=BEIGE, pad=(90, 20, 90, 20), pad_m=(60, 20, 60, 20), gap=40)
+    h = b.group(None, gap=18, wmode='fixed', width=CW, name='Head')
+    ov(b, h, 'Почему мы', align='left')
+    big(b, h, 'Массаж, к которому<br>хочется вернуться', size={1200: 44, 960: 40, 640: 34, 360: 27}, align='left')
+    pts = [('Мастера с образованием', 'Медицинское и спортивное образование, стаж в команде до 22 лет.', s1.TEAM_IMG[1]),
+           ('Массаж под вашу задачу', 'Уточним, что беспокоит, и подберём процедуру и длительность.', s3.SERV_IMG[1]),
+           ('Время только для вас', 'Тихие кабинеты, тёплый свет, отдых и чай после сеанса.', s3.SERV_IMG[5]),
+           ('В центре Томска', 'Ул. Вершинина, 17А. Ежедневно с 10:00 до 21:00, онлайн-запись.', s1.GAL[0])]
+    TW = {1200: 257, 960: 211, 640: 291, 480: 213, 360: 154}
+    TH = {1200: 270, 960: 230, 640: 300, 480: 230, 360: 170}
+    rows = b.group(None, direction={1200: 'row', 640: 'column'}, gap={1200: 24, 960: 18, 640: 30}, wmode='fixed', width=CW,
+                   align='flex-start', name='Points')
     for k in range(2):
         pair = b.group(rows, direction='row', gap={1200: 24, 960: 18, 640: 18, 480: 14, 360: 12}, align='flex-start', name='pair')
         for q in range(2):
             i = k * 2 + q
-            t, d = pts[i]
-            c = b.group(pair, gap=12, width={1200: 257, 960: 211, 640: 291, 480: 213, 360: 154}, wmode='fixed',
-                        padding='26 22 28 22', bg=CARDL, radius=16, name=t)
-            b.groups[-1].update({'heightmode': 'fixed', 'height': '220', 'height-res-960': '240',
-                                 'heightmode-res-640': 'hug', 'height-res-640': '10'})
-            b.text(c, f'{i+1:02d}', {1200: 34, 360: 28}, color=BROWN, weight=300, lh=1, anim=('zoomin', 0.1 * i, 1.1))
-            b.text(c, t, {1200: 19, 360: 16}, color=INK, weight=400, lh=1.25, anim=('fadeinup', 0.1 * i + 0.1))
-            b.text(c, d, {1200: 14, 360: 13}, color=MUT, weight=400, lh=1.55, anim=('fadein', 0.1 * i + 0.2))
+            t, d, img = pts[i]
+            c = b.group(pair, gap=12, width=TW, wmode='fixed', padding='0 0 0 0' if q == 0 else '44 0 0 0', name=t)
+            b.text(c, f'{i+1:02d}', {1200: 44, 360: 32}, color=BROWN, weight=300, lh=1, anim=('fadeinup', 0.1 * i, 1.1))
+            b.image(c, CDN + img, TW, TH, wmode='fill', br='200px 200px 0px 0px', anim=('fadein', 0.1 * i + 0.1, 1.3))
+            b.text(c, t, {1200: 17, 360: 15}, color=INK, weight=500, lh=1.25, anim=('fadeinup', 0.1 * i + 0.15))
+            b.text(c, d, {1200: 14, 360: 12}, color=MUT, weight=400, lh=1.5, anim=('fadein', 0.1 * i + 0.2))
     return b
 
 
