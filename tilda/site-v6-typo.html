@@ -1,0 +1,31 @@
+<!-- MM-TYPO: переносы слов и висячие предлоги (Анна, 2026-12-16). Добавлено в конец стилевого T123. -->
+<style>
+/* переносы по слогам в обычном тексте (нужен lang="ru", его ставит скрипт ниже) */
+#allrecords p,#allrecords li,#allrecords td,#allrecords .t-text,#allrecords .t-descr,#allrecords .tn-atom,
+#allrecords .mmp__d,#allrecords .mrv__t,#allrecords .msg__p{-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word}
+/* заголовки, кнопки, телефоны и подписи — без переносов, строки выравниваются по длине */
+#allrecords h1,#allrecords h2,#allrecords h3,#allrecords .t-title,#allrecords .t-name,#allrecords a,#allrecords button,
+#allrecords [class*="__h"],#allrecords [class*="__over"],#allrecords [class*="__tel"]{-webkit-hyphens:manual;hyphens:manual}
+#allrecords h1,#allrecords h2,#allrecords h3,#allrecords [class*="__h"]{text-wrap:balance}
+#allrecords p,#allrecords .t-descr{text-wrap:pretty}
+</style>
+<script>
+(function(){
+ document.documentElement.lang='ru';
+ /* неразрывный пробел после коротких слов и предлогов, перед тире, между числом и словом */
+ var SHORT=/(^|[\s(«"„])([а-яёА-ЯЁ]{1,2}|без|для|под|над|при|про|что|как|или|из-за|из-под)\s+(?=\S)/g,
+     DASH=/\s+([—–])/g, NUM=/(\d)\s+(?=[а-яёА-ЯЁ%₽])/g, SKIP={SCRIPT:1,STYLE:1,TEXTAREA:1,INPUT:1,NOSCRIPT:1,CODE:1};
+ function fix(root){
+  var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+   var p=n.parentNode; return (!p||SKIP[p.nodeName]||!/\s/.test(n.nodeValue))?2:1;}}),n,list=[];
+  while(n=w.nextNode())list.push(n);
+  list.forEach(function(n){var v=n.nodeValue,o=v;
+   v=v.replace(SHORT,'$1$2 ').replace(SHORT,'$1$2 ').replace(DASH,' $1').replace(NUM,'$1 ');
+   if(v!==o)n.nodeValue=v;});
+ }
+ function run(){var r=document.getElementById('allrecords');if(r)fix(r);}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+ window.addEventListener('load',function(){run();setTimeout(run,1500);});
+})();
+</script>
+<!-- /MM-TYPO -->
