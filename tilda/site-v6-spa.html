@@ -16,14 +16,16 @@ window.MM_SPA = [
   {"t": "Кедровое СПА", "dur": "120 мин", "price": "5 000 ₽", "p": ["Фитобочка", "Скрабирование кедровым скрабом", "Массаж по кедровому маслу (60 мин)", "Отдых, травяной чай и кедровые конфеты"], "img": "https://static.tildacdn.com/tild3433-3939-4436-a131-396264376337/Instagram_post_-_20.png"},
   {"t": "СПА-программа «Антистресс»", "dur": "90 мин", "price": "4 000 ₽", "p": ["Магниевая ванна с гидромассажем", "Релаксирующий массаж тела (60 мин)", "Отдых, ромашковый чай и орехи"], "img": "https://static.tildacdn.com/tild6534-6337-4532-b039-323465343538/Group_151.png"}
 ];
+window.MM_SPA_HIT = [7, 6, 3]; // номера программ с пометкой «хит» (считая с 0)
+window.MM_SPA_AUTO = 6; // автопрокрутка, секунд на программу (0 — выключить)
 window.MM_SPA_BOOK = "https://beauty.dikidi.net/record/376353";
 </script>
 <section class="mms" id="mm-spa">
  <div class="mms__in">
   <div class="mms__head">
    <div>
-    <div class="mms__over mms-rv">СПА-программы</div>
-    <h2 class="mms__h"><span><span>Ритуалы для тела</span></span><span><span>и мыслей</span></span></h2>
+    <div class="mms__over mms-rv">Самое популярное у нас</div>
+    <h2 class="mms__h"><span><span>СПА-программы</span></span><span><span>для тела и мыслей</span></span></h2>
    </div>
    <div class="mms__aside mms-rv">
     <p>Программы от 60 до 120 минут. Каждая заканчивается отдыхом и чаем.</p>
@@ -62,7 +64,7 @@ window.MM_SPA_BOOK = "https://beauty.dikidi.net/record/376353";
 .mms__in{max-width:1100px;margin:0 auto}
 .mms__head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:40px}
 .mms__over{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--tan);margin-bottom:18px}
-.mms__h{margin:0;font-weight:400;font-size:44px;line-height:1.12;letter-spacing:-.01em;color:var(--cr)}
+.mms__h{margin:0;font-weight:400;font-size:52px;line-height:1.08;letter-spacing:-.01em;color:var(--cr)}
 .mms__h>span{display:block;overflow:hidden}
 .mms__h>span>span{display:block;transform:translateY(105%);transition:transform 1.1s var(--e2)}
 .mms__h>span:nth-child(2)>span{transition-delay:.12s}
@@ -77,11 +79,14 @@ window.MM_SPA_BOOK = "https://beauty.dikidi.net/record/376353";
 .mms__nav{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 0 22px;padding:2px 0;-webkit-mask:linear-gradient(90deg,#000 calc(100% - 60px),transparent);mask:linear-gradient(90deg,#000 calc(100% - 60px),transparent)}
 .mms__nav::-webkit-scrollbar{display:none}
 .mms__chip{all:unset;flex:none;cursor:pointer;font-size:14px;line-height:1;padding:12px 18px;border-radius:999px;border:1px solid rgba(239,230,218,.22);color:var(--cr);white-space:nowrap;transition:background .4s,color .4s,border-color .4s}
+.mms__chip{position:relative;overflow:hidden}
+.mms__chip b{font-weight:500;font-size:10px;letter-spacing:.14em;text-transform:uppercase;margin-left:8px;padding:3px 7px;border-radius:999px;background:var(--tan);color:var(--ink);vertical-align:1px}
+.mms__chip .mms__bar{position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--br);transform:scaleX(0);transform-origin:left}
 .mms__chip:hover{border-color:rgba(239,230,218,.6)}
 .mms__chip.is-on{background:var(--bei);color:var(--ink);border-color:var(--bei)}
 .mms__chip:focus-visible{outline:1px solid var(--tan);outline-offset:2px}
 /* сцена: фото + карточка */
-.mms__stage{display:grid;grid-template-columns:1fr 1fr;gap:16px;height:500px;touch-action:pan-y}
+.mms__stage{display:grid;grid-template-columns:1fr 1fr;gap:16px;height:540px;touch-action:pan-y}
 .mms__media{position:relative;border-radius:22px;overflow:hidden;background:#35271f;transform:translateZ(0)}
 .mms__img{position:absolute;inset:0;background:center/cover no-repeat;clip-path:inset(0 0 0 100%);transform:scale(1.12);transition:clip-path 1s var(--e),transform 1.6s var(--e2)}
 .mms__img.is-back{clip-path:inset(0 100% 0 0)}
@@ -115,7 +120,7 @@ window.MM_SPA_BOOK = "https://beauty.dikidi.net/record/376353";
 @media (max-width:760px){
  .mms{padding:70px 20px 60px}
  .mms__head{display:block;margin-bottom:26px}
- .mms__h{font-size:30px}.mms__aside{margin-top:16px}.mms__aside p{font-size:14px}
+ .mms__h{font-size:34px}.mms__aside{margin-top:16px}.mms__aside p{font-size:14px}
  .mms__nav{margin:0 -20px 16px;padding:2px 20px}.mms__chip{font-size:13px;padding:11px 15px}
  .mms__stage{display:block;height:auto}
  .mms__media{aspect-ratio:5/4;border-radius:18px}
@@ -135,8 +140,11 @@ window.MM_SPA_BOOK = "https://beauty.dikidi.net/record/376353";
  var q=function(s){return root.querySelector(s)};
  var nav=q('.mms__nav'),imgs=q('.mms__imgs'),pa=q('.mms__pill--a span'),pb=q('.mms__pill--b span');
  var pad=function(i){return (i<9?'0':'')+(i+1)};
+ var HIT=window.MM_SPA_HIT||[],AUTO=+(window.MM_SPA_AUTO||0),auto=AUTO>0&&!matchMedia('(prefers-reduced-motion:reduce)').matches,vis=false,hov=false,anim;
  var chips=D.map(function(it,i){var c=document.createElement('button');c.className='mms__chip';c.setAttribute('role','tab');c.textContent=it.t;
-  c.onclick=function(){go(i)};nav.appendChild(c);return c});
+  if(HIT.indexOf(i)>=0){var h=document.createElement('b');h.textContent='хит';c.appendChild(h)}
+  var bar=document.createElement('span');bar.className='mms__bar';c.appendChild(bar);
+  c.onclick=function(){stop();go(i)};nav.appendChild(c);return c});
  var pics=D.map(function(it){var d=document.createElement('div');d.className='mms__img';d.style.backgroundImage='url("'+it.img+'")';imgs.appendChild(d);return d});
  q('.mms__btn').href=B;
  function fill(it,i){
@@ -160,13 +168,22 @@ window.MM_SPA_BOOK = "https://beauty.dikidi.net/record/376353";
   cur=i;root.classList.add('is-sw');clearTimeout(tm);
   tm=setTimeout(function(){fill(D[i],i);void root.offsetWidth;root.classList.remove('is-sw')},260);
  }
- root.querySelectorAll('.mms__arr').forEach(function(b){b.onclick=function(){var d=+b.dataset.d;go(cur+d,d)}});
- var st=q('.mms__stage'),x0=null,y0=0;
+ root.querySelectorAll('.mms__arr').forEach(function(b){b.onclick=function(){stop();var d=+b.dataset.d;go(cur+d,d)}});
+ function stop(){auto=false;if(anim)anim.cancel();}
+ function tick(){if(anim)anim.cancel();if(!auto||!vis||hov)return;
+  var bar=chips[cur].querySelector('.mms__bar');
+  anim=bar.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:AUTO*1000,easing:'linear'});
+  anim.onfinish=function(){if(auto){go(cur+1,1);tick()}};}
+ var stg=q('.mms__stage');
+ stg.addEventListener('mouseenter',function(){hov=true;if(anim)anim.pause()});
+ stg.addEventListener('mouseleave',function(){hov=false;if(anim&&anim.playState==='paused')anim.play();else tick()});
+ var st=stg,x0=null,y0=0;
  st.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
  st.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;
-  if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)){var d=dx<0?1:-1;go(cur+d,d)}},{passive:true});
+  if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)){stop();var d=dx<0?1:-1;go(cur+d,d)}},{passive:true});
  go(0);
- if('IntersectionObserver'in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){root.classList.add('is-in');io.disconnect()}})},{threshold:.15});io.observe(root)}
- else root.classList.add('is-in');
+ if('IntersectionObserver'in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)root.classList.add('is-in')})},{threshold:.15});io.observe(root);
+  var io2=new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis)tick();else if(anim)anim.cancel()},{threshold:.5});io2.observe(stg)}
+ else{root.classList.add('is-in');vis=true;tick()}
 })();
 </script>
