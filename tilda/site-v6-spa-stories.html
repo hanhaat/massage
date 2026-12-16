@@ -1,0 +1,148 @@
+<!-- СПА-программы — карточки-сторис (vlad, 2026-12-16, по референсу).
+     ТЕКСТЫ, ЦЕНЫ И ФОТО МЕНЯТЬ ЗДЕСЬ, в массиве MM_SPA: t — название, dur — длительность, price — цена,
+     p — состав программы, img — ссылка на фото (загрузите фото в Тильду → «Скопировать ссылку»).
+     Карточки чередуются: светлая (фото сверху, текст снизу) и фото на всю карточку. -->
+<script>
+window.MM_SPA = [
+  {"t": "СПА-программа для лица", "dur": "60 мин", "price": "3 100 ₽", "p": ["Очищение", "Массаж лица", "Массаж шеи и декольте", "Массаж головы", "Маска для лица", "Крем для лица", "Отдых и чай"], "img": "https://static.tildacdn.com/tild6638-3239-4235-b636-333262383262/444.jpg"},
+  {"t": "Акваспа для волос", "dur": "90 мин", "price": "4 000 ₽", "p": ["Акватерапия", "Массаж головы", "Массаж шейно-воротниковой зоны", "Мытьё волос, скрабирование, маска и спрей", "Парафинотерапия рук", "Сушка волос", "Отдых и чай"], "img": "https://static.tildacdn.com/tild3661-3133-4962-b435-633032643638/Instagram_post_-_902.png"},
+  {"t": "Акваспа для лица и волос", "dur": "120 мин", "price": "5 000 ₽", "p": ["Акватерапия", "Массаж лица", "Массаж головы", "Массаж шейно-воротниковой зоны", "Мытьё волос, скрабирование, маска и спрей", "Маска для лица", "Парафинотерапия рук", "Сушка волос", "Отдых и чай"], "img": "https://static.tildacdn.com/tild3663-3362-4137-b334-343365386234/Instagram_post_-_901.png"},
+  {"t": "Массаж горячими камнями", "dur": "60 / 90 мин", "price": "3 500 / 4 000 ₽", "p": ["Массаж всего тела по маслу с применением горячих камней", "Отдых и чай"], "img": "https://static.tildacdn.com/tild6132-6139-4132-b133-376332366636/88544.jpg"},
+  {"t": "СПА для любимой женщины", "dur": "120 мин", "price": "4 500 ₽", "p": ["Релаксирующий массаж тела с горячей свечой (60 мин)", "Массаж лица", "Маска для лица", "Крем для лица", "Массаж головы", "Отдых и чай"], "img": "https://static.tildacdn.com/tild3461-6535-4439-a330-373562666436/IMG_1393_1.png"},
+  {"t": "СПА-программа для мужчин", "dur": "120 мин", "price": "4 500 ₽", "p": ["Инфракрасная сауна", "Массаж всего тела с глубокой проработкой мышц (90 мин)", "Массаж горячими камнями", "Отдых и чай"], "img": "https://static.tildacdn.com/tild6536-3438-4661-b163-353137376639/96432.jpg"},
+  {"t": "Манговое СПА", "dur": "120 мин", "price": "5 000 ₽", "p": ["Манговая ванна", "Скрабирование манговым скрабом", "Массаж по манговому крему-обёртыванию (60 мин)", "Манговое обёртывание", "Отдых с чаем и манговым угощением"], "img": "https://static.tildacdn.com/tila3435-6438-4162-a531-396665316262/30.png"},
+  {"t": "Шоколадное СПА", "dur": "120 мин", "price": "5 000 ₽", "p": ["Фитобочка", "Скрабирование шоколадным скрабом", "Массаж с растопленным шоколадом (60 мин)", "Отдых и чай"], "img": "https://static.tildacdn.com/tild3936-3935-4434-b038-613339353264/IMG_1401_1.png"},
+  {"t": "Кокосовое СПА", "dur": "120 мин", "price": "5 000 ₽", "p": ["Кокосовая ванна с гидромассажем", "Скрабирование кокосовым скрабом", "Массаж по кокосовому маслу (60 мин)", "Отдых, кокосовый чай и батончик «Баунти»"], "img": "https://static.tildacdn.com/tild3065-6639-4161-b463-653931353839/Instagram_post_-_19.png"},
+  {"t": "Кедровое СПА", "dur": "120 мин", "price": "5 000 ₽", "p": ["Фитобочка", "Скрабирование кедровым скрабом", "Массаж по кедровому маслу (60 мин)", "Отдых, травяной чай и кедровые конфеты"], "img": "https://static.tildacdn.com/tild3433-3939-4436-a131-396264376337/Instagram_post_-_20.png"},
+  {"t": "СПА-программа «Антистресс»", "dur": "90 мин", "price": "4 000 ₽", "p": ["Магниевая ванна с гидромассажем", "Релаксирующий массаж тела (60 мин)", "Отдых, ромашковый чай и орехи"], "img": "https://static.tildacdn.com/tild6534-6337-4532-b039-323465343538/Group_151.png"}
+];
+window.MM_SPA_HIT = [7, 6, 3]; // номера программ с пометкой «хит» (считая с 0)
+window.MM_SPA_AUTO = 3; // автопрокрутка, секунд на карточку (0 — выключить) // автопрокрутка, секунд на программу (0 — выключить)
+window.MM_SPA_BOOK = "https://beauty.dikidi.net/record/376353";
+</script>
+<section class="mst" id="mm-spa">
+ <div class="mst__in">
+  <div class="mst__head">
+   <div>
+    <div class="mst__over mst-rv">Самое популярное у нас</div>
+    <h2 class="mst__h"><span><span>СПА-программы</span></span><span><span>для тела и мыслей</span></span></h2>
+   </div>
+   <div class="mst__aside mst-rv">
+    <p>Программы от 60 до 120 минут. Каждая заканчивается отдыхом и чаем.</p>
+    <div class="mst__ctl"><button class="mst__arr" data-d="-1" aria-label="Назад">←</button><span class="mst__cnt"></span><button class="mst__arr" data-d="1" aria-label="Вперёд">→</button></div>
+   </div>
+  </div>
+ </div>
+ <div class="mst__track mst-rv2" tabindex="0" aria-label="СПА-программы"></div>
+ <div class="mst__in"><a href="#cert" class="mst__link mst-rv">Подарить СПА сертификатом →</a></div>
+</section>
+<style>
+.mst{--bg:#2a1e18;--cr:#efe6da;--bei:#efebe4;--card:#f9f7f3;--tan:#c9a27e;--mut:#bfb2a4;--ink:#241913;--br:#6e3b28;--mu2:#5c5047;--e2:cubic-bezier(.22,1,.36,1);
+ background:var(--bg);color:var(--cr);font-family:"MM Gilroy","Gilroy",Arial,sans-serif;padding:110px 0 90px;overflow:hidden}
+.mst *{box-sizing:border-box}
+.mst__in{max-width:1100px;margin:0 auto;padding:0 20px}
+.mst__head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:44px}
+.mst__over{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--tan);margin-bottom:18px}
+.mst__h{margin:0;font-weight:400;font-size:52px;line-height:1.08;letter-spacing:-.01em;color:var(--cr)}
+.mst__h>span{display:block;overflow:hidden}
+.mst__h>span>span{display:block;transform:translateY(105%);transition:transform 1.1s var(--e2)}
+.mst__h>span:nth-child(2)>span{transition-delay:.12s}
+.mst.is-in .mst__h>span>span{transform:none}
+.mst__aside{max-width:320px}
+.mst__aside p{margin:0 0 20px;font-size:15px;line-height:1.55;color:var(--mut)}
+.mst__ctl{display:flex;align-items:center;gap:14px}
+.mst__cnt{font-size:12px;letter-spacing:.2em;color:var(--tan);font-variant-numeric:tabular-nums;min-width:64px;text-align:center}
+.mst__arr{all:unset;cursor:pointer;width:48px;height:48px;border-radius:50%;border:1px solid rgba(239,230,218,.3);display:grid;place-items:center;font-size:18px;color:var(--cr);transition:background .35s,color .35s}
+@media (hover:hover){.mst__arr:hover{background:var(--cr);color:var(--ink)}}
+.mst__arr:focus-visible{outline:1px solid var(--tan);outline-offset:2px}
+.mst__link{display:inline-block;margin-top:34px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--tan)!important;text-decoration:none!important;border-bottom:1px solid rgba(201,162,126,.6);padding-bottom:3px}
+.mst-rv,.mst-rv2{opacity:0;transform:translateY(22px);transition:opacity 1s var(--e2) .2s,transform 1s var(--e2) .2s}
+.mst-rv2{transform:translateX(60px);transition-delay:.35s;transition-duration:1.3s}
+.mst.is-in .mst-rv,.mst.is-in .mst-rv2{opacity:1;transform:none}
+/* лента карточек */
+.mst__track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px max(20px,calc((100vw - 1100px) / 2 + 20px)) 18px;scroll-padding:0 max(20px,calc((100vw - 1100px) / 2 + 20px));outline:none}
+.mst__track::-webkit-scrollbar{display:none}
+.mst__card{flex:none;width:320px;height:568px;border-radius:6px;overflow:hidden;position:relative;scroll-snap-align:start;display:flex;flex-direction:column;box-shadow:0 18px 40px rgba(0,0,0,.28);transition:transform .6s var(--e2)}
+@media (hover:hover){.mst__card:hover{transform:translateY(-6px)}}
+.mst__logo{font-size:10px;letter-spacing:.32em;text-transform:uppercase;text-align:center;padding:22px 20px 0}
+.mst__foot{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.04em;padding:0 26px 22px;margin-top:auto}
+.mst__t{margin:0;font-weight:400;font-size:21px;line-height:1.22;letter-spacing:.04em;text-transform:uppercase}
+.mst__d{margin:12px 0 0;font-size:13px;line-height:1.6}
+.mst__price{font-size:20px;white-space:nowrap}
+.mst__go{display:inline-flex;align-items:center;justify-content:center;height:30px;padding:0 16px;border-radius:999px;border:1px solid currentColor;font-size:18px;line-height:1;color:inherit!important;text-decoration:none!important;transition:background .3s,color .3s}
+.mst__row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px}
+/* тип A: светлая карточка, фото сверху */
+.mst__card--a{background:var(--card);color:var(--ink)}
+.mst__card--a .mst__logo{color:var(--br)}
+.mst__card--a .mst__ph{height:236px;margin-top:18px;background:center/cover no-repeat}
+.mst__card--a .mst__body{padding:26px 26px 0}
+.mst__card--a .mst__d{color:var(--mu2)}
+.mst__card--a .mst__foot{color:var(--mu2)}
+@media (hover:hover){.mst__card--a .mst__go:hover{background:var(--ink);color:var(--card)!important}}
+/* тип B: фото на всю карточку */
+.mst__card--b{color:var(--cr);background:#35271f}
+.mst__card--b .mst__ph{position:absolute;inset:0;background:center/cover no-repeat;transform:scale(1.04);transition:transform 1.6s var(--e2)}
+.mst__card--b::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(29,20,16,.55) 0%,rgba(29,20,16,.15) 30%,rgba(29,20,16,.25) 55%,rgba(29,20,16,.85) 100%)}
+.mst__card--b>*:not(.mst__ph){position:relative;z-index:2}
+.mst__card--b .mst__body{margin-top:auto;padding:0 26px}
+.mst__card--b .mst__body .mst__t{display:flex;gap:12px}
+.mst__card--b .mst__body .mst__t::before{content:"";flex:none;width:16px;height:1px;background:currentColor;margin-top:.62em}
+.mst__card--b .mst__d{color:rgba(239,230,218,.85)}
+.mst__card--b .mst__foot{color:rgba(239,230,218,.75);margin-top:22px}
+@media (hover:hover){.mst__card--b:hover .mst__ph{transform:scale(1.09)}.mst__card--b .mst__go:hover{background:var(--cr);color:var(--ink)!important}}
+/* финальная карточка-приглашение */
+.mst__card--c{background:var(--card);color:var(--ink);justify-content:center}
+.mst__card--c .mst__note{margin:0 26px;padding:26px 24px;background:#fff;box-shadow:0 10px 30px rgba(36,25,19,.08)}
+.mst__card--c .mst__note p{margin:0;font-size:15px;line-height:1.55}
+.mst__card--c .mst__note b{font-style:italic;font-weight:500}
+.mst__card--c .mst__sign{margin-top:16px;text-align:right;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--br)}
+.mst__card--c .mst__btn{align-self:center;margin-top:30px;display:inline-flex;align-items:center;height:48px;padding:0 28px;border-radius:999px;background:var(--bg);color:var(--bei)!important;text-decoration:none!important;font-size:12px;font-weight:500;letter-spacing:.18em;text-transform:uppercase}
+.mst__card--c .mst__foot{position:absolute;left:0;right:0;bottom:0;color:var(--mu2)}
+@media (max-width:760px){
+ .mst{padding:70px 0 60px}
+ .mst__head{display:block;margin-bottom:28px}
+ .mst__h{font-size:34px}.mst__aside{margin-top:16px}.mst__aside p{font-size:14px;margin-bottom:16px}
+ .mst__track{gap:12px}
+ .mst__card{width:78vw;max-width:320px;height:calc(min(78vw,320px) * 1.72)}
+ .mst__card--a .mst__ph{height:42%}
+ .mst__t{font-size:18px}.mst__d{font-size:12.5px}
+}
+@media (prefers-reduced-motion:reduce){.mst *{transition:none!important}}
+</style>
+<script>
+(function(){
+ var root=document.getElementById('mm-spa');if(!root||root.dataset.ok)return;root.dataset.ok=1;
+ var D=window.MM_SPA||[],B=window.MM_SPA_BOOK||'#',AUTO=+(window.MM_SPA_AUTO||0),HIT=window.MM_SPA_HIT||[];
+ var tr=root.querySelector('.mst__track'),cnt=root.querySelector('.mst__cnt');
+ var esc=function(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML};
+ var foot='<div class="mst__foot"><span>массажная мастерская</span><span>спа</span></div>';
+ D.forEach(function(it,i){
+  var c=document.createElement('article'),b=i%2===1;c.className='mst__card mst__card--'+(b?'b':'a');
+  var comp=esc(it.p.join(' · ')),hit=HIT.indexOf(i)>=0?' · хит':'';
+  var row='<div class="mst__row"><span class="mst__price">'+esc(it.price)+'</span><a class="mst__go" href="'+B+'" target="_blank" aria-label="Записаться: '+esc(it.t)+'">⟶</a></div>';
+  c.innerHTML=b
+   ?'<div class="mst__ph" style="background-image:url(&quot;'+it.img+'&quot;)"></div><div class="mst__logo">'+esc(it.dur)+hit+'</div><div class="mst__body"><h3 class="mst__t">'+esc(it.t)+'</h3><p class="mst__d">'+comp+'</p>'+row+'</div>'+foot
+   :'<div class="mst__logo">'+esc(it.dur)+hit+'</div><div class="mst__ph" style="background-image:url(&quot;'+it.img+'&quot;)"></div><div class="mst__body"><h3 class="mst__t">'+esc(it.t)+'</h3><p class="mst__d">'+comp+'</p>'+row+'</div>'+foot;
+  tr.appendChild(c);
+ });
+ var last=document.createElement('article');last.className='mst__card mst__card--c';
+ last.innerHTML='<div class="mst__note"><p>Приглашаем вас записаться на <b>СПА-программу</b> и провести время в атмосфере покоя и уюта.</p><div class="mst__sign">Массажная мастерская</div></div><a class="mst__btn" href="'+B+'" target="_blank">Записаться</a>'+foot;
+ tr.appendChild(last);
+ var cards=[].slice.call(tr.children),n=cards.length;
+ function idx(){var x=tr.scrollLeft,best=0,bd=1e9;cards.forEach(function(c,i){var d=Math.abs(c.offsetLeft-cards[0].offsetLeft-x);if(d<bd){bd=d;best=i}});return best}
+ function upd(){var i=idx();cnt.textContent=(i<9?'0':'')+(i+1)+' / '+n}
+ function go(i){i=(i+n)%n;tr.scrollTo({left:cards[i].offsetLeft-cards[0].offsetLeft,behavior:'smooth'})}
+ var auto=AUTO>0&&!matchMedia('(prefers-reduced-motion:reduce)').matches,vis=false,hov=false,tm;
+ function stop(){auto=false;clearInterval(tm)}
+ function run(){clearInterval(tm);if(!auto||!vis||hov)return;tm=setInterval(function(){var i=idx();var end=tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-4;go(end?0:i+1)},AUTO*1000)}
+ root.querySelectorAll('.mst__arr').forEach(function(b){b.onclick=function(){stop();go(idx()+ +b.dataset.d)}});
+ ['pointerdown','wheel','touchstart','keydown'].forEach(function(e){tr.addEventListener(e,stop,{passive:true})});
+ tr.addEventListener('mouseenter',function(){hov=true;clearInterval(tm)});tr.addEventListener('mouseleave',function(){hov=false;run()});
+ var t2;tr.addEventListener('scroll',function(){clearTimeout(t2);t2=setTimeout(upd,80)},{passive:true});
+ tr.addEventListener('keydown',function(e){if(e.key==='ArrowRight')go(idx()+1);if(e.key==='ArrowLeft')go(idx()-1)});
+ upd();
+ if('IntersectionObserver'in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)root.classList.add('is-in')})},{threshold:.15}).observe(root);
+  new IntersectionObserver(function(es){vis=es[0].isIntersecting;vis?run():clearInterval(tm)},{threshold:.5}).observe(tr)}
+ else{root.classList.add('is-in');vis=true;run()}
+})();
+</script>
