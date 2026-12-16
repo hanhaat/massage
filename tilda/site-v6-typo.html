@@ -1,7 +1,7 @@
 <!-- MM-TYPO: переносы слов и висячие предлоги (Анна, 2026-12-16). Добавлено в конец стилевого T123. -->
 <style>
 /* переносы по слогам в обычном тексте (нужен lang="ru", его ставит скрипт ниже) */
-#allrecords p,#allrecords li,#allrecords td,#allrecords .t-text,#allrecords .t-descr,#allrecords .tn-atom,
+#allrecords p,#allrecords li,#allrecords td,#allrecords .t-text,#allrecords .t-descr,
 #allrecords .mmp__d,#allrecords .mrv__t,#allrecords .msg__p{-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word}
 /* заголовки, кнопки, телефоны и подписи — без переносов, строки выравниваются по длине */
 #allrecords h1,#allrecords h2,#allrecords h3,#allrecords .t-title,#allrecords .t-name,#allrecords a,#allrecords button,
@@ -23,7 +23,12 @@
    v=v.replace(SHORT,'$1$2 ').replace(SHORT,'$1$2 ').replace(DASH,' $1').replace(NUM,'$1 ');
    if(v!==o)n.nodeValue=v;});
  }
- function run(){var r=document.getElementById('allrecords');if(r)fix(r);}
+ function zero(){ /* в Zero-блоках переносим только мелкий текст (< 20px), заголовки не трогаем */
+  document.querySelectorAll('#allrecords .tn-atom').forEach(function(e){
+   var fs=parseFloat(getComputedStyle(e).fontSize)||0; var h=fs<20?'auto':'manual';
+   e.style.webkitHyphens=h;e.style.hyphens=h;});}
+ function run(){var r=document.getElementById('allrecords');if(r){fix(r);zero();}}
+ window.addEventListener('resize',function(){clearTimeout(run.t);run.t=setTimeout(zero,300);});
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
  window.addEventListener('load',function(){run();setTimeout(run,1500);});
 })();
