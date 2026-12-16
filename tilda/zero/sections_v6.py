@@ -9,7 +9,7 @@ DIKIDI, CDN = s1.DIKIDI, s1.CDN
 OUT = os.path.dirname(os.path.abspath(__file__)) + '/json'
 # palette from Anna's earthy reference (cream / rust-brown)
 # 2026-12-13 Anna: cooler (less pink) beige, more contrast
-BEIGE, BEIGE2, CARDL = '#efebe4', '#e5dfd5', '#f9f7f3'
+BEIGE, BEIGE2, CARDL = '#ece0cf', '#e2d5c1', '#f9f7f3'   # vlad 2026-12-16: light blocks = hands-block sand
 INK, BROWN, MUT = '#241913', '#6e3b28', '#5c5047'
 # 2026-12-13 Anna: alternate dark / light sections (softer jump from the dark hero)
 DARK, CREAM_T, TAN, MUT_D = '#2a1e18', '#efe6da', '#c9a27e', '#bfb2a4'
