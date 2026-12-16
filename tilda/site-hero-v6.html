@@ -97,10 +97,11 @@
 .mm-c .mm-btn:hover{border-bottom-color:var(--cream)}
 /* mobile: full 16:9 frame centred, text in the space below */
 @media (max-width:767px){
+  /* vlad 2026-12-16: video ~50px under the header instead of centred, text right under it */
   .mm-pin{--vh:max(56.25vw,34svh)}
-  .mm-logo{top:46%}
-  .mm-stage{top:calc(46% - var(--vh) / 2);bottom:auto;height:var(--vh);-webkit-mask-image:linear-gradient(to bottom,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 6%,#000 94%,transparent)}
-  .mm-bottom{top:calc(46% + var(--vh) / 2);bottom:44px;justify-content:center;gap:16px;overflow:hidden}
+  .mm-logo{top:calc(120px + max(56.25vw,34svh) / 2)}
+  .mm-stage{top:120px;bottom:auto;height:var(--vh);-webkit-mask-image:linear-gradient(to bottom,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 6%,#000 94%,transparent)}
+  .mm-bottom{top:calc(120px + var(--vh) + 30px);bottom:auto;justify-content:flex-start;gap:16px;overflow:hidden}
   .mm-hint{bottom:20px}
   .mm-shade{display:none}
   .mm-a .mm-slogan{font-size:10px;letter-spacing:.16em;max-width:300px}
