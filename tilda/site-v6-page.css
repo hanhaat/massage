@@ -13,6 +13,8 @@
 #allrecords #rec6809226401 .t397__tab{border-color:rgba(36,25,19,.14)!important}
 #allrecords #rec6809226401 .t397__tab_active{border-bottom-color:#6e3b28!important}
 #allrecords :is(#rec6809226601,#rec6809226801,#rec6809227001,#rec6809227101) td{color:#241913!important;font-size:16px!important;padding-top:12px!important;padding-bottom:12px!important}
+/* vlad 2026-12-16: названия массажа (первая колонка) жирнее */
+#allrecords :is(#rec6809226601,#rec6809226801,#rec6809227001,#rec6809227101) td:first-child{font-weight:500!important}
 #allrecords :is(#rec6809226601,#rec6809226801,#rec6809227001,#rec6809227101) :is(table,tr,td,th,.t431__table,.t431__oddrow,.t431__evenrow){border-color:rgba(36,25,19,.14)!important}
 #allrecords :is(#rec6809226601,#rec6809226801,#rec6809227001,#rec6809227101) s{color:rgba(36,25,19,.4)!important}
 

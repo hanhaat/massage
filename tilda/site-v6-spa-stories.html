@@ -64,7 +64,9 @@ window.MM_SPA_BOOK = "https://beauty.dikidi.net/record/376353";
 .mst__track::-webkit-scrollbar{display:none}
 .mst__card{flex:none;width:320px;height:568px;border-radius:6px;overflow:hidden;position:relative;scroll-snap-align:start;display:flex;flex-direction:column;box-shadow:0 18px 40px rgba(0,0,0,.28);transition:transform .6s var(--e2)}
 @media (hover:hover){.mst__card:hover{transform:translateY(-6px)}}
-.mst__logo{font-size:10px;letter-spacing:.32em;text-transform:uppercase;text-align:center;padding:22px 20px 0}
+.mst__logo{display:block;width:96px;height:auto;margin:22px auto 0}
+.mst__card--a .mst__logo{filter:brightness(.28) sepia(.6)}
+.mst__dur{font-size:10px;letter-spacing:.28em;text-transform:uppercase;margin-bottom:10px;opacity:.75}
 .mst__foot{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.04em;padding:0 26px 22px;margin-top:auto}
 .mst__t{margin:0;font-weight:400;font-size:21px;line-height:1.22;letter-spacing:.04em;text-transform:uppercase}
 .mst__d{margin:12px 0 0;font-size:13px;line-height:1.6}
@@ -73,9 +75,8 @@ window.MM_SPA_BOOK = "https://beauty.dikidi.net/record/376353";
 .mst__row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px}
 /* тип A: светлая карточка, фото сверху */
 .mst__card--a{background:var(--card);color:var(--ink)}
-.mst__card--a .mst__logo{color:var(--br)}
-.mst__card--a .mst__ph{height:236px;margin-top:18px;background:center/cover no-repeat}
-.mst__card--a .mst__body{padding:26px 26px 0}
+.mst__card--a .mst__ph{height:220px;margin-top:16px;background:center/cover no-repeat}
+.mst__card--a .mst__body{padding:22px 26px 0}
 .mst__card--a .mst__d{color:var(--mu2)}
 .mst__card--a .mst__foot{color:var(--mu2)}
 @media (hover:hover){.mst__card--a .mst__go:hover{background:var(--ink);color:var(--card)!important}}
@@ -115,14 +116,15 @@ window.MM_SPA_BOOK = "https://beauty.dikidi.net/record/376353";
  var D=window.MM_SPA||[],B=window.MM_SPA_BOOK||'#',AUTO=+(window.MM_SPA_AUTO||0),HIT=window.MM_SPA_HIT||[];
  var tr=root.querySelector('.mst__track'),cnt=root.querySelector('.mst__cnt');
  var esc=function(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML};
+ var LOGO='https://hanhaat.github.io/massage/tilda/media/logo.png',lg='<img class="mst__logo" src="'+LOGO+'" alt="Массажная мастерская" loading="lazy">';
  var foot='<div class="mst__foot"><span>массажная мастерская</span><span>спа</span></div>';
  D.forEach(function(it,i){
   var c=document.createElement('article'),b=i%2===1;c.className='mst__card mst__card--'+(b?'b':'a');
   var comp=esc(it.p.join(' · ')),hit=HIT.indexOf(i)>=0?' · хит':'';
   var row='<div class="mst__row"><span class="mst__price">'+esc(it.price)+'</span><a class="mst__go" href="'+B+'" target="_blank" aria-label="Записаться: '+esc(it.t)+'">⟶</a></div>';
   c.innerHTML=b
-   ?'<div class="mst__ph" style="background-image:url(&quot;'+it.img+'&quot;)"></div><div class="mst__logo">'+esc(it.dur)+hit+'</div><div class="mst__body"><h3 class="mst__t">'+esc(it.t)+'</h3><p class="mst__d">'+comp+'</p>'+row+'</div>'+foot
-   :'<div class="mst__logo">'+esc(it.dur)+hit+'</div><div class="mst__ph" style="background-image:url(&quot;'+it.img+'&quot;)"></div><div class="mst__body"><h3 class="mst__t">'+esc(it.t)+'</h3><p class="mst__d">'+comp+'</p>'+row+'</div>'+foot;
+   ?'<div class="mst__ph" style="background-image:url(&quot;'+it.img+'&quot;)"></div>'+lg+'<div class="mst__body"><div class="mst__dur">'+esc(it.dur)+hit+'</div><h3 class="mst__t">'+esc(it.t)+'</h3><p class="mst__d">'+comp+'</p>'+row+'</div>'+foot
+   :lg+'<div class="mst__ph" style="background-image:url(&quot;'+it.img+'&quot;)"></div><div class="mst__body"><div class="mst__dur">'+esc(it.dur)+hit+'</div><h3 class="mst__t">'+esc(it.t)+'</h3><p class="mst__d">'+comp+'</p>'+row+'</div>'+foot;
   tr.appendChild(c);
  });
  var last=document.createElement('article');last.className='mst__card mst__card--c';
