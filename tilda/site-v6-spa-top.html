@@ -1,0 +1,196 @@
+<!-- СПА-программы — слайдер «фото + карточка» (vlad/Анна, 2026-12-16).
+     ТЕКСТЫ, ЦЕНЫ И ФОТО МЕНЯТЬ ЗДЕСЬ, в массиве MM_SPA: t — название, dur — длительность, price — цена,
+     p — состав программы (первые два пункта показываются на фото), img — ссылка на фото
+     (загрузите фото в Тильду → «Скопировать ссылку»). -->
+<script>
+window.MM_SPA = [
+  {"t": "СПА-программа для лица", "dur": "60 мин", "price": "3 100 ₽", "p": ["Очищение", "Массаж лица", "Массаж шеи и декольте", "Массаж головы", "Маска для лица", "Крем для лица", "Отдых и чай"], "img": "https://static.tildacdn.com/tild6638-3239-4235-b636-333262383262/444.jpg"},
+  {"t": "Акваспа для волос", "dur": "90 мин", "price": "4 000 ₽", "p": ["Акватерапия", "Массаж головы", "Массаж шейно-воротниковой зоны", "Мытьё волос, скрабирование, маска и спрей", "Парафинотерапия рук", "Сушка волос", "Отдых и чай"], "img": "https://static.tildacdn.com/tild3661-3133-4962-b435-633032643638/Instagram_post_-_902.png"},
+  {"t": "Акваспа для лица и волос", "dur": "120 мин", "price": "5 000 ₽", "p": ["Акватерапия", "Массаж лица", "Массаж головы", "Массаж шейно-воротниковой зоны", "Мытьё волос, скрабирование, маска и спрей", "Маска для лица", "Парафинотерапия рук", "Сушка волос", "Отдых и чай"], "img": "https://static.tildacdn.com/tild3663-3362-4137-b334-343365386234/Instagram_post_-_901.png"},
+  {"t": "Массаж горячими камнями", "dur": "60 / 90 мин", "price": "3 500 / 4 000 ₽", "p": ["Массаж всего тела по маслу с применением горячих камней", "Отдых и чай"], "img": "https://static.tildacdn.com/tild6132-6139-4132-b133-376332366636/88544.jpg"},
+  {"t": "СПА для любимой женщины", "dur": "120 мин", "price": "4 500 ₽", "p": ["Релаксирующий массаж тела с горячей свечой (60 мин)", "Массаж лица", "Маска для лица", "Крем для лица", "Массаж головы", "Отдых и чай"], "img": "https://static.tildacdn.com/tild3461-6535-4439-a330-373562666436/IMG_1393_1.png"},
+  {"t": "СПА-программа для мужчин", "dur": "120 мин", "price": "4 500 ₽", "p": ["Инфракрасная сауна", "Массаж всего тела с глубокой проработкой мышц (90 мин)", "Массаж горячими камнями", "Отдых и чай"], "img": "https://static.tildacdn.com/tild6536-3438-4661-b163-353137376639/96432.jpg"},
+  {"t": "Манговое СПА", "dur": "120 мин", "price": "5 000 ₽", "p": ["Манговая ванна", "Скрабирование манговым скрабом", "Массаж по манговому крему-обёртыванию (60 мин)", "Манговое обёртывание", "Отдых с чаем и манговым угощением"], "img": "https://static.tildacdn.com/tila3435-6438-4162-a531-396665316262/30.png"},
+  {"t": "Шоколадное СПА", "dur": "120 мин", "price": "5 000 ₽", "p": ["Фитобочка", "Скрабирование шоколадным скрабом", "Массаж с растопленным шоколадом (60 мин)", "Отдых и чай"], "img": "https://static.tildacdn.com/tild3936-3935-4434-b038-613339353264/IMG_1401_1.png"},
+  {"t": "Кокосовое СПА", "dur": "120 мин", "price": "5 000 ₽", "p": ["Кокосовая ванна с гидромассажем", "Скрабирование кокосовым скрабом", "Массаж по кокосовому маслу (60 мин)", "Отдых, кокосовый чай и батончик «Баунти»"], "img": "https://static.tildacdn.com/tild3065-6639-4161-b463-653931353839/Instagram_post_-_19.png"},
+  {"t": "Кедровое СПА", "dur": "120 мин", "price": "5 000 ₽", "p": ["Фитобочка", "Скрабирование кедровым скрабом", "Массаж по кедровому маслу (60 мин)", "Отдых, травяной чай и кедровые конфеты"], "img": "https://static.tildacdn.com/tild3433-3939-4436-a131-396264376337/Instagram_post_-_20.png"},
+  {"t": "СПА-программа «Антистресс»", "dur": "90 мин", "price": "4 000 ₽", "p": ["Магниевая ванна с гидромассажем", "Релаксирующий массаж тела (60 мин)", "Отдых, ромашковый чай и орехи"], "img": "https://static.tildacdn.com/tild6534-6337-4532-b039-323465343538/Group_151.png"}
+];
+window.MM_SPA_TOP = [7, 6, 3]; // номера популярных программ из списка выше (считая с 0) — показываются крупно подряд
+window.MM_SPA_BOOK = "https://beauty.dikidi.net/record/376353";
+</script>
+<section class="mms" id="mm-spa">
+ <div class="mms__in">
+  <div class="mms__head">
+   <div>
+    <div class="mms__over mms-rv">СПА-программы</div>
+    <h2 class="mms__h"><span><span>Ритуалы для тела</span></span><span><span>и мыслей</span></span></h2>
+   </div>
+   <div class="mms__aside mms-rv">
+    <p>Программы от 60 до 120 минут. Каждая заканчивается отдыхом и чаем.</p>
+    <a href="#cert" class="mms__link">Подарить СПА сертификатом →</a>
+   </div>
+  </div>
+  <div class="mms__top"></div>
+  <div class="mms__more mms-rv">Ещё программы</div>
+  <div class="mms__nav mms-rv" role="tablist" aria-label="СПА-программы"></div>
+  <div class="mms__stage mms-rv2">
+   <div class="mms__media">
+    <div class="mms__imgs"></div>
+    <div class="mms__pill mms__pill--a"><i></i><span></span></div>
+    <div class="mms__pill mms__pill--b"><i></i><span></span></div>
+   </div>
+   <div class="mms__card">
+    <div class="mms__meta"><span class="mms__cnt"></span><span class="mms__dur"></span></div>
+    <div class="mms__swap">
+     <h3 class="mms__t"></h3>
+     <p class="mms__p"></p>
+    </div>
+    <div class="mms__foot">
+     <div class="mms__price"></div>
+     <div class="mms__act">
+      <a class="mms__btn" target="_blank" href="#">Записаться</a>
+      <button class="mms__arr" data-d="-1" aria-label="Предыдущая программа">←</button>
+      <button class="mms__arr" data-d="1" aria-label="Следующая программа">→</button>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<style>
+.mms{--bg:#2a1e18;--cr:#efe6da;--bei:#efebe4;--tan:#c9a27e;--mut:#bfb2a4;--ink:#241913;--br:#6e3b28;--mu2:#5c5047;--e:cubic-bezier(.77,0,.18,1);--e2:cubic-bezier(.22,1,.36,1);
+ background:var(--bg);color:var(--cr);font-family:"MM Gilroy","Gilroy",Arial,sans-serif;padding:110px 20px 100px;overflow:hidden}
+.mms *{box-sizing:border-box}
+.mms__in{max-width:1100px;margin:0 auto}
+.mms__head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:40px}
+.mms__over{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--tan);margin-bottom:18px}
+.mms__h{margin:0;font-weight:400;font-size:44px;line-height:1.12;letter-spacing:-.01em;color:var(--cr)}
+.mms__h>span{display:block;overflow:hidden}
+.mms__h>span>span{display:block;transform:translateY(105%);transition:transform 1.1s var(--e2)}
+.mms__h>span:nth-child(2)>span{transition-delay:.12s}
+.mms.is-in .mms__h>span>span{transform:none}
+.mms__aside{max-width:320px}
+.mms__aside p{margin:0 0 16px;font-size:15px;line-height:1.55;color:var(--mut)}
+.mms__link{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--tan)!important;text-decoration:none!important;border-bottom:1px solid rgba(201,162,126,.6);padding-bottom:3px}
+.mms-rv,.mms-rv2{opacity:0;transform:translateY(22px);transition:opacity 1s var(--e2) .2s,transform 1s var(--e2) .2s}
+.mms-rv2{transition-delay:.35s}
+.mms.is-in .mms-rv,.mms.is-in .mms-rv2{opacity:1;transform:none}
+/* список программ */
+.mms__nav{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 0 22px;padding:2px 0;-webkit-mask:linear-gradient(90deg,#000 calc(100% - 60px),transparent);mask:linear-gradient(90deg,#000 calc(100% - 60px),transparent)}
+.mms__nav::-webkit-scrollbar{display:none}
+.mms__chip{all:unset;flex:none;cursor:pointer;font-size:14px;line-height:1;padding:12px 18px;border-radius:999px;border:1px solid rgba(239,230,218,.22);color:var(--cr);white-space:nowrap;transition:background .4s,color .4s,border-color .4s}
+.mms__chip:hover{border-color:rgba(239,230,218,.6)}
+.mms__chip.is-on{background:var(--bei);color:var(--ink);border-color:var(--bei)}
+.mms__chip:focus-visible{outline:1px solid var(--tan);outline-offset:2px}
+/* сцена: фото + карточка */
+.mms__stage{display:grid;grid-template-columns:1fr 1fr;gap:16px;height:500px;touch-action:pan-y}
+.mms__media{position:relative;border-radius:22px;overflow:hidden;background:#35271f;transform:translateZ(0)}
+.mms__img{position:absolute;inset:0;background:center/cover no-repeat;clip-path:inset(0 0 0 100%);transform:scale(1.12);transition:clip-path 1s var(--e),transform 1.6s var(--e2)}
+.mms__img.is-back{clip-path:inset(0 100% 0 0)}
+.mms__img.is-on{clip-path:inset(0 0 0 0);transform:scale(1);z-index:2}
+.mms__img.is-out{clip-path:inset(0 0 0 0);z-index:1;transform:scale(1.05);transition:transform 1s var(--e)}
+.mms__pill{position:absolute;z-index:5;display:flex;align-items:center;gap:12px;max-width:72%;padding:11px 22px 11px 12px;border-radius:999px;
+ background:rgba(239,235,228,.55);border:1px solid rgba(255,255,255,.4);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);
+ color:var(--ink);font-size:13px;line-height:1.3;box-shadow:0 10px 30px rgba(36,25,19,.12);transition:opacity .5s,transform .8s var(--e2)}
+.mms__pill i{flex:none;width:22px;height:22px;border-radius:50%;border:1px solid rgba(36,25,19,.35);position:relative}
+.mms__pill i::after{content:"";position:absolute;inset:7px;border-radius:50%;background:var(--br)}
+.mms__pill--a{top:13%;right:6%;transition-delay:.35s}
+.mms__pill--b{bottom:10%;left:5%;transition-delay:.5s}
+.mms.is-sw .mms__stage .mms__pill{opacity:0;transform:translateY(10px);transition:opacity .25s,transform 0s .25s}
+.mms__card{background:var(--bei);color:var(--ink);border-radius:22px;padding:44px 46px 40px;display:flex;flex-direction:column}
+.mms__meta{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--br);font-variant-numeric:tabular-nums}
+.mms__swap{flex:1;padding-top:30px}
+.mms__t{margin:0;font-weight:400;font-size:38px;line-height:1.12;letter-spacing:-.01em;color:var(--ink)}
+.mms__p{margin:20px 0 0;font-size:15px;line-height:1.65;color:var(--mu2)}
+.mms__t,.mms__p,.mms__price,.mms__dur{transition:opacity .6s var(--e2),transform .8s var(--e2)}
+.mms__p{transition-delay:.08s}
+.mms.is-sw .mms__stage .mms__t,.mms.is-sw .mms__stage .mms__p,.mms.is-sw .mms__stage .mms__price,.mms.is-sw .mms__dur{opacity:0;transform:translateY(14px);transition:none}
+.mms__foot{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding-top:24px;border-top:1px solid rgba(36,25,19,.14)}
+.mms__price{font-size:26px;line-height:1.2;white-space:nowrap}
+.mms__act{display:flex;gap:8px;align-items:center}
+.mms__btn{display:inline-flex;align-items:center;height:50px;padding:0 28px;border-radius:999px;background:var(--bg);color:var(--bei)!important;text-decoration:none!important;font-size:12px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;border:1px solid var(--bg);transition:background .35s,color .35s}
+.mms__btn:hover{background:transparent;color:var(--ink)!important}
+.mms__arr{all:unset;cursor:pointer;width:50px;height:50px;border-radius:50%;border:1px solid rgba(36,25,19,.3);display:grid;place-items:center;font-size:18px;color:var(--ink);transition:background .35s,color .35s,border-color .35s}
+.mms__arr:focus-visible{outline:1px solid var(--br);outline-offset:2px}
+@media (hover:hover){.mms__arr:hover{background:var(--ink);color:var(--bei);border-color:var(--ink)}}
+@media (max-width:960px){.mms__stage{height:520px}.mms__card{padding:34px 32px 30px}.mms__t{font-size:30px}.mms__foot{flex-direction:column;align-items:flex-start}}
+@media (max-width:760px){
+ .mms{padding:70px 20px 60px}
+ .mms__head{display:block;margin-bottom:26px}
+ .mms__h{font-size:30px}.mms__aside{margin-top:16px}.mms__aside p{font-size:14px}
+ .mms__nav{margin:0 -20px 16px;padding:2px 20px}.mms__chip{font-size:13px;padding:11px 15px}
+ .mms__stage{display:block;height:auto}
+ .mms__media{aspect-ratio:5/4;border-radius:18px}
+ .mms__pill{font-size:12px;padding:8px 16px 8px 8px;gap:9px;max-width:80%}.mms__pill i{width:18px;height:18px}.mms__pill i::after{inset:5px}
+ .mms__card{margin-top:10px;border-radius:18px;padding:26px 22px 22px;min-height:0}
+ .mms__swap{padding-top:20px}.mms__t{font-size:26px}.mms__p{font-size:14px;margin-top:14px}
+ .mms__foot{margin-top:22px;padding-top:20px;gap:14px}
+ .mms__price{font-size:22px}
+ .mms__act{width:100%}.mms__btn{flex:1;justify-content:center;height:48px;padding:0 16px}.mms__arr{width:48px;height:48px}
+}
+.mms__top{display:flex;flex-direction:column;gap:16px;margin-bottom:70px}
+.mms__pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;height:420px;opacity:0;transform:translateY(40px);transition:opacity 1.1s var(--e2),transform 1.1s var(--e2)}
+.mms__pair.is-in{opacity:1;transform:none}
+.mms__pair:nth-child(even) .mms__media{order:2}
+.mms__pair .mms__img{clip-path:none;transform:scale(1.08);transition:transform 2.2s var(--e2)}
+.mms__pair.is-in .mms__img{transform:scale(1)}
+.mms__pair .mms__pill{opacity:0;transform:translateY(10px)}
+.mms__pair.is-in .mms__pill{opacity:1;transform:none}
+.mms__hit{color:var(--br)}
+.mms__more{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--tan);margin-bottom:18px}
+@media (max-width:760px){.mms__top{margin-bottom:50px;gap:28px}.mms__pair{display:block;height:auto}.mms__pair .mms__media{aspect-ratio:5/4;border-radius:18px}}
+@media (prefers-reduced-motion:reduce){.mms *{transition:none!important}}
+</style>
+<script>
+(function(){
+ var root=document.getElementById('mm-spa');if(!root||root.dataset.ok)return;root.dataset.ok=1;
+ var ALL=window.MM_SPA||[],TOP=window.MM_SPA_TOP||[],B=window.MM_SPA_BOOK||'#';
+ var D=ALL.filter(function(x,i){return TOP.indexOf(i)<0}),n=D.length,cur=-1,tm;
+ var top=root.querySelector('.mms__top'),esc=function(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML};
+ TOP.forEach(function(k){var it=ALL[k];if(!it)return;var el=document.createElement('div');el.className='mms__pair';
+  el.innerHTML='<div class="mms__media"><div class="mms__img" style="background-image:url(&quot;'+it.img+'&quot;)"></div>'+
+   '<div class="mms__pill mms__pill--a"><i></i><span>'+esc(it.p[0]||'')+'</span></div><div class="mms__pill mms__pill--b"><i></i><span>'+esc(it.p[1]||'')+'</span></div></div>'+
+   '<div class="mms__card"><div class="mms__meta"><span class="mms__hit">Популярное</span><span>'+esc(it.dur)+'</span></div><div class="mms__swap"><h3 class="mms__t">'+esc(it.t)+'</h3><p class="mms__p">'+esc(it.p.slice(2).join(' · ')||it.p.join(' · '))+'</p></div>'+
+   '<div class="mms__foot"><div class="mms__price">'+esc(it.price)+'</div><div class="mms__act"><a class="mms__btn" target="_blank" href="'+B+'">Записаться</a></div></div></div>';
+  top.appendChild(el);
+  if('IntersectionObserver'in window){var o=new IntersectionObserver(function(es){if(es[0].isIntersecting){el.classList.add('is-in');o.disconnect()}},{threshold:.2});o.observe(el)}else el.classList.add('is-in');});
+ if(!TOP.length){top.remove();root.querySelector('.mms__more').remove()}
+ var q=function(s){return root.querySelector(s)};
+ var nav=q('.mms__nav'),imgs=q('.mms__stage .mms__imgs'),pa=q('.mms__stage .mms__pill--a span'),pb=q('.mms__stage .mms__pill--b span');
+ var pad=function(i){return (i<9?'0':'')+(i+1)};
+ var chips=D.map(function(it,i){var c=document.createElement('button');c.className='mms__chip';c.setAttribute('role','tab');c.textContent=it.t;
+  c.onclick=function(){go(i)};nav.appendChild(c);return c});
+ var pics=D.map(function(it){var d=document.createElement('div');d.className='mms__img';d.style.backgroundImage='url("'+it.img+'")';imgs.appendChild(d);return d});
+ q('.mms__stage .mms__btn').href=B;
+ function fill(it,i){
+  q('.mms__stage .mms__cnt').textContent=pad(i)+' / '+pad(n-1);
+  q('.mms__stage .mms__dur').textContent=it.dur;
+  q('.mms__stage .mms__t').textContent=it.t;
+  q('.mms__stage .mms__p').textContent=it.p.slice(2).join(' · ')||it.p.join(' · ');
+  q('.mms__stage .mms__price').textContent=it.price;
+  pa.textContent=it.p[0]||'';pb.textContent=it.p[1]||'';
+ }
+ function go(i,dir){
+  i=(i+n)%n;if(i===cur)return;
+  var back=dir!==undefined?dir<0:i<cur;
+  pics.forEach(function(p,k){p.classList.remove('is-out','is-back');if(k===cur){p.classList.remove('is-on');p.classList.add('is-out')}
+   else if(k!==i){p.classList.remove('is-on')}});
+  var p=pics[i];if(cur>=0){p.classList.remove('is-on');if(back)p.classList.add('is-back');void p.offsetWidth;p.classList.remove('is-back')}
+  p.classList.add('is-on');
+  chips.forEach(function(c,k){c.classList.toggle('is-on',k===i);c.setAttribute('aria-selected',k===i)});
+  var c=chips[i];nav.scrollTo({left:c.offsetLeft-nav.clientWidth/2+c.offsetWidth/2,behavior:'smooth'});
+  if(cur<0){fill(D[i],i);cur=i;return}
+  cur=i;root.classList.add('is-sw');clearTimeout(tm);
+  tm=setTimeout(function(){fill(D[i],i);void root.offsetWidth;root.classList.remove('is-sw')},260);
+ }
+ root.querySelectorAll('.mms__arr').forEach(function(b){b.onclick=function(){var d=+b.dataset.d;go(cur+d,d)}});
+ var st=q('.mms__stage'),x0=null,y0=0;
+ st.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+ st.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;
+  if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)){var d=dx<0?1:-1;go(cur+d,d)}},{passive:true});
+ go(0);
+ if('IntersectionObserver'in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){root.classList.add('is-in');io.disconnect()}})},{threshold:.15});io.observe(root)}
+ else root.classList.add('is-in');
+})();
+</script>
