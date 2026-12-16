@@ -144,12 +144,12 @@ def problems():
     return b
 
 
-PRICE_BG = DARK   # cocoa #5b4335 tried 2026-12-15, vlad rejected (only two colours on the site)
+PRICE_BG = BEIGE   # 2026-12-16 vlad: price on light background (cocoa was rejected: two colours only)
 
 
 def price_head():
     b = Builder(bg=PRICE_BG, pad=(80, 20, 0, 20), pad_m=(60, 20, 0, 20), gap=20)
-    head(b, 'Стоимость', 'Прайс', dark=True)
+    big(b, None, 'Прайс')   # Anna 2026-12-15: no «Стоимость» overline
     return b
 
 
@@ -283,10 +283,10 @@ def cert_head():
 
 def gallery():
     # vlad's mock 2026-12-15: two staggered photos + short text instead of an 8-photo grid
-    b = Builder(bg=BEIGE, pad=(100, 20, 100, 20), pad_m=(60, 20, 60, 20), gap=30)
+    b = Builder(bg=DARK, pad=(100, 20, 100, 20), pad_m=(60, 20, 60, 20), gap=30)
     top = b.group(None, wmode='fixed', width=CW, name='Head')
     ov(b, top, 'Наша студия', align='left')
-    b.els[-1]['color'] = BROWN
+    b.els[-1]['color'] = TAN
     row = b.group(None, direction={1200: 'row', 640: 'column'}, gap={1200: 40, 640: 40}, justify='space-between',
                   align='flex-start', wmode='fixed', width=CW, name='row')
     L = b.group(row, gap=22, padding='0 0 0 100', wmode='fixed', width={1200: 460, 960: 400, 640: 600, 480: 440, 360: 320}, name='left')
@@ -294,32 +294,32 @@ def gallery():
     b.image(L, CDN + s1.GAL[3], {1200: 300, 960: 260, 640: 300, 480: 260, 360: 220}, {1200: 380, 960: 330, 640: 380, 480: 330, 360: 280},
             wmode='fixed', radius=4, anim=('fadeinup', 0, 1.3))
     b.text(L, 'Тёплые материалы, приглушённый свет и тишина — всё, чтобы вы смогли по-настоящему отдохнуть.',
-           {1200: 16, 360: 15}, color=MUT, weight=400, lh=1.6, wmode='fixed', width={1200: 300, 960: 260, 640: 300, 480: 300, 360: 300},
+           {1200: 16, 360: 15}, color=MUT_D, weight=400, lh=1.6, wmode='fixed', width={1200: 300, 960: 260, 640: 300, 480: 300, 360: 300},
            anim=('fadein', 0.2))
     R = b.group(row, gap=22, padding='90 0 0 0', wmode='fixed', width={1200: 460, 960: 400, 640: 600, 480: 440, 360: 320},
                 align={1200: 'flex-start', 640: 'flex-end'}, name='right')
     b.groups[-1].update({'padding-res-640': '0 0 0 0'})
     b.image(R, CDN + s1.GAL[6], {1200: 420, 960: 360, 640: 420, 480: 340, 360: 280}, {1200: 520, 960: 450, 640: 520, 480: 420, 360: 350},
             wmode='fixed', radius=4, anim=('fadeinup', 0.15, 1.3))
-    b.text(R, '<a href="https://2gis.ru/tomsk/firm/70000001043751588/tab/photos" target="_blank" style="color:inherit;border-bottom:1px solid rgba(110,59,40,.5);padding-bottom:3px">Смотреть студию →</a>',
-           {1200: 12}, color=BROWN, weight=500, ls=2, upper=True, wmode='fixed', width=220)
+    b.text(R, '<a href="https://2gis.ru/tomsk/firm/70000001043751588/tab/photos" target="_blank" style="color:inherit;border-bottom:1px solid rgba(201,162,126,.6);padding-bottom:3px">Смотреть студию →</a>',
+           {1200: 12}, color=TAN, weight=500, ls=2, upper=True, wmode='fixed', width=220)
     return b
 
 
 def contacts():
-    # 2026-12-15 (vlad chose reorder+recolour): contacts dark, flowing into the dark footer
-    b = Builder(bg=DARK, pad=(90, 20, 60, 20), pad_m=(60, 20, 40, 20), gap=34)
-    head(b, 'Контакты', 'Ждём вас в студии', dark=True)
+    # 2026-12-16: back to light (whyus removed, price light -> original order alternates again)
+    b = Builder(bg=BEIGE, pad=(90, 20, 60, 20), pad_m=(60, 20, 40, 20), gap=34)
+    head(b, 'Контакты', 'Ждём вас в студии')
     b.text(None, '<a href="tel:+79539212323" style="color:inherit">+7 (953) 921-23-23</a>', {1200: 44, 960: 40, 640: 34, 360: 28},
-           color=TAN, weight=300, lh=1.1, align='center', anim=('zoomin', 0.1))
-    b.text(None, 'г. Томск, ул. Вершинина, 17А<br>Ежедневно с 10:00 до 21:00', {1200: 18, 360: 16}, color=CREAM_T, weight=400, lh=1.6,
+           color=BROWN, weight=300, lh=1.1, align='center', anim=('zoomin', 0.1))
+    b.text(None, 'г. Томск, ул. Вершинина, 17А<br>Ежедневно с 10:00 до 21:00', {1200: 18, 360: 16}, color=INK, weight=400, lh=1.6,
            align='center', anim=('fadeinup', 0.2))
     b.text(None, '<a href="https://t.me/Massagemasterskaya_bot" style="color:inherit">Telegram</a>   ·   <a href="https://vk.com/mmassage_tomsk" style="color:inherit">ВКонтакте</a>   ·   <a href="https://max.ru/id7024044722_bot" style="color:inherit">Max</a>',
-           {1200: 13}, color=MUT_D, weight=500, ls=3, upper=True, align='center', anim=('fadein', 0.3))
+           {1200: 13}, color=MUT, weight=500, ls=3, upper=True, align='center', anim=('fadein', 0.3))
     bt = b.group(None, direction={1200: 'row', 480: 'column'}, gap=16, wmode='fixed', justify='center', align='center',
                  width={1200: 560, 960: 560, 640: 560, 480: 440, 360: 320}, name='btns')
-    b.button(bt, 'Записаться онлайн', DIKIDI, width=250, filled=True)
-    b.button(bt, 'Позвонить', 'tel:+79539212323', width=250)
+    b.button(bt, 'Записаться онлайн', DIKIDI, width=250, filled=True, dark=True)
+    b.button(bt, 'Позвонить', 'tel:+79539212323', width=250, dark=True)
     return b
 
 

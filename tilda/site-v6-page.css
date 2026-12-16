@@ -1,20 +1,20 @@
 /* /site-v6 page-specific rules (record ids of page 466270709), appended to site-v6-style.html in the style T123 */
 /* «О студии»: фото рук + градиентный фильтр заданы в самом Zero-блоке */
 /* прайс: тёмный раздел, компактная колонка по центру */
-#allrecords :is(#rec6809226401,#rec6809226601,#rec6809226801,#rec6809227001,#rec6809227101){background-color:#2a1e18!important}
+#allrecords :is(#rec6809226401,#rec6809226601,#rec6809226801,#rec6809227001,#rec6809227101){background-color:#efebe4!important}
 #allrecords #rec6809226401{padding-top:10px!important;padding-bottom:10px!important}
 #allrecords #rec6809227101{padding-bottom:90px!important}
 #allrecords :is(#rec6809226601,#rec6809226801,#rec6809227001,#rec6809227101){padding-top:0!important}
 #allrecords #rec6809226401 .t397__wrapper,#allrecords #rec6809226401 .t-container,
 #allrecords :is(#rec6809226601,#rec6809226801,#rec6809227001,#rec6809227101) :is(.t-container,.t431__table-wrapper,.t431__wrapper){max-width:820px!important;margin-left:auto!important;margin-right:auto!important}
 #allrecords :is(#rec6809226601,#rec6809226801,#rec6809227001,#rec6809227101) .t-col{max-width:820px!important;width:100%!important;margin-left:auto!important;margin-right:auto!important;float:none!important}
-#allrecords #rec6809226401 .t397__title{color:rgba(239,230,218,.6)!important;font-size:13px!important}
-#allrecords #rec6809226401 :is(.t397__tab_active .t397__title,.t397__tab:hover .t397__title){color:#efe6da!important}
-#allrecords #rec6809226401 .t397__tab{border-color:rgba(239,230,218,.14)!important}
-#allrecords #rec6809226401 .t397__tab_active{border-bottom-color:#c9a27e!important}
-#allrecords :is(#rec6809226601,#rec6809226801,#rec6809227001,#rec6809227101) td{color:#efe6da!important;font-size:16px!important;padding-top:12px!important;padding-bottom:12px!important}
-#allrecords :is(#rec6809226601,#rec6809226801,#rec6809227001,#rec6809227101) :is(table,tr,td,th,.t431__table,.t431__oddrow,.t431__evenrow){border-color:rgba(239,230,218,.14)!important}
-#allrecords :is(#rec6809226601,#rec6809226801,#rec6809227001,#rec6809227101) s{color:rgba(239,230,218,.45)!important}
+#allrecords #rec6809226401 .t397__title{color:rgba(36,25,19,.55)!important;font-size:13px!important}
+#allrecords #rec6809226401 :is(.t397__tab_active .t397__title,.t397__tab:hover .t397__title){color:#241913!important}
+#allrecords #rec6809226401 .t397__tab{border-color:rgba(36,25,19,.14)!important}
+#allrecords #rec6809226401 .t397__tab_active{border-bottom-color:#6e3b28!important}
+#allrecords :is(#rec6809226601,#rec6809226801,#rec6809227001,#rec6809227101) td{color:#241913!important;font-size:16px!important;padding-top:12px!important;padding-bottom:12px!important}
+#allrecords :is(#rec6809226601,#rec6809226801,#rec6809227001,#rec6809227101) :is(table,tr,td,th,.t431__table,.t431__oddrow,.t431__evenrow){border-color:rgba(36,25,19,.14)!important}
+#allrecords :is(#rec6809226601,#rec6809226801,#rec6809227001,#rec6809227101) s{color:rgba(36,25,19,.4)!important}
 
 /* отзывы: компактная сетка с полями по бокам */
 #allrecords #rec6820873801{padding-bottom:90px!important}
@@ -42,18 +42,16 @@
 #allrecords :is(#rec6809226601,#rec6809226801,#rec6809227001,#rec6809227101) tr:first-child td{border-top:0!important}
 #allrecords :is(#rec6809226401,#rec6809226601,#rec6809226801,#rec6809227001,#rec6809227101){margin-top:-1px!important;position:relative}
 #allrecords #rec6809226401 .t397__tab{border-bottom-color:transparent!important}
-#allrecords #rec6809226401 .t397__tab_active{border-bottom:1px solid #c9a27e!important}
+#allrecords #rec6809226401 .t397__tab_active{border-bottom:1px solid #6e3b28!important}
 @media (max-width:640px){
 #allrecords #rec6809226401{padding-top:16px!important;padding-bottom:18px!important}
 #allrecords #rec6809226401 .t397__col{padding:0 20px!important;box-sizing:border-box;width:100%!important;margin:0!important}
 #allrecords #rec6809226401 .t397__wrapper{display:grid!important;grid-template-columns:1fr 1fr;gap:8px!important;overflow:visible!important;white-space:normal!important;padding:0!important;margin:0!important}
-#allrecords #rec6809226401 .t397__tab{width:auto!important;margin:0!important;padding:0!important;border:1px solid rgba(239,230,218,.28)!important;border-radius:999px!important;display:flex!important;justify-content:center}
-#allrecords #rec6809226401 .t397__tab_active{background:#c9a27e!important;border-color:#c9a27e!important}
-#allrecords #rec6809226401 .t397__tab_active .t397__title{color:#241913!important}
+#allrecords #rec6809226401 .t397__tab{width:auto!important;margin:0!important;padding:0!important;border:1px solid rgba(36,25,19,.25)!important;border-radius:999px!important;display:flex!important;justify-content:center}
+#allrecords #rec6809226401 .t397__tab_active{background:#241913!important;border-color:#241913!important}
+#allrecords #rec6809226401 .t397__tab_active .t397__title{color:#efebe4!important}
 #allrecords #rec6809226401 .t397__title{padding:11px 6px!important;font-size:11px!important;letter-spacing:.08em!important;white-space:nowrap}
 #allrecords :is(#rec6809226601,#rec6809226801,#rec6809227001,#rec6809227101){padding-bottom:60px!important}
 #allrecords :is(#rec6809226601,#rec6809226801,#rec6809227001,#rec6809227101) td{font-size:14px!important}
 }
 /* «О студии» (макет vlad 2026-12-15): светлый блок с рисунком рук, без размытия и тёмного фильтра */
-/* 2026-12-15: контакты тёмные (перестановка блоков) — карта на тёмном фоне */
-#allrecords #rec6820875601{background-color:#2a1e18!important}
