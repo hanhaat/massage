@@ -97,11 +97,11 @@
 .mm-c .mm-btn:hover{border-bottom-color:var(--cream)}
 /* mobile: full 16:9 frame centred, text in the space below */
 @media (max-width:767px){
-  /* vlad 2026-12-16: video ~50px under the header instead of centred, text right under it */
-  .mm-pin{--vh:max(56.25vw,34svh)}
-  .mm-logo{top:calc(120px + max(56.25vw,34svh) / 2)}
-  .mm-stage{top:120px;bottom:auto;height:var(--vh);-webkit-mask-image:linear-gradient(to bottom,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 6%,#000 94%,transparent)}
-  .mm-bottom{top:calc(120px + var(--vh) + 30px);bottom:auto;justify-content:flex-start;gap:16px;overflow:hidden}
+  /* vlad 2026-12-16: video + button + caption centred as ONE group under the header (equal space above/below, a touch higher optically) */
+  .mm-pin{--vh:max(56.25vw,34svh);--top:max(96px, calc(70px + (100svh - 70px - max(56.25vw,34svh) - 140px) * .46))}
+  .mm-logo{top:calc(max(96px, calc(70px + (100svh - 70px - max(56.25vw,34svh) - 140px) * .46)) + max(56.25vw,34svh) / 2)}
+  .mm-stage{top:var(--top);bottom:auto;height:var(--vh);-webkit-mask-image:linear-gradient(to bottom,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 6%,#000 94%,transparent)}
+  .mm-bottom{top:calc(var(--top) + var(--vh) + 30px);bottom:auto;justify-content:flex-start;gap:16px;overflow:hidden}
   .mm-hint{bottom:20px}
   .mm-shade{display:none}
   .mm-a .mm-slogan{font-size:10px;letter-spacing:.16em;max-width:300px}
