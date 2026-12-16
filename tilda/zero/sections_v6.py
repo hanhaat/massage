@@ -184,6 +184,11 @@ def whyus():
     return b
 
 
+# vlad 2026-12-16: new master photos (order = s1.TEAM: Александр, Елена, Николай, Екатерина, Мария, Александра, Елизавета, Софья)
+TEAM_NEW = ['https://raw.githubusercontent.com/hanhaat/massage/7f5f24c2e711738ff8e32e5c2d44e8544d37f6b5/public/tilda/media/v6/team/' + n + '.jpg' for n in ['alexandr', 'elena', 'nikolay', 'ekaterina', 'maria', 'alexandra', 'elizaveta', 'sofya']]
+STUDIO_NEW = ['https://raw.githubusercontent.com/hanhaat/massage/7f5f24c2e711738ff8e32e5c2d44e8544d37f6b5/public/tilda/media/v6/studio/room.jpg', 'https://raw.githubusercontent.com/hanhaat/massage/7f5f24c2e711738ff8e32e5c2d44e8544d37f6b5/public/tilda/media/v6/studio/massage.jpg']
+
+
 def team():
     b = Builder(bg=DARK, pad=(90, 20, 90, 20), pad_m=(60, 20, 60, 20), gap=50)
     head(b, 'Команда', 'Мастера студии', dark=True)
@@ -196,7 +201,7 @@ def team():
         if i % 2 == 0:
             pair = b.group(r4, direction='row', gap={1200: 24, 960: 18, 640: 18, 480: 14, 360: 12}, align='flex-start', name='pair')
         c = b.group(pair, gap=8, width=TW, wmode='fixed', name=n)
-        b.image(c, CDN + s1.TEAM_IMG[i + 1], TW, TH, wmode='fill', radius=14, anim=('fadein', 0.1 * (i % 4), 1.2))
+        b.image(c, TEAM_NEW[i], TW, TH, wmode='fill', radius=14, anim=('fadein', 0.1 * (i % 4), 1.2))
         b.text(c, n, {1200: 21, 360: 17}, color=CREAM_T, weight=400, lh=1.2, anim=('fadeinup', 0.1 * (i % 4) + 0.1))
         b.text(c, role, {1200: 13, 360: 12}, color=MUT_D, weight=400, lh=1.45)
     bt = b.group(None, direction='row', gap=16, wmode='fixed', justify='center', width={1200: 300, 360: 300}, name='btns')
@@ -291,7 +296,7 @@ def gallery():
                   align='flex-start', wmode='fixed', width=CW, name='row')
     L = b.group(row, gap=22, padding='0 0 0 100', wmode='fixed', width={1200: 460, 960: 400, 640: 600, 480: 440, 360: 320}, name='left')
     b.groups[-1].update({'padding-res-640': '0 0 0 0'})
-    b.image(L, CDN + s1.GAL[3], {1200: 300, 960: 260, 640: 300, 480: 260, 360: 220}, {1200: 380, 960: 330, 640: 380, 480: 330, 360: 280},
+    b.image(L, STUDIO_NEW[0], {1200: 300, 960: 260, 640: 300, 480: 260, 360: 220}, {1200: 380, 960: 330, 640: 380, 480: 330, 360: 280},
             wmode='fixed', radius=4, anim=('fadeinup', 0, 1.3))
     b.text(L, 'Тёплые материалы, приглушённый свет и тишина — всё, чтобы вы смогли по-настоящему отдохнуть.',
            {1200: 16, 360: 15}, color=MUT_D, weight=400, lh=1.6, wmode='fixed', width={1200: 300, 960: 260, 640: 300, 480: 300, 360: 300},
@@ -299,7 +304,7 @@ def gallery():
     R = b.group(row, gap=22, padding='90 0 0 0', wmode='fixed', width={1200: 460, 960: 400, 640: 600, 480: 440, 360: 320},
                 align={1200: 'flex-start', 640: 'flex-end'}, name='right')
     b.groups[-1].update({'padding-res-640': '0 0 0 0'})
-    b.image(R, CDN + s1.GAL[6], {1200: 420, 960: 360, 640: 420, 480: 340, 360: 280}, {1200: 520, 960: 450, 640: 520, 480: 420, 360: 350},
+    b.image(R, STUDIO_NEW[1], {1200: 420, 960: 360, 640: 420, 480: 340, 360: 280}, {1200: 520, 960: 450, 640: 520, 480: 420, 360: 350},
             wmode='fixed', radius=4, anim=('fadeinup', 0.15, 1.3))
     b.text(R, '<a href="https://2gis.ru/tomsk/firm/70000001043751588/tab/photos" target="_blank" style="color:inherit;border-bottom:1px solid rgba(201,162,126,.6);padding-bottom:3px">Смотреть студию →</a>',
            {1200: 12}, color=TAN, weight=500, ls=2, upper=True, wmode='fixed', width=220)
