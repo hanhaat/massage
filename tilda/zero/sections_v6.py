@@ -42,7 +42,7 @@ def head(b, over, title, sub=None, size=None, dark=False):
     return h
 
 
-HANDS_BG = 'https://raw.githubusercontent.com/hanhaat/massage/39e1271e06134624d347610a9ed4727e50dfdd1c/public/tilda/media/v6/hands-shadow.jpg'   # vlad 2026-12-15: hands-shadow drawing (client asked for "a drawing", not a photo)
+HANDS_BG = 'https://raw.githubusercontent.com/hanhaat/massage/24df5d19e139b7fa8cc922ded7bf8b293cfc8951/public/tilda/media/v6/hands-shadow-2x.jpg'   # vlad 2026-12-15: hands-shadow drawing (client asked for "a drawing", not a photo)
 SAND = '#ece0cf'            # matches the hands image edges
 ABOUT_PH = [s1.GAL[2], s1.GAL[4]]   # studio photos for "air"; '' = empty placeholder for vlad to fill
 
@@ -63,7 +63,7 @@ def photo_or_hole(b, parent, src, w, h, br, anim, ph_bg='#d9cbb7'):
 
 def about():
     # vlad 2026-12-15 (2nd try): clean version like his mock — hands drawing, text + numbers bottom-left, NO photos
-    b = Builder(bg=SAND, pad=(60, 20, 80, 20), pad_m=(40, 20, 50, 20), gap=0)
+    b = Builder(bg=SAND, pad=(60, 20, 80, 20), pad_m=(20, 20, 50, 20), gap=0)   # vlad 2026-12-16: phone top halved
     b.ab.update({'ab_bgimg': HANDS_BG, 'ab_bgsize': 'cover', 'ab_bgposition': 'center center', 'ab_bgattachment': 'scroll',
                  'ab_flexalignitems': 'center'})
     top = b.group(None, direction='row', justify='flex-end', wmode='fixed', width=CW, name='top link')
@@ -71,7 +71,7 @@ def about():
            {1200: 14, 360: 12}, color=INK, weight=500, ls=0.5, upper=True, wmode='fixed', width=200, align='right', anim='fadein')
     # Anna 2026-12-15: too much empty space on top (desktop + phone)
     wrap = b.group(None, wmode='fixed', width=CW, padding='70 0 0 0', name='wrap')
-    b.groups[-1].update({'padding-res-960': '60 0 0 0', 'padding-res-640': '50 0 0 0', 'padding-res-480': '40 0 0 0', 'padding-res-360': '36 0 0 0'})
+    b.groups[-1].update({'padding-res-960': '60 0 0 0', 'padding-res-640': '25 0 0 0', 'padding-res-480': '20 0 0 0', 'padding-res-360': '18 0 0 0'})
     L = b.group(wrap, gap=22, width={1200: 820, 960: 760, 640: 600, 480: 440, 360: 320}, wmode='fixed', name='text')
     b.text(L, 'Массажная мастерская Томск', {1200: 14, 360: 12}, color=INK, weight=500, ls=0.5, upper=True, anim='fadein')
     b.text(L, 'Студия массажа и СПА в самом сердце Томска,<br>где продумана каждая деталь', {1200: 32, 960: 30, 640: 28, 360: 23},
