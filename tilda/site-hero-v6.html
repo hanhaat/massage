@@ -5,11 +5,11 @@
   Вставить целиком в один блок T123. Все файлы (видео, лого, шрифты, GSAP) лежат по адресу в data-base.
   Чтобы переехать на другой хостинг — поменять только data-base у #mm-hero.
 -->
-<div id="mm-hero" data-base="https://hanhaat.github.io/massage/tilda/" data-style="a">
+<div id="mm-hero" data-base="" data-style="a">
 <style>
-@font-face{font-family:"MM Gilroy";src:url("https://hanhaat.github.io/massage/tilda/fonts/Gilroy-Light.woff2") format("woff2");font-weight:300;font-display:swap}
-@font-face{font-family:"MM Gilroy";src:url("https://hanhaat.github.io/massage/tilda/fonts/Gilroy-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"MM Gilroy";src:url("https://hanhaat.github.io/massage/tilda/fonts/Gilroy-Medium.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"MM Gilroy";src:url("https://static.tildacdn.com/tila3464-3464-4735-b434-633235633431/mm-gilroy-light.woff2") format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:"MM Gilroy";src:url("https://static.tildacdn.com/tila3630-3134-4635-b239-613866363238/mm-gilroy-regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"MM Gilroy";src:url("https://static.tildacdn.com/tila3937-6435-4063-a637-643365623230/mm-gilroy-medium.woff2") format("woff2");font-weight:500;font-display:swap}
 #mm-hero{--night:#0E0809;--wine:#1E0C0F;--cream:#EFE4D6;font-family:"MM Gilroy","Gilroy",Arial,sans-serif;color:var(--cream);background:var(--night);-webkit-font-smoothing:antialiased}
 :where(#mm-hero) *{box-sizing:border-box;margin:0;padding:0}
 :where(#mm-hero) a{color:inherit;text-decoration:none}
@@ -145,7 +145,7 @@
 <header class="mm-header">
   <div class="mm-header-bg"></div>
   <div class="mm-header-row">
-    <div class="mm-slot"><a href="#" data-mm-top aria-label="Массажная мастерская"><img alt="" src="https://hanhaat.github.io/massage/tilda/media/logo.png"></a></div>
+    <div class="mm-slot"><a href="#" data-mm-top aria-label="Массажная мастерская"><img alt="" src="https://static.tildacdn.com/tila6135-3264-4632-b738-353531373130/mm-logo.png"></a></div>
     <div class="mm-items">
       <ul class="mm-menu" data-mm-menu></ul>
       <div class="mm-contacts" data-mm-contacts></div>
@@ -154,16 +154,16 @@
   </div>
 </header>
 
-<img class="mm-logo" alt="Массажная мастерская" src="https://hanhaat.github.io/massage/tilda/media/logo.png">
+<img class="mm-logo" alt="Массажная мастерская" src="https://static.tildacdn.com/tila6135-3264-4632-b738-353531373130/mm-logo.png">
 
 <section class="mm-pin">
   <div class="mm-stage">
-    <img alt="" fetchpriority="high" src="https://hanhaat.github.io/massage/tilda/media/v3/hero-poster.webp">
+    <img alt="" fetchpriority="high" src="https://static.tildacdn.com/tila3762-6631-4262-b435-643864626361/mm-hero-poster.webp">
     <video muted playsinline preload="auto" aria-hidden="true">
-      <source data-src="media/v3/hero.webm" type="video/webm" media="(max-width: 767px)">
-      <source data-src="media/v3/hero.mp4" type="video/mp4" media="(max-width: 767px)">
-      <source data-src="media/v3/hero.webm" type="video/webm">
-      <source data-src="media/v3/hero.mp4" type="video/mp4">
+      <source data-src="https://static.tildacdn.com/vide3537-6262-4166-b035-643936333931/mm-hero.webm" type="video/webm" media="(max-width: 767px)">
+      <source data-src="https://static.tildacdn.com/vide3536-3739-4438-b565-313064303431/mm-hero.mp4" type="video/mp4" media="(max-width: 767px)">
+      <source data-src="https://static.tildacdn.com/vide3537-6262-4166-b035-643936333931/mm-hero.webm" type="video/webm">
+      <source data-src="https://static.tildacdn.com/vide3536-3739-4438-b565-313064303431/mm-hero.mp4" type="video/mp4">
     </video>
     <div class="mm-shade"></div>
   </div>
@@ -220,7 +220,7 @@
   function load(src, cb) {
     var s = document.createElement("script"); s.src = src; s.onload = cb; document.head.appendChild(s);
   }
-  function ready(cb) { window.gsap && window.ScrollTrigger ? cb() : load(BASE + "js/gsap.min.js", function () { load(BASE + "js/ScrollTrigger.min.js", cb); }); }
+  function ready(cb) { (function w() { window.gsap && window.ScrollTrigger ? cb() : setTimeout(w, 30); })(); }
 
   ready(function () {
     var gsap = window.gsap, ST = window.ScrollTrigger;
@@ -231,7 +231,7 @@
     var pin = root.querySelector(".mm-pin"), v = root.querySelector("video"), logo = root.querySelector(".mm-logo"), slot = root.querySelector(".mm-slot"), slotImg = root.querySelector(".mm-slot img");
 
     /* video: sources resolved against BASE, scrubbed by scroll */
-    v.querySelectorAll("source").forEach(function (s) { s.src = BASE + s.getAttribute("data-src"); });
+    v.querySelectorAll("source").forEach(function (s) { var d = s.getAttribute("data-src"); s.src = /^https?:/.test(d) ? d : BASE + d; });
     v.load();
     function onReady() { v.classList.add("is-ready"); }
     if (v.readyState >= 2) onReady(); else v.addEventListener("loadeddata", onReady);

@@ -42,7 +42,7 @@ def head(b, over, title, sub=None, size=None, dark=False):
     return h
 
 
-HANDS_BG = 'https://raw.githubusercontent.com/hanhaat/massage/24df5d19e139b7fa8cc922ded7bf8b293cfc8951/public/tilda/media/v6/hands-shadow-2x.jpg'   # vlad 2026-12-15: hands-shadow drawing (client asked for "a drawing", not a photo)
+HANDS_BG = 'https://static.tildacdn.com/tila6531-3336-4637-a266-323162386335/mm-hands-shadow-2x.jpg'   # vlad 2026-12-15: hands-shadow drawing (client asked for "a drawing", not a photo)
 SAND = '#ece0cf'            # matches the hands image edges
 ABOUT_PH = [s1.GAL[2], s1.GAL[4]]   # studio photos for "air"; '' = empty placeholder for vlad to fill
 
@@ -187,8 +187,9 @@ def whyus():
 
 
 # vlad 2026-12-16: new master photos (order = s1.TEAM: Александр, Елена, Николай, Екатерина, Мария, Александра, Елизавета, Софья)
-TEAM_NEW = ['https://raw.githubusercontent.com/hanhaat/massage/7f5f24c2e711738ff8e32e5c2d44e8544d37f6b5/public/tilda/media/v6/team/' + n + '.jpg' for n in ['alexandr', 'elena', 'nikolay', 'ekaterina', 'maria', 'alexandra', 'elizaveta', 'sofya']]
-STUDIO_NEW = ['https://raw.githubusercontent.com/hanhaat/massage/7f5f24c2e711738ff8e32e5c2d44e8544d37f6b5/public/tilda/media/v6/studio/room.jpg', 'https://raw.githubusercontent.com/hanhaat/massage/7f5f24c2e711738ff8e32e5c2d44e8544d37f6b5/public/tilda/media/v6/studio/massage.jpg']
+_TEAM_CDN = {'alexandr': 'tila3838-6363-4866-a139-343434363063/mm-alexandr.jpg', 'elena': 'tila6266-3263-4139-a132-333463613165/elena.jpg', 'nikolay': 'tila3962-3130-4636-b939-633066353762/mm-nikolay.jpg', 'ekaterina': 'tila3036-3563-4338-b864-393566336132/mm-ekaterina.jpg', 'maria': 'tila3933-6235-4438-b138-333965376332/mm-maria.jpg', 'alexandra': 'tila6466-3465-4461-a335-316138653761/mm-alexandra.jpg', 'elizaveta': 'tila3336-3231-4435-b462-643563363263/mm-elizaveta.jpg', 'sofya': 'tila3663-3462-4437-a161-666437656164/mm-sofya.jpg'}  # Tilda uploads 2026-12-17 (were GitHub)
+TEAM_NEW = [_TEAM_CDN[n] and 'https://static.tildacdn.com/' + _TEAM_CDN[n] for n in ['alexandr', 'elena', 'nikolay', 'ekaterina', 'maria', 'alexandra', 'elizaveta', 'sofya']]
+STUDIO_NEW = ['https://static.tildacdn.com/tila3135-6330-4334-b563-623833623965/mm-room.jpg', 'https://static.tildacdn.com/tila6139-3139-4734-a435-393262353837/mm-massage.jpg']
 
 
 def team():
