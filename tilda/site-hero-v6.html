@@ -131,6 +131,15 @@
   .mm-a .mm-btn{height:62px;padding:0 48px;font-size:17px;letter-spacing:.18em}
   .mm-a .mm-slogan{font-size:18px;letter-spacing:.26em;max-width:860px}
 }
+@media (max-width:1023px) and (orientation:landscape) and (max-height:500px){
+  /* ТЗ п.6: телефон лёжа — видео меньше, кнопка записи всегда на экране */
+  .mm-stage{top:62px;bottom:auto;left:50%;right:auto;height:calc(100svh - 190px);aspect-ratio:16/9;transform:translateX(-50%);-webkit-mask-image:linear-gradient(to bottom,transparent,#000 8%,#000 92%,transparent),linear-gradient(to right,transparent,#000 8%,#000 92%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,transparent,#000 8%,#000 92%,transparent),linear-gradient(to right,transparent,#000 8%,#000 92%,transparent);mask-composite:intersect}
+  .mm-logo{top:calc(62px + (100svh - 190px) / 2);width:44vw}
+  .mm-bottom{top:calc(100svh - 114px);bottom:auto;justify-content:flex-start;gap:10px;overflow:visible}
+  .mm-shade,.mm-hint{display:none}
+  .mm-a .mm-slogan{font-size:9px;letter-spacing:.14em;max-width:520px}
+  .mm-a .mm-btn{height:46px}
+}
 </style>
 
 <header class="mm-header">
