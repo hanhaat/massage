@@ -85,7 +85,7 @@ window.MM_PICK_BOOK = 'https://beauty.dikidi.net/record/376353';
 .mmp__btn--fill:hover{background:transparent;color:var(--cr)!important}
 .mmp__acc{display:none}
 @media (max-width:960px){.mmp__in{grid-template-columns:minmax(0,1fr) 360px;gap:40px}.mmp__h{font-size:34px}}
-@media (max-width:760px){
+@media (max-width:960px){
  .mmp{padding:70px 20px 60px}
  .mmp__in{display:block}
  .mmp__h{font-size:28px}.mmp__sub{font-size:15px;margin:16px 0 22px}
@@ -122,12 +122,12 @@ window.MM_PICK_BOOK = 'https://beauty.dikidi.net/record/376353';
    '<a class="mmp__btn mmp__btn--fill" href="'+lk(i)+'"'+(ext(lk(i))?' target="_blank"':'')+'>'+(it.b||'Записаться')+'</a></div></div></div>';
   var b=li.querySelector('.mmp__btnrow');
   b.addEventListener('click',function(){set(i)});
-  b.addEventListener('mouseenter',function(){ if(matchMedia('(hover:hover) and (min-width:761px)').matches){clearTimeout(timer);timer=setTimeout(function(){set(i)},90)} });
+  b.addEventListener('mouseenter',function(){ if(matchMedia('(hover:hover) and (min-width:961px)').matches){clearTimeout(timer);timer=setTimeout(function(){set(i)},90)} });
   list.appendChild(li); rows.push(li);
   var im=document.createElement('div'); im.className='mmp__img'; im.style.backgroundImage="url('"+it.img+"')"; media.appendChild(im); imgs.push(im);
  });
  function set(i){
-  if(i===cur){ if(!matchMedia('(min-width:761px)').matches){rows[i].classList.remove('is-on');cur=-1} return }
+  if(i===cur){ if(!matchMedia('(min-width:961px)').matches){rows[i].classList.remove('is-on');cur=-1} return }
   var prev=cur; cur=i;
   rows.forEach(function(r,k){r.classList.toggle('is-on',k===i); r.querySelector('.mmp__btnrow').setAttribute('aria-selected',k===i)});
   imgs.forEach(function(m,k){ m.classList.remove('is-out'); if(k===prev){m.classList.remove('is-on');m.classList.add('is-out')} else if(k!==i) m.classList.remove('is-on') });
