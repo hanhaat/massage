@@ -7,6 +7,11 @@
 .mm-tabnav button:active{transform:scale(.94)}
 .mm-tabnav svg{width:18px;height:18px;fill:none;stroke:#241913;stroke-width:1.4;transition:stroke .3s}
 .mm-tabnav span{font-size:12px;letter-spacing:.2em;min-width:150px;text-align:center;text-transform:uppercase;color:#6e3b28}
+.mm-pricecta{background:#ece0cf;padding:6px 20px 84px;text-align:center;font-family:"MM Gilroy","Gilroy",Arial,sans-serif}
+.mm-pricecta>a{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 34px;border-radius:999px;background:#2a1e18;color:#efe6da!important;text-decoration:none!important;font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;transition:background .3s}
+.mm-pricecta>a:hover{background:#4a362c}
+.mm-pricecta p{margin:14px 0 0;font-size:14px;color:#5c5047}
+@media (max-width:640px){.mm-pricecta{padding:0 16px 56px}.mm-pricecta>a{width:100%;max-width:360px}}
 @media (max-width:640px){.mm-tabnav{margin-top:14px;gap:14px}.mm-tabnav button{width:40px;height:40px}.mm-tabnav span{min-width:120px;font-size:11px}}
 </style>
 <script>
@@ -24,6 +29,11 @@
   function go(d){var i=(cur()+d+tabs.length)%tabs.length; tabs[i].click(); setTimeout(upd,50);}
   b[0].addEventListener('click',function(){go(-1)}); b[1].addEventListener('click',function(){go(1)});
   tabs.forEach(function(t){t.addEventListener('click',function(){setTimeout(upd,50)})});
+  var ids=[];tabs.forEach(function(t){(t.getAttribute('data-tab-rec-ids')||'').split(',').forEach(function(x){x=x.trim();if(x)ids.push('rec'+x)})});
+  var lastRec=null;ids.forEach(function(id){var r=document.getElementById(id);if(r&&(!lastRec||(lastRec.compareDocumentPosition(r)&4)))lastRec=r});
+  if(lastRec&&!document.querySelector('.mm-pricecta')){var c=document.createElement('div');c.className='mm-pricecta';
+   c.innerHTML='<a href="'+(window.MM_PRICE_BOOK||'https://beauty.dikidi.net/record/376353')+'" target="_blank" rel="noopener">Записаться онлайн</a><p>Не нашли нужную услугу? <a href="#popup:myform1" style="all:unset;cursor:pointer;border-bottom:1px solid currentColor">Закажите звонок</a>, администратор подскажет.</p>';
+   lastRec.parentNode.insertBefore(c,lastRec.nextSibling)}
   upd(); return true;
  }
  var n=0,t=setInterval(function(){if(init()||++n>40)clearInterval(t)},250);

@@ -52,13 +52,13 @@ window.MM_SPA_CERT = "#cert"; // куда ведёт «Оформить серт
 .msg__body{padding:20px 20px 18px;display:flex;flex-direction:column;flex:1}
 .msg__dur{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--br);margin-bottom:8px}
 .msg__t{margin:0;font-weight:400;font-size:17px;line-height:1.25;letter-spacing:.04em;text-transform:uppercase}
-.msg__d{margin:12px 0 0;padding:0;list-style:none;font-size:12.5px;line-height:1.4;color:var(--mu2)}
+.msg__d{margin:12px 0 0;padding:0;list-style:none;font-size:13.5px;line-height:1.4;color:var(--mu2)}
 .msg__d li{position:relative;padding-left:13px;margin:0 0 5px}
 .msg__d li:before{content:"";position:absolute;left:0;top:.6em;width:5px;height:1px;background:var(--br)}
-.msg__row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:16px}
+.msg__row{display:flex;flex-direction:column;align-items:stretch;gap:12px;margin-top:auto;padding-top:16px}
 .msg__price{font-size:18px;white-space:nowrap}
-.msg__go{all:unset;box-sizing:border-box;cursor:pointer;flex:none;display:flex;align-items:center;justify-content:center;width:44px;height:30px;border-radius:999px;border:1px solid var(--ink);color:var(--ink);transition:background .3s,color .3s}
-.msg__go svg{display:block;width:18px;height:18px}
+.msg__go{all:unset;box-sizing:border-box;cursor:pointer;flex:none;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--ink);color:var(--ink);font-family:inherit;font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;transition:background .3s,color .3s}
+.msg__go svg{display:block;width:16px;height:16px;flex:none}
 @media (hover:hover){.msg__go:hover{background:var(--ink);color:var(--card)}}
 .msg__go:focus-visible{outline:1px solid var(--br);outline-offset:3px}
 .msg__card--c{background:transparent;border:1px solid rgba(239,230,218,.25);color:var(--cr);justify-content:center;align-items:center;text-align:center;padding:28px 22px}
@@ -77,8 +77,8 @@ window.MM_SPA_CERT = "#cert"; // куда ведёт «Оформить серт
  .msg__ph{aspect-ratio:auto;height:100%;min-height:170px}
  .msg__num{left:8px;top:8px;font-size:10px;padding:4px 7px}.msg__hit{left:8px;right:auto;top:auto;bottom:8px;font-size:9px;padding:4px 7px}
  .msg__body{padding:14px 14px 12px}
- .msg__t{font-size:14.5px}.msg__d{font-size:12px;margin-top:8px}.msg__d li{margin-bottom:3px}
- .msg__row{padding-top:10px}.msg__price{font-size:16px}
+ .msg__t{font-size:15px}.msg__d{font-size:14px;margin-top:8px}.msg__d li{margin-bottom:3px}
+ .msg__row{padding-top:10px;gap:10px}.msg__price{font-size:16px}.msg__go{font-size:10.5px;letter-spacing:.1em;padding:0 10px}
  .msg__card--c{flex-direction:column}
 }
 .msp{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px;font-family:"MM Gilroy","Gilroy",Arial,sans-serif;visibility:hidden;opacity:0;transition:opacity .35s,visibility .35s}
@@ -96,6 +96,7 @@ window.MM_SPA_CERT = "#cert"; // куда ведёт «Оформить серт
 .msp__a--d{background:#2a1e18;color:#efe6da!important}
 .msp__a--l{border:1px solid #2a1e18;color:#2a1e18!important}
 @media (hover:hover){.msp__a--d:hover{background:#4a362c}.msp__a--l:hover{background:#2a1e18;color:#efe6da!important}}
+.msp__certs{display:flex;gap:10px}.msp__certs .msp__a{flex:1}
 .msp__x{all:unset;cursor:pointer;position:absolute;right:12px;top:12px;width:36px;height:36px;border-radius:50%;background:rgba(249,247,243,.9);color:#241913;display:flex;align-items:center;justify-content:center;font-size:20px;line-height:1}
 @media (prefers-reduced-motion:reduce){.msg *,.msp,.msp *{transition:none!important}}
 </style>
@@ -107,19 +108,24 @@ window.MM_SPA_CERT = "#cert"; // куда ведёт «Оформить серт
  var cards=D.map(function(it,i){var c=document.createElement('article');c.className='msg__card';
   c.innerHTML='<div class="msg__phw"><div class="msg__ph" style="background-image:url(&quot;'+it.img+'&quot;)"></div><span class="msg__num">'+(i<9?'0':'')+(i+1)+'</span>'+(HIT.indexOf(i)>=0?'<span class="msg__hit">хит</span>':'')+'</div>'+
    '<div class="msg__body"><div class="msg__dur">'+esc(it.dur)+'</div><h3 class="msg__t">'+esc(it.t)+'</h3>'+'<ul class="msg__d">'+it.p.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>'+
-   '<div class="msg__row"><span class="msg__price">'+esc(it.price)+'</span><button type="button" class="msg__go" data-i="'+i+'" aria-label="Записаться или подарить: '+esc(it.t)+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button></div></div>';
+   '<div class="msg__row"><span class="msg__price">'+esc(it.price)+'</span><button type="button" class="msg__go" data-i="'+i+'" aria-label="Выбрать программу: '+esc(it.t)+'">Выбрать программу<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button></div></div>';
   grid.appendChild(c);return c});
  var last=document.createElement('article');last.className='msg__card msg__card--c';
  last.innerHTML='<p>Не знаете, что выбрать? Администратор подберёт программу под ваше настроение.</p><a href="'+B+'" target="_blank">Записаться</a><a class="msg__link" href="#cert">Подарить сертификатом →</a>';
  grid.appendChild(last);cards.push(last);
  var C=window.MM_SPA_CERT||'#cert',pop=document.createElement('div');pop.className='msp';pop.setAttribute('role','dialog');pop.setAttribute('aria-modal','true');
- pop.innerHTML='<div class="msp__bg"></div><div class="msp__box"><button type="button" class="msp__x" aria-label="Закрыть">×</button><div class="msp__ph"></div><div class="msp__b"><div class="msp__dur"></div><h3 class="msp__t"></h3><div class="msp__price"></div><p class="msp__q">Как хотите оформить программу?</p><a class="msp__a msp__a--d" href="'+B+'" target="_blank" rel="noopener">Записаться онлайн</a><a class="msp__a msp__a--l msp__cert" href="'+C+'">Оформить сертификат</a></div></div>';
+ pop.innerHTML='<div class="msp__bg"></div><div class="msp__box"><button type="button" class="msp__x" aria-label="Закрыть">×</button><div class="msp__ph"></div><div class="msp__b"><div class="msp__dur"></div><h3 class="msp__t"></h3><div class="msp__price"></div><p class="msp__q">Как хотите оформить программу?</p><a class="msp__a msp__a--d" href="'+B+'" target="_blank" rel="noopener">Записаться онлайн</a><div class="msp__certs"></div></div></div>';
  document.body.appendChild(pop);
  function close(){pop.classList.remove('is-open')}
- function open(i){var it=D[i];pop.querySelector('.msp__ph').style.backgroundImage='url("'+it.img+'")';pop.querySelector('.msp__dur').textContent=it.dur;pop.querySelector('.msp__t').textContent=it.t;pop.querySelector('.msp__price').textContent=it.price;pop.classList.add('is-open');pop.querySelector('.msp__a--d').focus({preventScroll:true})}
+ function open(i){var it=D[i];pop.querySelector('.msp__ph').style.backgroundImage='url("'+it.img+'")';pop.querySelector('.msp__dur').textContent=it.dur;pop.querySelector('.msp__t').textContent=it.t;pop.querySelector('.msp__price').textContent=it.price;var cw=pop.querySelector('.msp__certs'),m=certOpts(it.t);cw.innerHTML='';(m.length?m:[null]).forEach(function(o){var x=document.createElement('a');x.className='msp__a msp__a--l msp__cert';x.href=C;x.textContent=m.length>1?'Сертификат · '+tail(o.text,it.t):'Оформить сертификат';x.onclick=function(e){close();goCert(e,o)};cw.appendChild(x)});pop.classList.add('is-open');pop.querySelector('.msp__a--d').focus({preventScroll:true})}
  grid.addEventListener('click',function(e){var b=e.target.closest('.msg__go');if(b){e.preventDefault();open(+b.dataset.i)}});
  pop.querySelector('.msp__bg').onclick=close;pop.querySelector('.msp__x').onclick=close;pop.querySelector('.msp__a--d').addEventListener('click',close);
- pop.querySelector('.msp__cert').addEventListener('click',function(e){close();var h=this.getAttribute('href');if(h.charAt(0)==='#'){var t=document.querySelector('a[name="'+h.slice(1)+'"]')||document.getElementById(h.slice(1));if(t){e.preventDefault();window.scrollTo({top:t.getBoundingClientRect().top+pageYOffset-60,behavior:'smooth'})}}});
+ function nrm(t){return String(t).toLowerCase().replace(/ё/g,'е').replace(/спа|программа/g,'').replace(/[^а-яa-z0-9]/g,'')}
+ function sel(){return document.querySelector('.t744 .js-product-option-variants')}
+ function certOpts(t){var s=sel(),k=nrm(t);if(!s||!k)return[];return [].filter.call(s.options,function(o){return nrm(o.text).indexOf(k)===0})}
+ function tail(o,t){var r=o.replace(/^.*?(\d+\s*мин.*)$/i,'$1');return r===o?o:r.trim()}
+ function goCert(e,o){var s=sel();if(o&&s){s.value=o.value;s.dispatchEvent(new Event('change',{bubbles:true}))}
+  var h=C;if(!e.defaultPrevented&&h.charAt(0)==='#'){var t=document.querySelector('a[name="'+h.slice(1)+'"]')||document.getElementById(h.slice(1));if(t){e.preventDefault();e.stopPropagation();window.scrollTo({top:t.getBoundingClientRect().top+pageYOffset-60,behavior:'smooth'})}}}
  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
  if('IntersectionObserver'in window){
   new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)root.classList.add('is-in')})},{threshold:.1}).observe(root);

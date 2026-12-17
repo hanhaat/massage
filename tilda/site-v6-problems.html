@@ -1,6 +1,6 @@
 <!-- «Подберём массаж» — интерактивный список (vlad, 2026-12-15).
      ТЕКСТЫ И ФОТО МЕНЯТЬ ЗДЕСЬ, в массиве MM_PICK ниже: t — пункт, k — что подойдёт, d — пояснение, img — ссылка на фото
-     (загрузите фото в Тильду → «Скопировать ссылку»). link — куда ведёт кнопка (по умолчанию онлайн-запись). -->
+     (загрузите фото в Тильду → «Скопировать ссылку»). link — куда ведёт кнопка (по умолчанию онлайн-запись), b — текст кнопки (по умолчанию «Записаться»). -->
 <script>
 window.MM_PICK = [
   {"t": "Болит спина или шея", "k": "Лечебный или классический массаж", "d": "Снимем мышечное напряжение и поможем вернуть свободу движений.", "img": "https://static.tildacdn.com/tild6636-6630-4466-b532-396663346631/image.png"},
@@ -10,8 +10,8 @@ window.MM_PICK = [
   {"t": "Беспокоят отёки и тяжесть в ногах", "k": "Лимфодренажный или LPG-массаж", "d": "Поможем уменьшить отёчность и вернуть лёгкость ногам.", "img": "https://static.tildacdn.com/tild3138-6263-4130-b433-313463383533/image.png"},
   {"t": "Хочу скорректировать фигуру", "k": "Антицеллюлитный или LPG-массаж", "d": "Работа над рельефом тела, тонусом и упругостью кожи.", "img": "https://static.tildacdn.com/tild3464-3966-4765-b838-653461316465/image.png"},
   {"t": "Хочу выглядеть свежее", "k": "Массаж лица или СПА для лица", "d": "Бережный уход для свежего и отдохнувшего вида.", "img": "https://static.tildacdn.com/tild3039-3464-4363-a531-323039626534/image.png"},
-  {"t": "Хочу порадовать близкого человека", "k": "Подарочный сертификат", "d": "Время для себя, которое приятно дарить.", "img": "https://static.tildacdn.com/tild3663-3534-4433-b136-393139623962/novoselovphoto_0065.jpg"},
-  {"t": "Хочу отдохнуть вдвоём", "k": "Парный массаж", "d": "Два мастера, один кабинет и удовольствие на двоих.", "img": "https://static.tildacdn.com/tild3435-6539-4566-b436-313134376163/novoselovphoto_0011_.jpg"},
+  {"t": "Хочу порадовать близкого человека", "k": "Подарочный сертификат", "d": "Время для себя, которое приятно дарить.", "b": "Купить сертификат", "link": "#cert", "img": "https://static.tildacdn.com/tild3663-3534-4433-b136-393139623962/novoselovphoto_0065.jpg"},
+  {"t": "Хочу отдохнуть вдвоём", "k": "Парный массаж", "d": "Два мастера, один кабинет и удовольствие на двоих.", "b": "Оставить заявку", "link": "#popup:myform1", "img": "https://static.tildacdn.com/tild3435-6539-4566-b436-313134376163/novoselovphoto_0011_.jpg"},
   {"t": "Хочу полной перезагрузки", "k": "СПА-программы", "d": "Несколько часов заботы о теле и отдыха от суеты.", "img": "https://static.tildacdn.com/tila3435-6438-4162-a531-396665316262/30.png"}
 ];
 window.MM_PICK_BOOK = 'https://beauty.dikidi.net/record/376353';
@@ -119,7 +119,7 @@ window.MM_PICK_BOOK = 'https://beauty.dikidi.net/record/376353';
   var n=(i<9?'0':'')+(i+1)+'/';
   li.innerHTML='<button class="mmp__btnrow" role="tab" type="button"><span class="mmp__t"><span class="mmp__n">'+n+'</span><span>'+it.t+'</span></span><span class="mmp__k">'+it.k+'</span></button>'+
    '<div class="mmp__acc"><div><div class="mmp__accin"><div class="mmp__accimg" style="background-image:url(\''+it.img+'\')"></div><div class="mmp__over">Подойдёт</div><div class="mmp__acck">'+it.k+'</div><p class="mmp__accd">'+it.d+'</p>'+
-   '<a class="mmp__btn mmp__btn--fill" href="'+lk(i)+'"'+(ext(lk(i))?' target="_blank"':'')+'>Записаться</a></div></div></div>';
+   '<a class="mmp__btn mmp__btn--fill" href="'+lk(i)+'"'+(ext(lk(i))?' target="_blank"':'')+'>'+(it.b||'Записаться')+'</a></div></div></div>';
   var b=li.querySelector('.mmp__btnrow');
   b.addEventListener('click',function(){set(i)});
   b.addEventListener('mouseenter',function(){ if(matchMedia('(hover:hover) and (min-width:761px)').matches){clearTimeout(timer);timer=setTimeout(function(){set(i)},90)} });
@@ -133,7 +133,7 @@ window.MM_PICK_BOOK = 'https://beauty.dikidi.net/record/376353';
   imgs.forEach(function(m,k){ m.classList.remove('is-out'); if(k===prev){m.classList.remove('is-on');m.classList.add('is-out')} else if(k!==i) m.classList.remove('is-on') });
   void imgs[i].offsetWidth; imgs[i].classList.add('is-on');
   cap.classList.add('mmp__swap'); kind.textContent=D[i].k; desc.textContent=D[i].d;
-  book.href=lk(i); book.target=ext(lk(i))?'_blank':'';
+  book.href=lk(i); book.target=ext(lk(i))?'_blank':''; book.textContent=D[i].b||'Записаться';
   requestAnimationFrame(function(){requestAnimationFrame(function(){cap.classList.remove('mmp__swap')})});
  }
  D.forEach(function(it){var p=new Image(); p.src=it.img});
