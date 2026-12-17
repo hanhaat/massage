@@ -15,8 +15,9 @@ window.MM_SPA = [
   {"t": "Кедровое СПА", "dur": "120 мин", "price": "5 000 ₽", "p": ["Фитобочка", "Скрабирование кедровым скрабом", "Массаж по кедровому маслу (60 мин)", "Отдых, травяной чай и кедровые конфеты"], "img": "https://static.tildacdn.com/tild3433-3939-4436-a131-396264376337/Instagram_post_-_20.png"},
   {"t": "СПА-программа «Антистресс»", "dur": "90 мин", "price": "4 000 ₽", "p": ["Магниевая ванна с гидромассажем", "Релаксирующий массаж тела (60 мин)", "Отдых, ромашковый чай и орехи"], "img": "https://static.tildacdn.com/tild6534-6337-4532-b039-323465343538/Group_151.png"}
 ];
-window.MM_SPA_HIT = [7, 6, 3]; // номера программ с пометкой «хит» (считая с 0)
+window.MM_SPA_HIT = [4, 2]; // номера программ с пометкой «хит» (считая с 0)
 window.MM_SPA_BOOK = "https://beauty.dikidi.net/record/376353";
+window.MM_SPA_CERT = "#cert"; // куда ведёт «Оформить сертификат» в окне
 </script>
 <section class="msg" id="mm-spa">
  <div class="msg__in">
@@ -51,10 +52,12 @@ window.MM_SPA_BOOK = "https://beauty.dikidi.net/record/376353";
 .msg__body{padding:20px 20px 18px;display:flex;flex-direction:column;flex:1}
 .msg__dur{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--br);margin-bottom:8px}
 .msg__t{margin:0;font-weight:400;font-size:17px;line-height:1.25;letter-spacing:.04em;text-transform:uppercase}
-.msg__d{margin:10px 0 0;font-size:12.5px;line-height:1.55;color:var(--mu2)}
+.msg__d{margin:12px 0 0;padding:0;list-style:none;font-size:12.5px;line-height:1.4;color:var(--mu2)}
+.msg__d li{position:relative;padding-left:13px;margin:0 0 5px}
+.msg__d li:before{content:"";position:absolute;left:0;top:.6em;width:5px;height:1px;background:var(--br)}
 .msg__row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:16px}
 .msg__price{font-size:18px;white-space:nowrap}
-.msg__go{display:inline-flex;align-items:center;justify-content:center;height:30px;padding:0 14px;border-radius:999px;border:1px solid var(--ink);font-size:17px;line-height:1;color:var(--ink)!important;text-decoration:none!important;transition:background .3s,color .3s}
+.msg__go{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;height:30px;padding:0 14px;border-radius:999px;border:1px solid var(--ink);font-size:17px;line-height:1;color:var(--ink)!important;text-decoration:none!important;transition:background .3s,color .3s}
 @media (hover:hover){.msg__go:hover{background:var(--ink);color:var(--card)!important}}
 .msg__card--c{background:transparent;border:1px solid rgba(239,230,218,.25);color:var(--cr);justify-content:center;align-items:center;text-align:center;padding:28px 22px}
 .msg__card--c p{margin:0;font-size:17px;line-height:1.45}
@@ -72,11 +75,27 @@ window.MM_SPA_BOOK = "https://beauty.dikidi.net/record/376353";
  .msg__ph{aspect-ratio:auto;height:100%;min-height:170px}
  .msg__num{left:8px;top:8px;font-size:10px;padding:4px 7px}.msg__hit{left:8px;right:auto;top:auto;bottom:8px;font-size:9px;padding:4px 7px}
  .msg__body{padding:14px 14px 12px}
- .msg__t{font-size:14.5px}.msg__d{font-size:12px;margin-top:6px}
+ .msg__t{font-size:14.5px}.msg__d{font-size:12px;margin-top:8px}.msg__d li{margin-bottom:3px}
  .msg__row{padding-top:10px}.msg__price{font-size:16px}
  .msg__card--c{flex-direction:column}
 }
-@media (prefers-reduced-motion:reduce){.msg *{transition:none!important}}
+.msp{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px;font-family:"MM Gilroy","Gilroy",Arial,sans-serif;visibility:hidden;opacity:0;transition:opacity .35s,visibility .35s}
+.msp.is-open{visibility:visible;opacity:1}
+.msp__bg{position:absolute;inset:0;background:rgba(20,13,10,.62);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.msp__box{position:relative;width:100%;max-width:440px;background:#f9f7f3;color:#241913;border-radius:18px;overflow:hidden;transform:translateY(24px);transition:transform .45s cubic-bezier(.22,1,.36,1);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.msp.is-open .msp__box{transform:none}
+.msp__ph{height:170px;background:#35271f center/cover no-repeat}
+.msp__b{padding:26px 28px 28px}
+.msp__dur{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#6e3b28;margin-bottom:8px}
+.msp__t{margin:0;font-weight:400;font-size:21px;line-height:1.2;letter-spacing:.03em;text-transform:uppercase}
+.msp__price{margin-top:8px;font-size:17px}
+.msp__q{margin:20px 0 12px;font-size:14px;color:#5c5047}
+.msp__a{display:flex;align-items:center;justify-content:center;height:52px;border-radius:999px;font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;text-decoration:none!important;margin-top:10px;transition:background .3s,color .3s}
+.msp__a--d{background:#2a1e18;color:#efe6da!important}
+.msp__a--l{border:1px solid #2a1e18;color:#2a1e18!important}
+@media (hover:hover){.msp__a--d:hover{background:#4a362c}.msp__a--l:hover{background:#2a1e18;color:#efe6da!important}}
+.msp__x{all:unset;cursor:pointer;position:absolute;right:12px;top:12px;width:36px;height:36px;border-radius:50%;background:rgba(249,247,243,.9);color:#241913;display:flex;align-items:center;justify-content:center;font-size:20px;line-height:1}
+@media (prefers-reduced-motion:reduce){.msg *,.msp,.msp *{transition:none!important}}
 </style>
 <script>
 (function(){
@@ -86,11 +105,20 @@ window.MM_SPA_BOOK = "https://beauty.dikidi.net/record/376353";
  var cards=D.map(function(it,i){var c=document.createElement('article');c.className='msg__card';
   c.innerHTML='<div class="msg__phw"><div class="msg__ph" style="background-image:url(&quot;'+it.img+'&quot;)"></div><span class="msg__num">'+(i<9?'0':'')+(i+1)+'</span>'+(HIT.indexOf(i)>=0?'<span class="msg__hit">хит</span>':'')+'</div>'+
    '<div class="msg__body"><div class="msg__dur">'+esc(it.dur)+'</div><h3 class="msg__t">'+esc(it.t)+'</h3><p class="msg__d">'+esc(it.p.join(' · '))+'</p>'+
-   '<div class="msg__row"><span class="msg__price">'+esc(it.price)+'</span><a class="msg__go" href="'+B+'" target="_blank" aria-label="Записаться: '+esc(it.t)+'">⟶</a></div></div>';
+   '<div class="msg__row"><span class="msg__price">'+esc(it.price)+'</span><button type="button" class="msg__go" data-i="'+i+'" aria-label="Записаться или подарить: '+esc(it.t)+'">⟶</button></div></div>';
   grid.appendChild(c);return c});
  var last=document.createElement('article');last.className='msg__card msg__card--c';
  last.innerHTML='<p>Не знаете, что выбрать? Администратор подберёт программу под ваше настроение.</p><a href="'+B+'" target="_blank">Записаться</a><a class="msg__link" href="#cert">Подарить сертификатом →</a>';
  grid.appendChild(last);cards.push(last);
+ var C=window.MM_SPA_CERT||'#cert',pop=document.createElement('div');pop.className='msp';pop.setAttribute('role','dialog');pop.setAttribute('aria-modal','true');
+ pop.innerHTML='<div class="msp__bg"></div><div class="msp__box"><button type="button" class="msp__x" aria-label="Закрыть">×</button><div class="msp__ph"></div><div class="msp__b"><div class="msp__dur"></div><h3 class="msp__t"></h3><div class="msp__price"></div><p class="msp__q">Как хотите оформить программу?</p><a class="msp__a msp__a--d" href="'+B+'" target="_blank" rel="noopener">Записаться онлайн</a><a class="msp__a msp__a--l msp__cert" href="'+C+'">Оформить сертификат</a></div></div>';
+ document.body.appendChild(pop);
+ function close(){pop.classList.remove('is-open')}
+ function open(i){var it=D[i];pop.querySelector('.msp__ph').style.backgroundImage='url("'+it.img+'")';pop.querySelector('.msp__dur').textContent=it.dur;pop.querySelector('.msp__t').textContent=it.t;pop.querySelector('.msp__price').textContent=it.price;pop.classList.add('is-open');pop.querySelector('.msp__a--d').focus({preventScroll:true})}
+ grid.addEventListener('click',function(e){var b=e.target.closest('.msg__go');if(b){e.preventDefault();open(+b.dataset.i)}});
+ pop.querySelector('.msp__bg').onclick=close;pop.querySelector('.msp__x').onclick=close;pop.querySelector('.msp__a--d').addEventListener('click',close);
+ pop.querySelector('.msp__cert').addEventListener('click',function(e){close();var h=this.getAttribute('href');if(h.charAt(0)==='#'){var t=document.querySelector('a[name="'+h.slice(1)+'"]')||document.getElementById(h.slice(1));if(t){e.preventDefault();window.scrollTo({top:t.getBoundingClientRect().top+pageYOffset-60,behavior:'smooth'})}}});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
  if('IntersectionObserver'in window){
   new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)root.classList.add('is-in')})},{threshold:.1}).observe(root);
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var k=cards.indexOf(e.target)%4;setTimeout(function(){e.target.classList.add('is-in')},k*90);io.unobserve(e.target)}})},{threshold:.15});
