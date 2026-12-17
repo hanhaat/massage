@@ -341,6 +341,41 @@ def footer():
 
 ALL = ['about', 'problems', 'price_head', 'whyus', 'team', 'reviews_head', 'spa', 'cert_head', 'gallery', 'contacts', 'footer']
 
+
+# Anna 2026-12-17: «Наша студия» collage as Zero (was T123 6930578201) so photos can be swapped in the Zero editor.
+# Order = old MM_STUDIO: 1 wide, 2-3 tall | 4,6 tall, 5 wide (phone: wide, pair, pair, wide).
+STUDIO6 = ['https://static.tildacdn.com/' + u for u in [
+    'tila3164-3462-4431-b363-633835616339/mm-room-wide.jpg', 'tila3862-6130-4533-a338-663338353539/mm-hair-wash.jpg',
+    'tila3831-3062-4966-a666-353536326632/mm-room-tall.jpg', 'tila3362-3730-4264-b432-326564376336/mm-shelf-diffusers.jpg',
+    'tild6437-3366-4135-b239-623563373435/0005.jpg', 'tild6634-3730-4365-a232-623664363836/646625.jpg']]
+
+
+def studio():
+    b = Builder(bg=DARK, pad=(90, 20, 90, 20), pad_m=(64, 16, 70, 16), gap=40, gap_m=26)
+    top = b.group(None, gap=16, wmode='fixed', width=CW, name='Head')
+    ov(b, top, 'Наша студия', align='left')
+    b.els[-1]['color'] = TAN
+    b.text(top, 'Пространство, где каждая деталь располагает к отдыху', {1200: 40, 640: 32, 360: 28}, color=CREAM_T,
+           weight=400, lh=1.12, wmode='fixed', width={1200: 640, 960: 640, 640: 600, 480: 440, 360: 320}, anim=('fadeinup', 0.1, 1.2))
+    G = {1200: 14, 960: 14, 640: 8, 480: 8, 360: 8}
+    col = {r: (CW[r] - 3 * G[r]) // 4 for r in (1200, 960)}
+    WIDE_W = {1200: 2 * col[1200] + 14, 960: 2 * col[960] + 14, 640: 600, 480: 440, 360: 320}
+    WIDE_H = {1200: 367, 960: 300, 640: 400, 480: 293, 360: 213}
+    TALL_W = {1200: col[1200], 960: col[960], 640: 296, 480: 216, 360: 156}
+    TALL_H = {1200: 367, 960: 300, 640: 395, 480: 288, 360: 208}
+    grid = b.group(None, gap=G, wmode='fixed', width=CW, name='Фото (меняйте картинки здесь)')
+    def wide(parent, i):
+        b.image(parent, STUDIO6[i], WIDE_W, WIDE_H, wmode='fixed', radius=6, anim=('fadeinup', 0.05 * i, 1.2), name=f'Фото {i + 1}')
+    def pair(parent, i, j):
+        pr = b.group(parent, direction='row', gap=G, name='pair')
+        for k in (i, j):
+            b.image(pr, STUDIO6[k], TALL_W, TALL_H, wmode='fixed', radius=6, anim=('fadeinup', 0.05 * k, 1.2), name=f'Фото {k + 1}')
+    r1 = b.group(grid, direction={1200: 'row', 640: 'column'}, gap=G, name='row 1')
+    wide(r1, 0); pair(r1, 1, 2)
+    r2 = b.group(grid, direction={1200: 'row', 640: 'column'}, gap=G, name='row 2')
+    pair(r2, 3, 5); wide(r2, 4)
+    return b
+
 if __name__ == '__main__':
     for name in sys.argv[1:] or ALL:
         b = globals()[name]()
