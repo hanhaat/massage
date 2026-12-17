@@ -17,7 +17,7 @@
   var arr='<svg viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg>';
   var nav=document.createElement('div'); nav.className='mm-tabnav';
   nav.innerHTML='<button type="button" aria-label="Предыдущая вкладка" style="transform:scaleX(-1)">'+arr+'</button><span></span><button type="button" aria-label="Следующая вкладка">'+arr+'</button>';
-  var wrap=rec.querySelector('.t397__wrapper'); (wrap.parentNode).insertBefore(nav,wrap.nextSibling);
+  var wrap=rec.querySelector('.t397__wrapper'),col=wrap.closest('.t397__col')||wrap; col.parentNode.insertBefore(nav,col.nextSibling); /* после колонки: на телефоне колонка — горизонтальный скролл */
   var lab=nav.querySelector('span'), b=nav.querySelectorAll('button');
   function cur(){for(var i=0;i<tabs.length;i++)if(tabs[i].classList.contains('t397__tab_active'))return i;return 0}
   function upd(){lab.textContent=(cur()+1)+' / '+tabs.length}
