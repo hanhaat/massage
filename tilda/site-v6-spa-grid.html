@@ -104,7 +104,7 @@ window.MM_SPA_CERT = "#cert"; // куда ведёт «Оформить серт
  var esc=function(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML};
  var cards=D.map(function(it,i){var c=document.createElement('article');c.className='msg__card';
   c.innerHTML='<div class="msg__phw"><div class="msg__ph" style="background-image:url(&quot;'+it.img+'&quot;)"></div><span class="msg__num">'+(i<9?'0':'')+(i+1)+'</span>'+(HIT.indexOf(i)>=0?'<span class="msg__hit">хит</span>':'')+'</div>'+
-   '<div class="msg__body"><div class="msg__dur">'+esc(it.dur)+'</div><h3 class="msg__t">'+esc(it.t)+'</h3'<ul class="msg__d">'+it.p.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>'+
+   '<div class="msg__body"><div class="msg__dur">'+esc(it.dur)+'</div><h3 class="msg__t">'+esc(it.t)+'</h3>'+'<ul class="msg__d">'+it.p.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>'+
    '<div class="msg__row"><span class="msg__price">'+esc(it.price)+'</span><button type="button" class="msg__go" data-i="'+i+'" aria-label="Записаться или подарить: '+esc(it.t)+'">⟶</button></div></div>';
   grid.appendChild(c);return c});
  var last=document.createElement('article');last.className='msg__card msg__card--c';
