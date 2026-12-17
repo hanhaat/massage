@@ -57,8 +57,10 @@ window.MM_SPA_CERT = "#cert"; // куда ведёт «Оформить серт
 .msg__d li:before{content:"";position:absolute;left:0;top:.6em;width:5px;height:1px;background:var(--br)}
 .msg__row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:16px}
 .msg__price{font-size:18px;white-space:nowrap}
-.msg__go{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;height:30px;padding:0 14px;border-radius:999px;border:1px solid var(--ink);font-size:17px;line-height:1;color:var(--ink)!important;text-decoration:none!important;transition:background .3s,color .3s}
-@media (hover:hover){.msg__go:hover{background:var(--ink);color:var(--card)!important}}
+.msg__go{all:unset;box-sizing:border-box;cursor:pointer;flex:none;display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:var(--bg);color:var(--cr);transition:background .35s,transform .35s var(--e2)}
+.msg__go svg{display:block;width:18px;height:18px;transition:transform .35s var(--e2)}
+@media (hover:hover){.msg__go:hover{background:var(--br)}.msg__go:hover svg{transform:translateX(3px)}}
+.msg__go:focus-visible{outline:1px solid var(--br);outline-offset:3px}
 .msg__card--c{background:transparent;border:1px solid rgba(239,230,218,.25);color:var(--cr);justify-content:center;align-items:center;text-align:center;padding:28px 22px}
 .msg__card--c p{margin:0;font-size:17px;line-height:1.45}
 .msg__card--c a{margin-top:22px;display:inline-flex;align-items:center;height:48px;padding:0 26px;border-radius:999px;background:var(--bei);color:var(--ink)!important;text-decoration:none!important;font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase}
@@ -105,7 +107,7 @@ window.MM_SPA_CERT = "#cert"; // куда ведёт «Оформить серт
  var cards=D.map(function(it,i){var c=document.createElement('article');c.className='msg__card';
   c.innerHTML='<div class="msg__phw"><div class="msg__ph" style="background-image:url(&quot;'+it.img+'&quot;)"></div><span class="msg__num">'+(i<9?'0':'')+(i+1)+'</span>'+(HIT.indexOf(i)>=0?'<span class="msg__hit">хит</span>':'')+'</div>'+
    '<div class="msg__body"><div class="msg__dur">'+esc(it.dur)+'</div><h3 class="msg__t">'+esc(it.t)+'</h3>'+'<ul class="msg__d">'+it.p.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>'+
-   '<div class="msg__row"><span class="msg__price">'+esc(it.price)+'</span><button type="button" class="msg__go" data-i="'+i+'" aria-label="Записаться или подарить: '+esc(it.t)+'">⟶</button></div></div>';
+   '<div class="msg__row"><span class="msg__price">'+esc(it.price)+'</span><button type="button" class="msg__go" data-i="'+i+'" aria-label="Записаться или подарить: '+esc(it.t)+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button></div></div>';
   grid.appendChild(c);return c});
  var last=document.createElement('article');last.className='msg__card msg__card--c';
  last.innerHTML='<p>Не знаете, что выбрать? Администратор подберёт программу под ваше настроение.</p><a href="'+B+'" target="_blank">Записаться</a><a class="msg__link" href="#cert">Подарить сертификатом →</a>';
