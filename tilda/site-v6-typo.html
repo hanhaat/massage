@@ -1,36 +1,52 @@
-<!-- MM-TYPO: переносы слов и висячие предлоги (Анна, 2026-12-16). Добавлено в конец стилевого T123. -->
+<!-- MM-TYPO: типографика (Анна/vlad, 2026-12-17). БЕЗ переносов с дефисом.
+     Предлоги и короткие слова «приклеены» к следующему слову, последнее слово абзаца не остаётся одно на строке.
+     Плюс плавная прокрутка к разделам по ссылкам меню. Добавлено в конец стилевого T123. -->
 <style>
-/* переносы по слогам в обычном тексте (нужен lang="ru", его ставит скрипт ниже) */
-#allrecords p,#allrecords li,#allrecords td,#allrecords .t-text,#allrecords .t-descr,
-#allrecords .mmp__d,#allrecords .mrv__t,#allrecords .msg__p{-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word}
-/* заголовки, кнопки, телефоны и подписи — без переносов, строки выравниваются по длине */
-#allrecords h1,#allrecords h2,#allrecords h3,#allrecords .t-title,#allrecords .t-name,#allrecords a,#allrecords button,
-#allrecords [class*="__h"],#allrecords [class*="__over"],#allrecords [class*="__tel"]{-webkit-hyphens:manual;hyphens:manual}
-#allrecords h1,#allrecords h2,#allrecords h3,#allrecords [class*="__h"]{text-wrap:balance}
-#allrecords p,#allrecords .t-descr{text-wrap:pretty}
+#allrecords,#allrecords *{-webkit-hyphens:manual!important;hyphens:manual!important}
+#allrecords p,#allrecords li,#allrecords .t-text,#allrecords .t-descr,#allrecords .tn-atom{text-wrap:pretty}
+#allrecords h1,#allrecords h2,#allrecords h3,#allrecords .t-title,#allrecords [class*="__h"]{text-wrap:balance}
 </style>
 <script>
 (function(){
  document.documentElement.lang='ru';
+ var NB='\u00A0';
  /* неразрывный пробел после коротких слов и предлогов, перед тире, между числом и словом */
- var SHORT=/(^|[\s(«"„])([а-яёА-ЯЁ]{1,2}|без|для|под|над|при|про|что|как|или|из-за|из-под)\s+(?=\S)/g,
-     DASH=/\s+([—–])/g, NUM=/(\d)\s+(?=[а-яёА-ЯЁ%₽])/g, SKIP={SCRIPT:1,STYLE:1,TEXTAREA:1,INPUT:1,NOSCRIPT:1,CODE:1};
- function fix(root){
-  var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+ var SHORT=/(^|[\s(«"„\u00A0])([а-яёА-ЯЁ]{1,3}|без|для|под|над|при|про|что|как|или|из-за|из-под|после|перед|через)\s+(?=\S)/g,
+     DASH=/\s+([—–])/g, NUM=/(\d)\s+(?=[а-яёА-ЯЁ%₽])/g, SKIP={SCRIPT:1,STYLE:1,TEXTAREA:1,INPUT:1,NOSCRIPT:1,CODE:1,svg:1};
+ function texts(root){var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
    var p=n.parentNode; return (!p||SKIP[p.nodeName]||!/\s/.test(n.nodeValue))?2:1;}}),n,list=[];
-  while(n=w.nextNode())list.push(n);
-  list.forEach(function(n){var v=n.nodeValue,o=v;
-   v=v.replace(SHORT,'$1$2 ').replace(SHORT,'$1$2 ').replace(DASH,' $1').replace(NUM,'$1 ');
-   if(v!==o)n.nodeValue=v;});
- }
- function zero(){ /* в Zero-блоках переносим только мелкий текст (< 20px), заголовки не трогаем */
-  document.querySelectorAll('#allrecords .tn-atom').forEach(function(e){
-   var fs=parseFloat(getComputedStyle(e).fontSize)||0; var h=fs<20?'auto':'manual';
-   e.style.webkitHyphens=h;e.style.hyphens=h;});}
- function run(){var r=document.getElementById('allrecords');if(r){fix(r);zero();}}
- window.addEventListener('resize',function(){clearTimeout(run.t);run.t=setTimeout(zero,300);});
+  while(n=w.nextNode())list.push(n);return list;}
+ function glue(root){texts(root).forEach(function(n){var v=n.nodeValue,o=v;
+   v=v.replace(SHORT,'$1$2'+NB).replace(SHORT,'$1$2'+NB).replace(DASH,NB+'$1').replace(NUM,'$1'+NB);
+   if(v!==o)n.nodeValue=v;});}
+ /* последнее слово абзаца не остаётся одно: склеиваем два последних слова */
+ var BLOCKS='p,li,h1,h2,h3,h4,.tn-atom,.t-text,.t-descr,.t-title,.t-name,td,[class*="__h"],[class*="__p"],[class*="__d"],[class*="__t"]';
+ function orphans(root){root.querySelectorAll(BLOCKS).forEach(function(el){
+   if(el.closest('a,button')&&el.textContent.length<40)return;
+   var t=el.textContent.trim();if(t.split(/\s+/).length<4)return;
+   var list=texts(el);for(var i=list.length-1;i>=0;i--){var n=list[i],v=n.nodeValue.replace(/\s+$/,'');
+     var m=v.match(/^([\s\S]*\S)[ \t\n]+(\S{1,14})$/);
+     if(m){n.nodeValue=m[1]+NB+m[2]+n.nodeValue.slice(v.length);return}
+     if(/\S/.test(v))return;}
+ });}
+ function run(){var r=document.getElementById('allrecords');if(r){glue(r);orphans(r);}}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
- window.addEventListener('load',function(){run();setTimeout(run,1500);});
+ window.addEventListener('load',function(){run();setTimeout(run,1500);setTimeout(run,4000);});
+
+ /* плавная прокрутка к разделам */
+ function target(h){if(!h||h.length<2||/^#(popup|order|price|!|prodpopup|opencart)/i.test(h))return null;
+  var id=decodeURIComponent(h.slice(1)),low=id.toLowerCase();
+  var a=[].slice.call(document.querySelectorAll('a[name]')).filter(function(x){return x.name.toLowerCase()===low})[0];
+  return a||document.getElementById(id);}
+ function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
+ function go(el){var y0=pageYOffset,y1=Math.max(0,el.getBoundingClientRect().top+y0-(innerWidth<961?60:72)),d=y1-y0,
+   dur=Math.min(1400,Math.max(600,Math.abs(d)*.35)),t0=null;
+  function step(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/dur);window.scrollTo(0,y0+d*ease(k));if(k<1)requestAnimationFrame(step);}
+  requestAnimationFrame(step);}
+ window.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;
+  var el=target(a.getAttribute('href'));if(!el)return;e.preventDefault();e.stopPropagation();
+  var ov=document.querySelector('.mm-overlay.is-open');if(ov){ov.classList.remove('is-open');document.body.style.overflow='';}
+  setTimeout(function(){go(el)},ov?250:0);},true);
 })();
 </script>
 <!-- /MM-TYPO -->

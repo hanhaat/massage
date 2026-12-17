@@ -67,8 +67,8 @@ def about():
     b.ab.update({'ab_bgimg': HANDS_BG, 'ab_bgsize': 'cover', 'ab_bgposition': 'center center', 'ab_bgattachment': 'scroll',
                  'ab_flexalignitems': 'center'})
     top = b.group(None, direction='row', justify='flex-end', wmode='fixed', width=CW, name='top link')
-    b.text(top, '<a href="#services" style="color:inherit;border-bottom:1px solid #241913;padding-bottom:2px">Подобрать массаж</a>',
-           {1200: 14, 360: 12}, color=INK, weight=500, ls=0.5, upper=True, wmode='fixed', width=200, align='right', anim='fadein')
+    b.text(top, '<a href="#services" style="color:inherit;border-bottom:1px solid #241913;padding-bottom:2px">ПОДОБРАТЬ МАССАЖ</a>',
+           {1200: 14, 360: 12}, color=INK, weight=500, ls=0.5, upper=False, wmode='fixed', width=200, align='right', anim='fadein')
     # Anna 2026-12-15: too much empty space on top (desktop + phone)
     wrap = b.group(None, wmode='fixed', width=CW, padding='70 0 0 0', name='wrap')
     b.groups[-1].update({'padding-res-960': '60 0 0 0', 'padding-res-640': '25 0 0 0', 'padding-res-480': '20 0 0 0', 'padding-res-360': '18 0 0 0'})
@@ -86,7 +86,7 @@ def about():
             vline(b, nr, {1200: 100, 360: 110}, INK, 0.55)
         c = b.group(nr, gap=12, padding='16 0 0 0', name=n, wmode='fixed', width={1200: 190, 960: 165, 640: 180, 480: 132, 360: 96})
         b.text(c, n, {1200: 40, 960: 36, 360: 30}, color=INK, weight=300, lh=1, anim=('fadeinup', 0.12 * i, 1.1))
-        b.text(c, d, {1200: 12, 360: 11}, color=MUT, weight=500, lh=1.35, anim=('fadein', 0.12 * i + 0.15))
+        b.text(c, d, {1200: 15, 640: 14, 360: 13}, color=MUT, weight=500, lh=1.35, anim=('fadein', 0.12 * i + 0.15))
     return b
 
 
