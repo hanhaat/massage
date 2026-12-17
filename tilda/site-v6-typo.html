@@ -32,6 +32,9 @@
  function run(){var r=document.getElementById('allrecords');if(r){glue(r);orphans(r);}}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
  window.addEventListener('load',function(){run();setTimeout(run,1500);setTimeout(run,4000);});
+ /* тексты, которые появляются позже (окна, слайдеры, «Показать ещё») */
+ if(window.MutationObserver){var tm;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(function(){run();glue(document.body);},150)})
+  .observe(document.body,{childList:true,subtree:true,characterData:true});}
 
  /* плавная прокрутка к разделам */
  function target(h){if(!h||h.length<2||/^#(popup|order|price|!|prodpopup|opencart)/i.test(h))return null;
