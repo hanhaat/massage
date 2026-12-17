@@ -50,6 +50,7 @@
  window.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;
   var el=target(a.getAttribute('href'));if(!el)return;e.preventDefault();e.stopPropagation();
   var ov=document.querySelector('.mm-overlay.is-open');if(ov){ov.classList.remove('is-open');document.body.style.overflow='';}
+  [].forEach.call(document.querySelectorAll('.msp.is-open'),function(p){p.classList.remove('is-open')});
   setTimeout(function(){go(el)},ov?250:0);},true);
 })();
 </script>
