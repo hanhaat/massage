@@ -1,0 +1,26 @@
+<!-- MM-CART: корзина сертификатов и формы (ТЗ 17.12) — поля доставки только для курьера, ссылка на политику, русские подписи -->
+<style>
+.t706 .mm-hide{display:none!important}
+.t706 .mm-pol,.t702 .mm-pol{text-decoration:underline;color:inherit}
+</style>
+<script>
+(function(){
+ var RU={'Your order':'Ваш заказ','Your order:':'Ваш заказ:','Total':'Итого','Total:':'Итого:','Undo':'Отменить удаление','Subtotal':'Сумма','Subtotal:':'Сумма:','Checkout':'Оформить заказ','Pay':'Оплатить','Delivery':'Доставка','Delivery:':'Доставка:'};
+ var POL=window.MM_POLICY||'/policy';
+ function ru(root){var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode()){var t=n.nodeValue.trim();if(RU[t])n.nodeValue=n.nodeValue.replace(t,RU[t])}}
+ function pol(root){[].forEach.call(root.querySelectorAll('.t-input-group_cb .t-input-title,.t-input-group_cb .t-checkbox__control span'),function(el){
+   if(el.querySelector('a'))return;var h=el.innerHTML,m=h.match(/Политик[аиуе]\s*(?:&nbsp;|\s)*конфиденциальности/);
+   if(m)el.innerHTML=h.replace(m[0],'<a class="mm-pol" href="'+POL+'" target="_blank" rel="noopener">'+m[0]+'</a>')})}
+ function courier(cart){var t=(cart.querySelector('.t706__cartwin-products')||{}).textContent||'';
+   if(!t&&window.tcart&&tcart.products)t=JSON.stringify(tcart.products);return /курьер/i.test(t)}
+ function delivery(cart){var on=courier(cart);
+  [].forEach.call(cart.querySelectorAll('.t-input-group'),function(g){var n=g.getAttribute('data-field-name')||((g.querySelector('input,textarea')||{}).name)||'';
+   if(!/^(Адрес доставки|Удобное время)/i.test(n))return;g.classList.toggle('mm-hide',!on);
+   var f=g.querySelector('input,textarea');if(!f)return;
+   if(on){f.setAttribute('data-tilda-req','1');f.setAttribute('aria-required','true')}else{f.removeAttribute('data-tilda-req');f.removeAttribute('aria-required');f.value=''}})}
+ function run(){[].forEach.call(document.querySelectorAll('.t706'),function(c){ru(c);pol(c);delivery(c)});[].forEach.call(document.querySelectorAll('.t702'),pol)}
+ function init(){run();var busy=0;new MutationObserver(function(){if(busy)return;busy=1;setTimeout(function(){run();busy=0},60)}).observe(document.body,{childList:true,subtree:true,characterData:true})}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+<!-- /MM-CART -->
