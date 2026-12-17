@@ -11,13 +11,13 @@
  document.documentElement.lang='ru';
  var NB='\u00A0';
  /* неразрывный пробел после коротких слов и предлогов, перед тире, между числом и словом */
- var SHORT=/(^|[\s(«"„\u00A0])([а-яёА-ЯЁ]{1,3}|без|для|под|над|при|про|что|как|или|из-за|из-под|после|перед|через)\s+(?=\S)/g,
-     DASH=/\s+([—–])/g, NUM=/(\d)\s+(?=[а-яёА-ЯЁ%₽])/g, SKIP={SCRIPT:1,STYLE:1,TEXTAREA:1,INPUT:1,NOSCRIPT:1,CODE:1,svg:1};
+ var SHORT=/(?<=^|[\s(«"„])([а-яёА-ЯЁ]{1,2}|без|для|под|над|при|про|изо|обо|что|как|или|ещё|уже|из-за|из-под)[ \t\n]+(?=\S)/g,
+     DASH=/[ \t\n]+([—–])/g, NUM=/(\d)[ \t\n]+(?=[а-яёА-ЯЁ%₽])/g, SKIP={SCRIPT:1,STYLE:1,TEXTAREA:1,INPUT:1,NOSCRIPT:1,CODE:1,svg:1};
  function texts(root){var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
    var p=n.parentNode; return (!p||SKIP[p.nodeName]||!/\s/.test(n.nodeValue))?2:1;}}),n,list=[];
   while(n=w.nextNode())list.push(n);return list;}
  function glue(root){texts(root).forEach(function(n){var v=n.nodeValue,o=v;
-   v=v.replace(SHORT,'$1$2'+NB).replace(SHORT,'$1$2'+NB).replace(DASH,NB+'$1').replace(NUM,'$1'+NB);
+   v=v.replace(SHORT,'$1'+NB).replace(DASH,NB+'$1').replace(NUM,'$1'+NB);
    if(v!==o)n.nodeValue=v;});}
  /* последнее слово абзаца не остаётся одно: склеиваем два последних слова */
  var BLOCKS='p,li,h1,h2,h3,h4,.tn-atom,.t-text,.t-descr,.t-title,.t-name,td,[class*="__h"],[class*="__p"],[class*="__d"],[class*="__t"]';
@@ -25,7 +25,7 @@
    if(el.closest('a,button')&&el.textContent.length<40)return;
    var t=el.textContent.trim();if(t.split(/\s+/).length<4)return;
    var list=texts(el);for(var i=list.length-1;i>=0;i--){var n=list[i],v=n.nodeValue.replace(/\s+$/,'');
-     var m=v.match(/^([\s\S]*\S)[ \t\n]+(\S{1,14})$/);
+     var m=v.match(/^([\s\S]*\S)[ \t\n]+(\S{1,6})$/);
      if(m){n.nodeValue=m[1]+NB+m[2]+n.nodeValue.slice(v.length);return}
      if(/\S/.test(v))return;}
  });}

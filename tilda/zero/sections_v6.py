@@ -76,7 +76,7 @@ def about():
     b.text(L, 'Массажная мастерская Томск', {1200: 14, 360: 12}, color=INK, weight=500, ls=0.5, upper=True, anim='fadein')
     b.text(L, 'Студия массажа и СПА в самом сердце Томска,<br>где продумана каждая деталь', {1200: 32, 960: 30, 640: 28, 360: 23},
            color=INK, weight=400, lh=1.2, anim=('fadeinup', 0.1, 1.2))
-    nb = b.group(L, gap=0, name='numbers', wmode='fixed', width={1200: 640, 960: 600, 640: 600, 480: 440, 360: 320})
+    nb = b.group(L, gap=0, name='numbers', wmode='fixed', width={1200: 780, 960: 720, 640: 600, 480: 440, 360: 320})
     b.line(nb, opacity=0.55, color=INK)
     nr = b.group(nb, direction='row', gap={1200: 14, 360: 8}, align='stretch', name='nums')
     nums = [('10–21', 'ежедневно, без выходных'), ('8', 'мастеров с медицинским и спортивным образованием'),
@@ -84,7 +84,7 @@ def about():
     for i, (n, d) in enumerate(nums):
         if i:
             vline(b, nr, {1200: 100, 360: 110}, INK, 0.55)
-        c = b.group(nr, gap=12, padding='16 0 0 0', name=n, wmode='fixed', width={1200: 190, 960: 165, 640: 180, 480: 132, 360: 96})
+        c = b.group(nr, gap=12, padding='16 0 0 0', name=n, wmode='fixed', width={1200: 236, 960: 216, 640: 180, 480: 132, 360: 96})
         b.text(c, n, {1200: 40, 960: 36, 360: 30}, color=INK, weight=300, lh=1, anim=('fadeinup', 0.12 * i, 1.1))
         b.text(c, d, {1200: 15, 640: 14, 360: 13}, color=MUT, weight=500, lh=1.35, anim=('fadein', 0.12 * i + 0.15))
     return b
