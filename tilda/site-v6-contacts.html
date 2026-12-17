@@ -67,6 +67,20 @@ window.MM_CONTACT = {
  .mmc__btns{flex-direction:column}
  .mmc__b{width:100%}
 }
+/* телефон (vlad 2026-12-17): фото на весь блок + тёмная «стеклянная» карточка; планшет и ПК не меняются */
+@media (max-width:767px){
+ .mmc{display:flex;align-items:center;min-height:auto}
+ .mmc__ph{position:absolute;inset:0;height:auto;max-height:none}
+ .mmc__ph i{background-position:62% center}
+ .mmc__ph:after{background:linear-gradient(180deg,rgba(20,13,10,.15),rgba(20,13,10,.45))}
+ .mmc__in{padding:90px 16px;margin-top:0}
+ .mmc__card{background:rgba(42,30,24,.62);-webkit-backdrop-filter:blur(14px) saturate(1.1);backdrop-filter:blur(14px) saturate(1.1);border:1px solid rgba(239,230,218,.22);color:#efe6da;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+ .mmc__over,.mmc__hours{color:#cbbba8}
+ .mmc__tel,.mmc__soc a{color:#efe6da!important}
+ .mmc__line{background:#efe6da;opacity:.25}
+ .mmc__b{border-color:#efe6da;color:#efe6da!important}
+ .mmc__b--fill{background:#efe6da;color:#2a1e18!important}
+}
 @media (prefers-reduced-motion:reduce){.mmc *{transition:none!important}}
 </style>
 <script>
