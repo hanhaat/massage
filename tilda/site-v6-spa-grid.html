@@ -96,7 +96,7 @@ window.MM_SPA_CERT = "#cert"; // куда ведёт «Оформить серт
 .msp__a--d{background:#2a1e18;color:#efe6da!important}
 .msp__a--l{border:1px solid #2a1e18;color:#2a1e18!important}
 @media (hover:hover){.msp__a--d:hover{background:#4a362c}.msp__a--l:hover{background:#2a1e18;color:#efe6da!important}}
-.msp__certs{display:flex;gap:10px}.msp__certs .msp__a{flex:1}
+.msp__certs{display:flex;gap:10px}button.msp__a{-webkit-appearance:none;appearance:none;box-sizing:border-box;width:100%;background:none;cursor:pointer;font-family:inherit;padding:0 12px}.msp__certs .msp__a{flex:1}
 .msp__x{all:unset;cursor:pointer;position:absolute;right:12px;top:12px;width:36px;height:36px;border-radius:50%;background:rgba(249,247,243,.9);color:#241913;display:flex;align-items:center;justify-content:center;font-size:20px;line-height:1}
 @media (prefers-reduced-motion:reduce){.msg *,.msp,.msp *{transition:none!important}}
 </style>
@@ -117,7 +117,7 @@ window.MM_SPA_CERT = "#cert"; // куда ведёт «Оформить серт
  pop.innerHTML='<div class="msp__bg"></div><div class="msp__box"><button type="button" class="msp__x" aria-label="Закрыть">×</button><div class="msp__ph"></div><div class="msp__b"><div class="msp__dur"></div><h3 class="msp__t"></h3><div class="msp__price"></div><p class="msp__q">Как хотите оформить программу?</p><a class="msp__a msp__a--d" href="'+B+'" target="_blank" rel="noopener">Записаться онлайн</a><div class="msp__certs"></div></div></div>';
  document.body.appendChild(pop);
  function close(){pop.classList.remove('is-open')}
- function open(i){var it=D[i];pop.querySelector('.msp__ph').style.backgroundImage='url("'+it.img+'")';pop.querySelector('.msp__dur').textContent=it.dur;pop.querySelector('.msp__t').textContent=it.t;pop.querySelector('.msp__price').textContent=it.price;var cw=pop.querySelector('.msp__certs'),m=certOpts(it.t);cw.innerHTML='';(m.length?m:[null]).forEach(function(o){var x=document.createElement('a');x.className='msp__a msp__a--l msp__cert';x.href=C;x.textContent=m.length>1?'Сертификат · '+tail(o.text,it.t):'Оформить сертификат';x.onclick=function(e){close();goCert(e,o)};cw.appendChild(x)});pop.classList.add('is-open');pop.querySelector('.msp__a--d').focus({preventScroll:true})}
+ function open(i){var it=D[i];pop.querySelector('.msp__ph').style.backgroundImage='url("'+it.img+'")';pop.querySelector('.msp__dur').textContent=it.dur;pop.querySelector('.msp__t').textContent=it.t;pop.querySelector('.msp__price').textContent=it.price;var cw=pop.querySelector('.msp__certs'),m=certOpts(it.t);cw.innerHTML='';(m.length?m:[null]).forEach(function(o){var x=document.createElement('button');x.type='button';x.className='msp__a msp__a--l msp__cert';x.textContent=m.length>1?'Сертификат · '+tail(o.text,it.t):'Оформить сертификат';x.onclick=function(e){close();goCert(e,o)};cw.appendChild(x)});pop.classList.add('is-open');pop.querySelector('.msp__a--d').focus({preventScroll:true})}
  grid.addEventListener('click',function(e){var b=e.target.closest('.msg__go');if(b){e.preventDefault();open(+b.dataset.i)}});
  pop.querySelector('.msp__bg').onclick=close;pop.querySelector('.msp__x').onclick=close;pop.querySelector('.msp__a--d').addEventListener('click',close);
  function nrm(t){return String(t).toLowerCase().replace(/ё/g,'е').replace(/спа|программа/g,'').replace(/[^а-яa-z0-9]/g,'')}
@@ -125,7 +125,7 @@ window.MM_SPA_CERT = "#cert"; // куда ведёт «Оформить серт
  function certOpts(t){var s=sel(),k=nrm(t);if(!s||!k)return[];return [].filter.call(s.options,function(o){return nrm(o.text).indexOf(k)===0})}
  function tail(o,t){var r=o.replace(/^.*?(\d+\s*мин.*)$/i,'$1');return r===o?o:r.trim()}
  function goCert(e,o){var s=sel();if(o&&s){s.value=o.value;s.dispatchEvent(new Event('change',{bubbles:true}))}
-  var h=C;if(!e.defaultPrevented&&h.charAt(0)==='#'){var t=document.querySelector('a[name="'+h.slice(1)+'"]')||document.getElementById(h.slice(1));if(t){e.preventDefault();e.stopPropagation();window.scrollTo({top:t.getBoundingClientRect().top+pageYOffset-60,behavior:'smooth'})}}}
+  var h=C;if(h.charAt(0)!=='#'){location.href=h;return}{var t=document.querySelector('a[name="'+h.slice(1)+'"]')||document.getElementById(h.slice(1));if(t){e.preventDefault();e.stopPropagation();window.scrollTo({top:t.getBoundingClientRect().top+pageYOffset-60,behavior:'smooth'})}}}
  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
  if('IntersectionObserver'in window){
   new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)root.classList.add('is-in')})},{threshold:.1}).observe(root);
