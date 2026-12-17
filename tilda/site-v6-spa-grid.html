@@ -57,9 +57,9 @@ window.MM_SPA_CERT = "#cert"; // куда ведёт «Оформить серт
 .msg__d li:before{content:"";position:absolute;left:0;top:.6em;width:5px;height:1px;background:var(--br)}
 .msg__row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:16px}
 .msg__price{font-size:18px;white-space:nowrap}
-.msg__go{all:unset;box-sizing:border-box;cursor:pointer;flex:none;display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:var(--bg);color:var(--cr);transition:background .35s,transform .35s var(--e2)}
-.msg__go svg{display:block;width:18px;height:18px;transition:transform .35s var(--e2)}
-@media (hover:hover){.msg__go:hover{background:var(--br)}.msg__go:hover svg{transform:translateX(3px)}}
+.msg__go{all:unset;box-sizing:border-box;cursor:pointer;flex:none;display:flex;align-items:center;justify-content:center;width:44px;height:30px;border-radius:999px;border:1px solid var(--ink);color:var(--ink);transition:background .3s,color .3s}
+.msg__go svg{display:block;width:18px;height:18px}
+@media (hover:hover){.msg__go:hover{background:var(--ink);color:var(--card)}}
 .msg__go:focus-visible{outline:1px solid var(--br);outline-offset:3px}
 .msg__card--c{background:transparent;border:1px solid rgba(239,230,218,.25);color:var(--cr);justify-content:center;align-items:center;text-align:center;padding:28px 22px}
 .msg__card--c p{margin:0;font-size:17px;line-height:1.45}
