@@ -41,6 +41,7 @@
 @media (max-width:480px){#allrecords #rec6820873801 .t979__grid{grid-template-columns:repeat(2,1fr);gap:8px}}
 /* телефон: подпись «Свяжитесь с нами» у виджета наезжала на кнопки — оставляем только круглую иконку */
 @media (max-width:640px){#allrecords .t898__btn-text{display:none!important}}
+@media (max-width:1023px) and (max-height:500px){#allrecords .t898__btn-text{display:none!important}}
 #allrecords #rec6809230301 .t898__btn-text,#allrecords #rec6809230301 .t898__btn-text *{color:#efebe4!important}
 /* прайс (Анна, раунд 4): одинаковые отступы сверху/снизу, без швов-линий между блоками, на телефоне вкладки 2×2 вместо прокрутки */
 #allrecords :is(#rec6809226601,#rec6809226801,#rec6809227001,#rec6809227101){padding-bottom:80px!important}
